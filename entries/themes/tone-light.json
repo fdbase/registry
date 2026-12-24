@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "theme",
+  "id": "fdbase.theme-tone-light",
+  "slug": "tone-light",
+  "version": "1.0.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier1",
+  "status": "upcoming",
+  "certification": "gold",
+  "scope": "both",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/templates",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Tone UI Light (Official Default)",
+    "zh-CN": "Tone UI 浅色默认主题"
+  },
+  "description": {
+    "en": "Official high-contrast light theme built strictly on Tone UI --tone-* semantic CSS tokens with zero executable JavaScript.",
+    "zh-CN": "基于 Tone UI --tone-* 语义设计令牌构建的官方高对比浅色主题，纯声明式 JSON，零可执行脚本。"
+  },
+  "artifacts": {
+    "themeJson": {
+      "url": "https://raw.githubusercontent.com/fdbase/templates/main/themes/tone-light/theme.json",
+      "sha256": null
+    }
+  }
+}

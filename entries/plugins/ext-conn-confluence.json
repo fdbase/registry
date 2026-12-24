@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-conn-confluence",
+  "slug": "ext-conn-confluence",
+  "version": "1.0.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "connector",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Confluence Cloud & Data Center Connector",
+    "zh-CN": "Confluence Cloud / Data Center 知识库连接器"
+  },
+  "description": {
+    "en": "Tier C ext/wire v2 enterprise KB connector for Confluence Cloud and Data Center with CQL incremental cursors, XHTML Storage Format to Markdown conversion, zero-Base64 attachments, and page restriction ACL mirroring.",
+    "zh-CN": "基于 ext/wire v2 协议的 Confluence Cloud / Data Center Tier C 连接器，支持 CQL 增量游标、XHTML 存储格式转 Markdown、零 Base64 附件流与页面权限限制镜像。"
+  },
+  "egressDomains": [
+    "*.atlassian.net",
+    "api.atlassian.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-conn-confluence/v1.0.0/ext-conn-confluence-1.0.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-conn-confluence/v1.0.0/ext-conn-confluence-1.0.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-conn-confluence/v1.0.0/ext-conn-confluence-1.0.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-conn-confluence:1.0.0",
+      "digest": null
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-conn-feishu-docs",
+  "slug": "ext-conn-feishu-docs",
+  "version": "1.0.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "connector",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Feishu Docs & Wiki Connector",
+    "zh-CN": "飞书云文档与知识库连接器"
+  },
+  "description": {
+    "en": "Tier C ext/wire v2 enterprise KB connector for Feishu/Lark Docs and Wiki spaces with incremental page-token cursors, zero-Base64 AttachmentRef streaming, and user/department ACL mirroring.",
+    "zh-CN": "基于 ext/wire v2 协议的飞书/Lark 云文档与知识库 Tier C 连接器，支持增量游标同步、零 Base64 附件流与成员/部门级 ACL 权限镜像。"
+  },
+  "egressDomains": [
+    "open.feishu.cn",
+    "open.larksuite.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-conn-feishu-docs/v1.0.0/ext-conn-feishu-docs-1.0.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-conn-feishu-docs/v1.0.0/ext-conn-feishu-docs-1.0.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-conn-feishu-docs/v1.0.0/ext-conn-feishu-docs-1.0.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-conn-feishu-docs:1.0.0",
+      "digest": null
+    }
+  }
+}

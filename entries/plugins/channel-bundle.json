@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.channel-bundle",
+  "slug": "channel-bundle",
+  "version": "0.3.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "channel",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "FDBase Official IM Channel Bundle (7-in-1)",
+    "zh-CN": "FDBase 官方 IM 通道合集插件（七合一）"
+  },
+  "description": {
+    "en": "Official all-in-one out-of-process IM channel plugin bundling Slack, Telegram, DingTalk, WeChat ClawBot, Discord, WhatsApp Cloud, and Microsoft Teams drivers over ext/wire v2 Reverse WebSocket.",
+    "zh-CN": "官方七合一独立进程 IM 通道插件，内置 Slack、Telegram、钉钉、微信 ClawBot、Discord、WhatsApp Cloud 与 Microsoft Teams 驱动，通过 ext/wire v2 Reverse WebSocket 接入。"
+  },
+  "egressDomains": [
+    "slack.com",
+    "api.telegram.org",
+    "api.dingtalk.com",
+    "oapi.dingtalk.com",
+    "api.weixin.qq.com",
+    "qyapi.weixin.qq.com",
+    "discord.com",
+    "graph.facebook.com",
+    "smba.trafficmanager.net",
+    "login.microsoftonline.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-bundle/v0.3.0/channel-bundle-0.3.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-bundle/v0.3.0/channel-bundle-0.3.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-bundle/v0.3.0/channel-bundle-0.3.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-plugin:0.3.0",
+      "digest": null
+    }
+  }
+}

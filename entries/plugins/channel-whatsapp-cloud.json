@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.channel-whatsapp-cloud",
+  "slug": "channel-whatsapp-cloud",
+  "version": "0.3.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "channel",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "WhatsApp Business Cloud Channel Plugin",
+    "zh-CN": "WhatsApp Business Cloud 官方通道插件"
+  },
+  "description": {
+    "en": "Official compliant out-of-process FDBase Channel Plugin for the Meta WhatsApp Business Cloud API. Uses official Graph API endpoints only (zero unofficial or reverse-engineered libraries), with Interactive Reply Buttons carrying <=32B callback tokens and JSON-RPC 2.0 Reverse WebSocket transport.",
+    "zh-CN": "FDBase 官方合规 WhatsApp Business Cloud 独立进程通道插件。仅对接 Meta 官方 Graph API（零非官方逆向库），支持 Interactive Reply Buttons 交互审批按钮、严格 <=32 字节回调 Token 守卫与 JSON-RPC 2.0 Reverse WebSocket 双向通道。"
+  },
+  "egressDomains": [
+    "graph.facebook.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-whatsapp-cloud/v0.3.0/channel-whatsapp-cloud-0.3.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-whatsapp-cloud/v0.3.0/channel-whatsapp-cloud-0.3.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-whatsapp-cloud/v0.3.0/channel-whatsapp-cloud-0.3.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-plugin:0.3.0",
+      "digest": null
+    }
+  }
+}

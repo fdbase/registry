@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.channel-dingtalk",
+  "slug": "channel-dingtalk",
+  "version": "0.3.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "channel",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "DingTalk Channel Plugin",
+    "zh-CN": "钉钉官方通道插件"
+  },
+  "description": {
+    "en": "Official out-of-process FDBase Channel Plugin for DingTalk Open Platform with ActionCard interactive approval cards, <=32B callback tokens, JSON-RPC 2.0 Reverse WebSocket transport, and Mode B HMAC webhook verification.",
+    "zh-CN": "FDBase 官方钉钉独立进程通道插件，对接钉钉开放平台，支持 ActionCard 交互审批卡片、<=32 字节回调 Token、JSON-RPC 2.0 Reverse WebSocket 双向通道与 Mode B HMAC 验签。"
+  },
+  "egressDomains": [
+    "oapi.dingtalk.com",
+    "api.dingtalk.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-dingtalk/v0.3.0/channel-dingtalk-0.3.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-dingtalk/v0.3.0/channel-dingtalk-0.3.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-dingtalk/v0.3.0/channel-dingtalk-0.3.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-plugin:0.3.0",
+      "digest": null
+    }
+  }
+}

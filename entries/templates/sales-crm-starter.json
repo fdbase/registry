@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "template",
+  "id": "fdbase.pack-sales-crm-starter",
+  "slug": "sales-crm-starter",
+  "version": "0.3.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier1",
+  "status": "upcoming",
+  "certification": "gold",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/templates",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "SMB Sales Leads & Pipeline CRM Starter Pack",
+    "zh-CN": "SMB 销售线索与商机漏斗套件"
+  },
+  "description": {
+    "en": "Pure-declarative SQPKG starter pack for SMB sales teams featuring lead intake, Kanban deal pipeline, SVG funnel analytics, AI deal qualification, and HITL special-discount approval.",
+    "zh-CN": "纯声明式 SMB 销售线索与商机漏斗 SQPKG 套件，内置线索录入、多维表看板漏斗、SVG 转化分析、AI 商机评分与特价折扣 HITL 审批流程。"
+  },
+  "requiresPlugins": [],
+  "artifacts": {
+    "fdbpkg": {
+      "url": "https://github.com/fdbase/templates/releases/download/sales-crm-starter/v0.3.0/sales-crm-starter-0.3.0.fdbpkg",
+      "sha256": null,
+      "maxSizeBytes": 16777216
+    }
+  }
+}

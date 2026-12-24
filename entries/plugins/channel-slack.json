@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.channel-slack",
+  "slug": "channel-slack",
+  "version": "0.3.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "channel",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Slack Channel Plugin",
+    "zh-CN": "Slack 官方通道插件"
+  },
+  "description": {
+    "en": "Official out-of-process FDBase Channel Plugin for Slack workspaces with Block Kit interactive approval cards, <=32B callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.",
+    "zh-CN": "FDBase 官方 Slack 独立进程通道插件，支持 Block Kit 交互审批卡片、<=32 字节回调 Token 与 JSON-RPC 2.0 Reverse WebSocket 双向通道。"
+  },
+  "egressDomains": [
+    "slack.com",
+    "hooks.slack.com",
+    "files.slack.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-slack/v0.3.0/channel-slack-0.3.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-slack/v0.3.0/channel-slack-0.3.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-slack/v0.3.0/channel-slack-0.3.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-plugin:0.3.0",
+      "digest": null
+    }
+  }
+}

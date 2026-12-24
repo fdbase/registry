@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.channel-telegram",
+  "slug": "channel-telegram",
+  "version": "0.3.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "channel",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Telegram Channel Plugin",
+    "zh-CN": "Telegram 官方通道插件"
+  },
+  "description": {
+    "en": "Official out-of-process FDBase Channel Plugin for Telegram Bot API supporting InlineKeyboard approval buttons with strict <=32B callback_data tokens and JSON-RPC 2.0 Reverse WebSocket transport.",
+    "zh-CN": "FDBase 官方 Telegram 独立进程通道插件，基于官方 Bot API 支持 InlineKeyboard 交互审批按钮、严格 <=32 字节 callback_data 约束与 JSON-RPC 2.0 Reverse WebSocket 双向通道。"
+  },
+  "egressDomains": [
+    "api.telegram.org"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-telegram/v0.3.0/channel-telegram-0.3.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-telegram/v0.3.0/channel-telegram-0.3.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-telegram/v0.3.0/channel-telegram-0.3.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-plugin:0.3.0",
+      "digest": null
+    }
+  }
+}

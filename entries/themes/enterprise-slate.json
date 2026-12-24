@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "theme",
+  "id": "fdbase.theme-enterprise-slate",
+  "slug": "enterprise-slate",
+  "version": "1.0.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier1",
+  "status": "upcoming",
+  "certification": "gold",
+  "scope": "brand",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/templates",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Enterprise Slate (White-Label Base)",
+    "zh-CN": "企业冷灰白标基础主题"
+  },
+  "description": {
+    "en": "Neutral enterprise slate brand theme tailored for tenant white-labeling, customizable logos, and crisp tabular density with zero JS injection.",
+    "zh-CN": "面向企业租户白标定制的中性冷灰主题，支持安全 Logo 替换与紧凑数据表密度，严格零 JS 注入。"
+  },
+  "artifacts": {
+    "themeJson": {
+      "url": "https://raw.githubusercontent.com/fdbase/templates/main/themes/enterprise-slate/theme.json",
+      "sha256": null
+    }
+  }
+}

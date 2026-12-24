@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "theme",
+  "id": "fdbase.theme-tone-dark",
+  "slug": "tone-dark",
+  "version": "1.0.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier1",
+  "status": "upcoming",
+  "certification": "gold",
+  "scope": "both",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/templates",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Tone UI Dark",
+    "zh-CN": "Tone UI 深色主题"
+  },
+  "description": {
+    "en": "Official low-glare dark workspace theme built on Tone UI --tone-* CSS tokens for extended operator and FDE sessions.",
+    "zh-CN": "基于 Tone UI --tone-* 语义令牌构建的官方低眩光深色工作台主题，适合长时程 FDE 交付与数据操作场景。"
+  },
+  "artifacts": {
+    "themeJson": {
+      "url": "https://raw.githubusercontent.com/fdbase/templates/main/themes/tone-dark/theme.json",
+      "sha256": null
+    }
+  }
+}

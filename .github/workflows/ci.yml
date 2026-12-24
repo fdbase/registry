@@ -1,0 +1,43 @@
+name: Registry CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: registry-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Registry Entries & Build Index
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run registry validator & Ed25519 unit tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Validate entries and build deterministic index.json
+        run: python3 scripts/build_index.py --check --out dist/index.json
+
+      - name: Upload preview index artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: registry-index-preview
+          path: dist/index.json
+          retention-days: 7

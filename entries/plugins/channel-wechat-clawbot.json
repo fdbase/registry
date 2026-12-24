@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.channel-wechat-clawbot",
+  "slug": "channel-wechat-clawbot",
+  "version": "0.3.0",
+  "minHostVersion": "0.3.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "channel",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "WeChat ClawBot Official 1v1 Channel Plugin",
+    "zh-CN": "微信 ClawBot 官方 1v1 合规通道插件"
+  },
+  "description": {
+    "en": "Official compliant out-of-process FDBase Channel Plugin for WeChat ClawBot 1v1 messaging. Uses official ClawBot bot APIs only (zero reverse-engineering or unofficial hooks), with 3-tier card degradation (/批准 /驳回 reply commands + signed mobile PWA links), <=32B callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.",
+    "zh-CN": "FDBase 官方合规微信 ClawBot 1v1 独立进程通道插件。仅对接官方 ClawBot 机器人接口（零逆向、零非官方 Hook），支持三级卡片优雅降级（/批准 /驳回 文本口令 + 签名移动端 PWA 审批直链）、<=32 字节回调 Token 守卫与 JSON-RPC 2.0 Reverse WebSocket 双向通道。"
+  },
+  "egressDomains": [
+    "api.weixin.qq.com",
+    "qyapi.weixin.qq.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-wechat-clawbot/v0.3.0/channel-wechat-clawbot-0.3.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-wechat-clawbot/v0.3.0/channel-wechat-clawbot-0.3.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/channel-wechat-clawbot/v0.3.0/channel-wechat-clawbot-0.3.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-plugin:0.3.0",
+      "digest": null
+    }
+  }
+}
