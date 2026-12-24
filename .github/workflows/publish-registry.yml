@@ -27,8 +27,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run unit tests & build deterministic dist/index.json
+      - name: Run hygiene checks, unit tests & build deterministic dist/index.json
         run: |
+          python3 scripts/check-registry-hygiene.py
           python3 -m unittest discover -s scripts -p "test_*.py" -v
           python3 scripts/build_index.py --check --out dist/index.json
 

@@ -6,7 +6,7 @@
   "version": "0.3.0",
   "minHostVersion": "0.3.0",
   "tier": "tier1",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "license": "Apache-2.0",
   "repository": "https://github.com/fdbase/templates",
@@ -20,14 +20,15 @@
     "zh-CN": "SMB 销售线索与商机漏斗套件"
   },
   "description": {
-    "en": "Pure-declarative SQPKG starter pack for SMB sales teams featuring lead intake, Kanban deal pipeline, SVG funnel analytics, AI deal qualification, and HITL special-discount approval.",
-    "zh-CN": "纯声明式 SMB 销售线索与商机漏斗 SQPKG 套件，内置线索录入、多维表看板漏斗、SVG 转化分析、AI 商机评分与特价折扣 HITL 审批流程。"
+    "en": "Pure-declarative Tier 1 .fdbpkg starter pack for SMB sales teams featuring lead intake, Kanban deal pipeline, SVG funnel analytics, AI deal qualification, and HITL special-discount approval.",
+    "zh-CN": "纯声明式 SMB 销售线索与商机漏斗 Tier 1 .fdbpkg 套件，内置线索录入、多维表看板漏斗、SVG 转化分析、AI 商机评分与特价折扣 HITL 审批流程。"
   },
   "requiresPlugins": [],
   "artifacts": {
     "fdbpkg": {
-      "url": "https://github.com/fdbase/templates/releases/download/sales-crm-starter/v0.3.0/sales-crm-starter-0.3.0.fdbpkg",
-      "sha256": null,
+      "url": "https://github.com/fdbase/templates/releases/download/v0.8.0/sales-crm-starter-0.3.0.fdbpkg",
+      "sha256": "484f47376d2947a9fa6b3e98fc9dae17835a020264d12fc6d088695adb2ab5b7",
+      "sizeBytes": 5282,
       "maxSizeBytes": 16777216
     }
   }

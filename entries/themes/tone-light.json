@@ -6,7 +6,7 @@
   "version": "1.0.0",
   "minHostVersion": "0.3.0",
   "tier": "tier1",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "scope": "both",
   "license": "Apache-2.0",
@@ -25,9 +25,11 @@
     "zh-CN": "基于 Tone UI --tone-* 语义设计令牌构建的官方高对比浅色主题，纯声明式 JSON，零可执行脚本。"
   },
   "artifacts": {
-    "themeJson": {
-      "url": "https://raw.githubusercontent.com/fdbase/templates/main/themes/tone-light/theme.json",
-      "sha256": null
+    "fdbpkg": {
+      "url": "https://github.com/fdbase/templates/releases/download/v0.8.0/tone-light-1.0.0.fdbpkg",
+      "sha256": "ac23eb30a44344a0f725a7b85fee833db1e68b254525056569a15a823d4589e4",
+      "sizeBytes": 1132,
+      "maxSizeBytes": 16777216
     }
   }
 }

@@ -6,7 +6,7 @@
   "version": "0.3.0",
   "minHostVersion": "0.3.0",
   "tier": "tier1",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "license": "Apache-2.0",
   "repository": "https://github.com/fdbase/templates",
@@ -20,14 +20,15 @@
     "zh-CN": "外贸全链路报价与单证套件"
   },
   "description": {
-    "en": "Pure-declarative SQPKG industry starter pack for export quotation, Incoterms 2020 margin guardrails, HS tariff lookup, Proforma Invoice generation, and HITL discount approval.",
-    "zh-CN": "纯声明式外贸行业 SQPKG 样板套件，涵盖询盘建档、Incoterms 2020 报价毛利测算、HS 编码台账、形式发票 (PI) 导出与低毛利 HITL 人工审批工作台。"
+    "en": "Pure-declarative Tier 1 .fdbpkg industry starter pack for export quotation, Incoterms 2020 margin guardrails, HS tariff lookup, Proforma Invoice generation, and HITL discount approval.",
+    "zh-CN": "纯声明式外贸行业 Tier 1 .fdbpkg 样板套件，涵盖询盘建档、Incoterms 2020 报价毛利测算、HS 编码台账、形式发票 (PI) 导出与低毛利 HITL 人工审批工作台。"
   },
   "requiresPlugins": [],
   "artifacts": {
     "fdbpkg": {
-      "url": "https://github.com/fdbase/templates/releases/download/trade-quote-starter/v0.3.0/trade-quote-starter-0.3.0.fdbpkg",
-      "sha256": null,
+      "url": "https://github.com/fdbase/templates/releases/download/v0.8.0/trade-quote-starter-0.3.0.fdbpkg",
+      "sha256": "8360b4aab654b6eb8906f038bb36536360cdd108c0901722993dc78bc1a0559a",
+      "sizeBytes": 5426,
       "maxSizeBytes": 16777216
     }
   }
