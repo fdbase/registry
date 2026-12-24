@@ -6,7 +6,7 @@
   "version": "1.0.0",
   "minHostVersion": "0.3.0",
   "tier": "tier1",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "scope": "both",
   "license": "Apache-2.0",
@@ -25,9 +25,11 @@
     "zh-CN": "基于 Tone UI --tone-* 语义令牌构建的官方低眩光深色工作台主题，适合长时程 FDE 交付与数据操作场景。"
   },
   "artifacts": {
-    "themeJson": {
-      "url": "https://raw.githubusercontent.com/fdbase/templates/main/themes/tone-dark/theme.json",
-      "sha256": null
+    "fdbpkg": {
+      "url": "https://github.com/fdbase/templates/releases/download/v0.8.0/tone-dark-1.0.0.fdbpkg",
+      "sha256": "70ecfbe2ca031795e048b13c59cf721bcb08b72da27626c715d314bdb529ecaf",
+      "sizeBytes": 1141,
+      "maxSizeBytes": 16777216
     }
   }
 }

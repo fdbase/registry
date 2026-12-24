@@ -15,6 +15,10 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -39,7 +43,15 @@ ALLOWED_STATUSES = {"published", "upcoming"}
 ALLOWED_PLUGIN_CATEGORIES = {"channel", "connector", "parser", "office", "tool"}
 ALLOWED_THEME_SCOPES = {"brand", "user", "both"}
 REQUIRED_TIER2_ARCHES = ("linux-amd64", "linux-arm64", "darwin-arm64")
-MAX_TIER1_BYTES = 16 * 1024 * 1024
+
+MAX_TIER1_BYTES = 16 * 1024 * 1024  # 16 MiB
+MAX_TIER2_BYTES = 50 * 1024 * 1024  # 50 MiB
+
+TRUSTED_HTTPS_ORIGIN_RULES = (
+    ("github.com", "/fdbase/"),
+    ("fdbase.com", "/"),
+)
+TRUSTED_OCI_PREFIX = "ghcr.io/fdbase/"
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{2,126}[a-z0-9]$")
@@ -48,20 +60,33 @@ SEMVER_RE = re.compile(
 )
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 OCI_DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+TRUSTED_OCI_IMAGE_RE = re.compile(
+    r"^ghcr\.io/fdbase/[a-z0-9][a-z0-9._/-]*:[A-Za-z0-9][A-Za-z0-9._-]*$"
+)
+GENERIC_OCI_IMAGE_RE = re.compile(
+    r"^[a-z0-9][a-z0-9.-]*(?::[0-9]{1,5})?/[a-z0-9][a-z0-9._/-]*:[A-Za-z0-9][A-Za-z0-9._-]*$"
+)
 DOMAIN_RE = re.compile(r"^(\*\.)?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
 
 FORBIDDEN_SECRET_PATTERNS = [
     re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----"),
     re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
+    re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
     re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b"),
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+    re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"),
     re.compile(r"/Users/[A-Za-z0-9._-]+/"),
+    re.compile(r"/home/[A-Za-z0-9._-]+/"),
+    re.compile(r"[A-Za-z]:\\Users\\[A-Za-z0-9._-]+\\"),
 ]
 
 FORBIDDEN_CODE_PATTERNS = [
     re.compile(r"<\s*script\b", re.IGNORECASE),
-    re.compile(r"\bjavascript\s*:", re.IGNORECASE),
-    re.compile(r"\bon(?:click|error|load|mouseover)\s*=", re.IGNORECASE),
+    re.compile(r"<\s*iframe\b", re.IGNORECASE),
+    re.compile(r"<\s*(?:object|embed)\b", re.IGNORECASE),
+    re.compile(r"\b(?:javascript|vbscript)\s*:", re.IGNORECASE),
+    re.compile(r"\bdata\s*:\s*text/html\b", re.IGNORECASE),
+    re.compile(r"\bon(?:click|error|load|mouseover|focus|blur|submit|input)\s*=", re.IGNORECASE),
 ]
 
 # RFC 8410 ASN.1 DER prefixes for raw 32-byte Ed25519 keys.
@@ -77,14 +102,96 @@ class ValidationError(Exception):
         super().__init__("\n".join(errors))
 
 
-def _check_https_url(value: Any, field: str, errors: list[str]) -> None:
-    if not isinstance(value, str) or not value.startswith("https://"):
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Return 3xx responses directly so HEAD checks can validate 302 targets."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[override]
+        return None
+
+
+def _is_strict_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _check_https_url(
+    value: Any,
+    field: str,
+    errors: list[str],
+    *,
+    strict_origins: bool = True,
+) -> None:
+    if not isinstance(value, str) or not value:
         errors.append(f"{field}: must be an https:// URL")
         return
-    if any(ch.isspace() for ch in value):
-        errors.append(f"{field}: URL must not contain whitespace")
-    if len(value) < len("https://a.b"):
-        errors.append(f"{field}: URL is too short")
+    if any(ch.isspace() or ord(ch) < 32 for ch in value):
+        errors.append(f"{field}: URL must not contain whitespace or control characters")
+        return
+    if "\\" in value or "%2e" in value.lower() or "%2f" in value.lower():
+        errors.append(f"{field}: URL contains forbidden backslash or encoded path traversal")
+        return
+
+    parsed = urllib.parse.urlparse(value)
+    if parsed.scheme != "https":
+        errors.append(f"{field}: must be an https:// URL")
+        return
+    if not parsed.hostname or "." not in parsed.hostname:
+        errors.append(f"{field}: URL must have a valid HTTPS hostname")
+        return
+    if parsed.username is not None or parsed.password is not None:
+        errors.append(f"{field}: URL must not embed credentials/userinfo")
+        return
+    if parsed.query or parsed.fragment:
+        errors.append(f"{field}: URL must not contain query string or fragment")
+        return
+    if ".." in parsed.path.split("/"):
+        errors.append(f"{field}: URL path must not contain '..' traversal segments")
+        return
+
+    if strict_origins:
+        if parsed.port is not None:
+            errors.append(f"{field}: trusted origin URL must not specify a custom port")
+            return
+        host = parsed.hostname.lower()
+        path = parsed.path
+        matched = False
+        for allowed_host, allowed_prefix in TRUSTED_HTTPS_ORIGIN_RULES:
+            if host != allowed_host:
+                continue
+            if allowed_prefix == "/":
+                if path == "" or path.startswith("/"):
+                    matched = True
+                    break
+            elif path.startswith(allowed_prefix) and len(path) > len(allowed_prefix):
+                matched = True
+                break
+        if not matched:
+            errors.append(
+                f"{field}: URL '{value}' is not pinned to a trusted origin "
+                "(https://github.com/fdbase/... or https://fdbase.com/...)"
+            )
+
+
+def _check_size_bytes(
+    value: Any,
+    field: str,
+    status: Any,
+    max_bytes: int,
+    errors: list[str],
+) -> None:
+    if status == "published":
+        if not _is_strict_int(value) or value <= 0 or value > max_bytes:
+            errors.append(f"{field}: published asset requires integer sizeBytes in 1..{max_bytes}")
+    elif value is not None:
+        if not _is_strict_int(value) or value <= 0 or value > max_bytes:
+            errors.append(f"{field}: sizeBytes must be null (upcoming) or integer in 1..{max_bytes}")
+
+
+def _check_sha256(value: Any, field: str, status: Any, errors: list[str]) -> None:
+    if status == "published":
+        if not isinstance(value, str) or not SHA256_RE.match(value):
+            errors.append(f"{field}: published asset requires 64-hex sha256")
+    elif value is not None and (not isinstance(value, str) or not SHA256_RE.match(value)):
+        errors.append(f"{field}: must be null (upcoming) or 64-hex sha256")
 
 
 def _check_bilingual(value: Any, field: str, errors: list[str]) -> None:
@@ -108,10 +215,66 @@ def _scan_strings(obj: Any, path: str, check_code: bool, errors: list[str]) -> N
                     errors.append(f"{path}: contains forbidden executable/script pattern ({pat.pattern})")
     elif isinstance(obj, dict):
         for k, v in obj.items():
+            if isinstance(k, str):
+                _scan_strings(k, f"{path}.<key:{k}>", check_code, errors)
             _scan_strings(v, f"{path}.{k}", check_code, errors)
     elif isinstance(obj, list):
         for idx, item in enumerate(obj):
             _scan_strings(item, f"{path}[{idx}]", check_code, errors)
+
+
+def _validate_tier1_artifact(
+    artifact: Any,
+    field: str,
+    status: Any,
+    errors: list[str],
+    *,
+    strict_origins: bool = True,
+) -> None:
+    if not isinstance(artifact, dict):
+        errors.append(f"{field}: must be an object")
+        return
+    _check_https_url(artifact.get("url"), f"{field}.url", errors, strict_origins=strict_origins)
+    _check_sha256(artifact.get("sha256"), f"{field}.sha256", status, errors)
+    _check_size_bytes(artifact.get("sizeBytes"), f"{field}.sizeBytes", status, MAX_TIER1_BYTES, errors)
+    if "maxSizeBytes" in artifact and artifact["maxSizeBytes"] is not None:
+        max_bytes = artifact["maxSizeBytes"]
+        if not _is_strict_int(max_bytes) or max_bytes <= 0 or max_bytes > MAX_TIER1_BYTES:
+            errors.append(f"{field}.maxSizeBytes: must be integer in 1..{MAX_TIER1_BYTES}")
+        elif _is_strict_int(artifact.get("sizeBytes")) and artifact["sizeBytes"] > max_bytes:
+            errors.append(
+                f"{field}.sizeBytes: {artifact['sizeBytes']} exceeds declared maxSizeBytes {max_bytes}"
+            )
+
+
+def _validate_oci(
+    oci: Any,
+    field: str,
+    status: Any,
+    errors: list[str],
+    *,
+    strict_origins: bool = True,
+) -> None:
+    if not isinstance(oci, dict):
+        errors.append(f"{field}: must be an object")
+        return
+    image = oci.get("image")
+    if not isinstance(image, str) or not image.strip() or any(ch.isspace() for ch in image) or ".." in image:
+        errors.append(f"{field}.image: must be a valid container image reference")
+    elif strict_origins:
+        if not TRUSTED_OCI_IMAGE_RE.match(image):
+            errors.append(
+                f"{field}.image: '{image}' must be pinned to trusted OCI origin '{TRUSTED_OCI_PREFIX}<name>:<tag>'"
+            )
+    elif not GENERIC_OCI_IMAGE_RE.match(image):
+        errors.append(f"{field}.image: '{image}' must be a tagged registry container reference")
+
+    digest = oci.get("digest")
+    if status == "published":
+        if not isinstance(digest, str) or not OCI_DIGEST_RE.match(digest):
+            errors.append(f"{field}.digest: published OCI artifact requires pinned 'sha256:<64-hex>' digest")
+    elif digest is not None and (not isinstance(digest, str) or not OCI_DIGEST_RE.match(digest)):
+        errors.append(f"{field}.digest: must be null (upcoming) or 'sha256:<64-hex>'")
 
 
 def validate_entry(
@@ -119,6 +282,8 @@ def validate_entry(
     expected_species: str,
     expected_slug: str,
     rel_path: str,
+    *,
+    strict_origins: bool = True,
 ) -> list[str]:
     errors: list[str] = []
     prefix = f"{rel_path}"
@@ -154,7 +319,9 @@ def validate_entry(
     tier = entry.get("tier")
     allowed_tiers = ALLOWED_TIERS.get(expected_species, set())
     if tier not in allowed_tiers:
-        errors.append(f"{prefix}: tier '{tier}' invalid for species '{expected_species}' (allowed: {sorted(allowed_tiers)})")
+        errors.append(
+            f"{prefix}: tier '{tier}' invalid for species '{expected_species}' (allowed: {sorted(allowed_tiers)})"
+        )
 
     status = entry.get("status")
     if status not in ALLOWED_STATUSES:
@@ -170,7 +337,7 @@ def validate_entry(
 
     _check_bilingual(entry.get("name"), f"{prefix}.name", errors)
     _check_bilingual(entry.get("description"), f"{prefix}.description", errors)
-    _check_https_url(entry.get("repository"), f"{prefix}.repository", errors)
+    _check_https_url(entry.get("repository"), f"{prefix}.repository", errors, strict_origins=strict_origins)
 
     platforms = entry.get("platforms")
     if not isinstance(platforms, list) or not platforms or not all(p in ALLOWED_PLATFORMS for p in platforms):
@@ -206,27 +373,39 @@ def validate_entry(
                     if not isinstance(asset, dict):
                         errors.append(f"{prefix}.artifacts.fdbpkg.{arch}: required for tier2 plugins")
                         continue
-                    _check_https_url(asset.get("url"), f"{prefix}.artifacts.fdbpkg.{arch}.url", errors)
-                    sha = asset.get("sha256")
-                    if status == "published":
-                        if not isinstance(sha, str) or not SHA256_RE.match(sha):
-                            errors.append(f"{prefix}.artifacts.fdbpkg.{arch}.sha256: published asset requires 64-hex sha256")
-                    elif sha is not None and (not isinstance(sha, str) or not SHA256_RE.match(sha)):
-                        errors.append(f"{prefix}.artifacts.fdbpkg.{arch}.sha256: must be null (upcoming) or 64-hex sha256")
+                    _check_https_url(
+                        asset.get("url"),
+                        f"{prefix}.artifacts.fdbpkg.{arch}.url",
+                        errors,
+                        strict_origins=strict_origins,
+                    )
+                    _check_sha256(asset.get("sha256"), f"{prefix}.artifacts.fdbpkg.{arch}.sha256", status, errors)
+                    _check_size_bytes(
+                        asset.get("sizeBytes"),
+                        f"{prefix}.artifacts.fdbpkg.{arch}.sizeBytes",
+                        status,
+                        MAX_TIER2_BYTES,
+                        errors,
+                    )
             oci = artifacts.get("oci")
             if oci is not None:
-                _validate_oci(oci, f"{prefix}.artifacts.oci", status, errors)
+                _validate_oci(oci, f"{prefix}.artifacts.oci", status, errors, strict_origins=strict_origins)
         elif tier == "tier3":
             oci = artifacts.get("oci")
             if not isinstance(oci, dict):
                 errors.append(f"{prefix}.artifacts.oci: tier3 plugins must declare an OCI container artifact")
             else:
-                _validate_oci(oci, f"{prefix}.artifacts.oci", status, errors)
+                _validate_oci(oci, f"{prefix}.artifacts.oci", status, errors, strict_origins=strict_origins)
             if "manifestUrl" in artifacts and artifacts["manifestUrl"] is not None:
-                _check_https_url(artifacts["manifestUrl"], f"{prefix}.artifacts.manifestUrl", errors)
+                _check_https_url(
+                    artifacts["manifestUrl"],
+                    f"{prefix}.artifacts.manifestUrl",
+                    errors,
+                    strict_origins=strict_origins,
+                )
 
     elif expected_species == "template":
-        for forbidden_key in ("oci", "binaries", "scripts"):
+        for forbidden_key in ("oci", "binaries", "scripts", "js", "wasm"):
             if forbidden_key in artifacts or forbidden_key in entry:
                 errors.append(f"{prefix}: zero-code template must not declare '{forbidden_key}'")
         req_plugins = entry.get("requiresPlugins")
@@ -236,55 +415,53 @@ def validate_entry(
         if not isinstance(fdbpkg, dict):
             errors.append(f"{prefix}.artifacts.fdbpkg: tier1 template must declare single cross-platform fdbpkg")
         else:
-            _check_https_url(fdbpkg.get("url"), f"{prefix}.artifacts.fdbpkg.url", errors)
-            sha = fdbpkg.get("sha256")
-            if status == "published":
-                if not isinstance(sha, str) or not SHA256_RE.match(sha):
-                    errors.append(f"{prefix}.artifacts.fdbpkg.sha256: published template requires 64-hex sha256")
-            elif sha is not None and (not isinstance(sha, str) or not SHA256_RE.match(sha)):
-                errors.append(f"{prefix}.artifacts.fdbpkg.sha256: must be null (upcoming) or 64-hex sha256")
-            max_bytes = fdbpkg.get("maxSizeBytes", MAX_TIER1_BYTES)
-            if not isinstance(max_bytes, int) or max_bytes <= 0 or max_bytes > MAX_TIER1_BYTES:
-                errors.append(f"{prefix}.artifacts.fdbpkg.maxSizeBytes: must be 1..{MAX_TIER1_BYTES}")
+            _validate_tier1_artifact(
+                fdbpkg,
+                f"{prefix}.artifacts.fdbpkg",
+                status,
+                errors,
+                strict_origins=strict_origins,
+            )
 
     elif expected_species == "theme":
-        for forbidden_key in ("oci", "binaries", "scripts", "js"):
+        for forbidden_key in ("oci", "binaries", "scripts", "js", "wasm"):
             if forbidden_key in artifacts or forbidden_key in entry:
                 errors.append(f"{prefix}: zero-code theme must not declare '{forbidden_key}'")
         if entry.get("scope") not in ALLOWED_THEME_SCOPES:
             errors.append(f"{prefix}.scope: must be one of {sorted(ALLOWED_THEME_SCOPES)}")
+        fdbpkg = artifacts.get("fdbpkg")
         theme_json = artifacts.get("themeJson")
-        if not isinstance(theme_json, dict):
-            errors.append(f"{prefix}.artifacts.themeJson: tier1 theme must declare themeJson artifact")
-        else:
-            _check_https_url(theme_json.get("url"), f"{prefix}.artifacts.themeJson.url", errors)
-            sha = theme_json.get("sha256")
-            if status == "published":
-                if not isinstance(sha, str) or not SHA256_RE.match(sha):
-                    errors.append(f"{prefix}.artifacts.themeJson.sha256: published theme requires 64-hex sha256")
-            elif sha is not None and (not isinstance(sha, str) or not SHA256_RE.match(sha)):
-                errors.append(f"{prefix}.artifacts.themeJson.sha256: must be null (upcoming) or 64-hex sha256")
+        if fdbpkg is None and theme_json is None:
+            errors.append(
+                f"{prefix}.artifacts: tier1 theme must declare 'fdbpkg' (recommended) and/or 'themeJson' artifact"
+            )
+        if fdbpkg is not None:
+            _validate_tier1_artifact(
+                fdbpkg,
+                f"{prefix}.artifacts.fdbpkg",
+                status,
+                errors,
+                strict_origins=strict_origins,
+            )
+        if theme_json is not None:
+            _validate_tier1_artifact(
+                theme_json,
+                f"{prefix}.artifacts.themeJson",
+                status,
+                errors,
+                strict_origins=strict_origins,
+            )
 
-    _scan_strings(entry, prefix, check_code=(expected_species in {"template", "theme"}), errors=errors)
+    # Scan ALL species metadata for secrets, local paths, and XSS/script injection.
+    _scan_strings(entry, prefix, check_code=True, errors=errors)
     return errors
 
 
-def _validate_oci(oci: Any, field: str, status: Any, errors: list[str]) -> None:
-    if not isinstance(oci, dict):
-        errors.append(f"{field}: must be an object")
-        return
-    image = oci.get("image")
-    if not isinstance(image, str) or not image.strip() or any(ch.isspace() for ch in image):
-        errors.append(f"{field}.image: must be a valid container image reference")
-    digest = oci.get("digest")
-    if status == "published":
-        if not isinstance(digest, str) or not OCI_DIGEST_RE.match(digest):
-            errors.append(f"{field}.digest: published OCI artifact requires pinned 'sha256:<64-hex>' digest")
-    elif digest is not None and (not isinstance(digest, str) or not OCI_DIGEST_RE.match(digest)):
-        errors.append(f"{field}.digest: must be null (upcoming) or 'sha256:<64-hex>'")
-
-
-def load_and_validate_entries(entries_root: Path) -> dict[str, list[dict[str, Any]]]:
+def load_and_validate_entries(
+    entries_root: Path,
+    *,
+    strict_origins: bool = True,
+) -> dict[str, list[dict[str, Any]]]:
     errors: list[str] = []
     seen_slugs: dict[str, str] = {}
     seen_ids: dict[str, str] = {}
@@ -303,7 +480,7 @@ def load_and_validate_entries(entries_root: Path) -> dict[str, list[dict[str, An
             except Exception as exc:
                 errors.append(f"{rel}: invalid JSON: {exc}")
                 continue
-            entry_errors = validate_entry(raw, species, fpath.stem, rel)
+            entry_errors = validate_entry(raw, species, fpath.stem, rel, strict_origins=strict_origins)
             errors.extend(entry_errors)
             slug = raw.get("slug")
             if isinstance(slug, str):
@@ -319,7 +496,6 @@ def load_and_validate_entries(entries_root: Path) -> dict[str, list[dict[str, An
                     seen_ids[entry_id] = rel
             grouped[dirname].append(raw)
 
-    # Verify template requiresPlugins references (warn/fail if unknown slug when non-empty)
     known_plugin_slugs = {e["slug"] for e in grouped["plugins"] if isinstance(e.get("slug"), str)}
     for tmpl in grouped["templates"]:
         for dep in tmpl.get("requiresPlugins", []):
@@ -334,6 +510,94 @@ def load_and_validate_entries(entries_root: Path) -> dict[str, list[dict[str, An
     for key in grouped:
         grouped[key].sort(key=lambda item: item["slug"])
     return grouped
+
+
+def collect_published_download_urls(doc: dict[str, Any]) -> list[tuple[str, str]]:
+    """Return sorted list of (label, url) pairs for all published artifact download URLs."""
+    urls: list[tuple[str, str]] = []
+    for section in ("plugins", "templates", "themes"):
+        for entry in doc.get(section, []):
+            if entry.get("status") != "published":
+                continue
+            slug = str(entry.get("slug", "unknown"))
+            artifacts = entry.get("artifacts", {})
+            if not isinstance(artifacts, dict):
+                continue
+            fdbpkg = artifacts.get("fdbpkg")
+            if isinstance(fdbpkg, dict):
+                if isinstance(fdbpkg.get("url"), str):
+                    urls.append((f"{section}/{slug}:fdbpkg", fdbpkg["url"]))
+                else:
+                    for arch in sorted(fdbpkg.keys()):
+                        asset = fdbpkg[arch]
+                        if isinstance(asset, dict) and isinstance(asset.get("url"), str):
+                            urls.append((f"{section}/{slug}:fdbpkg.{arch}", asset["url"]))
+            theme_json = artifacts.get("themeJson")
+            if isinstance(theme_json, dict) and isinstance(theme_json.get("url"), str):
+                urls.append((f"{section}/{slug}:themeJson", theme_json["url"]))
+            manifest_url = artifacts.get("manifestUrl")
+            if isinstance(manifest_url, str):
+                urls.append((f"{section}/{slug}:manifestUrl", manifest_url))
+    return urls
+
+
+def verify_live_urls(
+    doc: dict[str, Any],
+    *,
+    timeout: float = 15.0,
+    retries: int = 2,
+    opener: urllib.request.OpenerDirector | None = None,
+) -> list[str]:
+    """Perform HTTP HEAD checks verifying published artifact download URLs return 200 or 302."""
+    targets = collect_published_download_urls(doc)
+    if opener is None:
+        opener = urllib.request.build_opener(_NoRedirectHandler())
+
+    errors: list[str] = []
+    for label, url in targets:
+        last_err: str | None = None
+        for attempt in range(retries + 1):
+            req = urllib.request.Request(
+                url,
+                method="HEAD",
+                headers={"User-Agent": "fdbase-registry-verifier/1.0"},
+            )
+            status_code: int | None = None
+            location = ""
+            try:
+                with opener.open(req, timeout=timeout) as resp:
+                    status_code = getattr(resp, "status", None) or resp.getcode()
+                    location = resp.headers.get("Location", "")
+            except urllib.error.HTTPError as exc:
+                status_code = exc.code
+                location = exc.headers.get("Location", "") if exc.headers else ""
+                exc.close()
+            except Exception as exc:
+                last_err = f"{label}: HEAD {url} network error: {exc}"
+                if attempt < retries:
+                    time.sleep(0.5 * (attempt + 1))
+                    continue
+                break
+
+            if status_code == 200:
+                last_err = None
+                break
+            if status_code == 302:
+                if location and not location.startswith("https://"):
+                    last_err = f"{label}: HEAD {url} returned 302 to non-HTTPS Location '{location}'"
+                else:
+                    last_err = None
+                break
+            if status_code is not None and status_code >= 500 and attempt < retries:
+                last_err = f"{label}: HEAD {url} returned transient HTTP {status_code}"
+                time.sleep(0.5 * (attempt + 1))
+                continue
+            last_err = f"{label}: HEAD {url} returned HTTP {status_code} (expected 200 or 302)"
+            break
+
+        if last_err:
+            errors.append(last_err)
+    return errors
 
 
 def _detect_git_revision(repo_root: Path) -> str:
@@ -364,18 +628,22 @@ def _detect_deterministic_timestamp(repo_root: Path) -> str:
             text=True,
         ).strip()
         if out:
-            # Normalize to UTC-like ISO string if +00:00
             return out.replace("+00:00", "Z")
     except Exception:
         pass
     return "1970-01-01T00:00:00Z"
 
 
-def build_index_document(repo_root: Path) -> dict[str, Any]:
+def build_index_document(repo_root: Path, *, strict_origins: bool = True) -> dict[str, Any]:
     entries_root = repo_root / "entries"
-    grouped = load_and_validate_entries(entries_root)
-    canonical_entries = json.dumps(grouped, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    grouped = load_and_validate_entries(entries_root, strict_origins=strict_origins)
+    canonical_entries = json.dumps(
+        grouped, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
     content_sha256 = hashlib.sha256(canonical_entries).hexdigest()
+
+    all_entries = grouped["plugins"] + grouped["templates"] + grouped["themes"]
+    published_count = sum(1 for e in all_entries if e.get("status") == "published")
 
     return {
         "schemaVersion": INDEX_SCHEMA_VERSION,
@@ -388,7 +656,8 @@ def build_index_document(repo_root: Path) -> dict[str, Any]:
             "plugins": len(grouped["plugins"]),
             "templates": len(grouped["templates"]),
             "themes": len(grouped["themes"]),
-            "total": len(grouped["plugins"]) + len(grouped["templates"]) + len(grouped["themes"]),
+            "published": published_count,
+            "total": len(all_entries),
         },
         "plugins": grouped["plugins"],
         "templates": grouped["templates"],
@@ -404,14 +673,14 @@ def _normalize_ed25519_key_to_pem(raw_key: str, *, is_private: bool) -> bytes:
     cleaned = raw_key.strip()
     if "-----BEGIN " in cleaned:
         return (cleaned + "\n").encode("utf-8")
-    # Support raw 32-byte key encoded as hex or base64
     key_bytes: bytes
     if re.fullmatch(r"[0-9a-fA-F]{64}", cleaned):
         key_bytes = bytes.fromhex(cleaned)
+    elif re.fullmatch(r"[0-9a-fA-F]{128}", cleaned) and is_private:
+        key_bytes = bytes.fromhex(cleaned)[:32]
     else:
         key_bytes = base64.b64decode(cleaned)
     if len(key_bytes) == 64 and is_private:
-        # Standard NaCl/Go ed25519.PrivateKey is 64 bytes (seed || pub); PKCS#8 takes the 32-byte seed.
         key_bytes = key_bytes[:32]
     if len(key_bytes) != 32:
         raise ValueError(f"Expected PEM or 32-byte raw Ed25519 key, got {len(key_bytes)} bytes")
@@ -431,7 +700,18 @@ def sign_bytes_ed25519(payload: bytes, private_key_material: str) -> str:
         os.chmod(key_path, 0o600)
         msg_path.write_bytes(payload)
         subprocess.run(
-            ["openssl", "pkeyutl", "-sign", "-inkey", str(key_path), "-rawin", "-in", str(msg_path), "-out", str(sig_path)],
+            [
+                "openssl",
+                "pkeyutl",
+                "-sign",
+                "-inkey",
+                str(key_path),
+                "-rawin",
+                "-in",
+                str(msg_path),
+                "-out",
+                str(sig_path),
+            ],
             check=True,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -458,7 +738,19 @@ def verify_bytes_ed25519(payload: bytes, signature_b64: str, public_key_material
         msg_path.write_bytes(payload)
         sig_path.write_bytes(sig_bytes)
         res = subprocess.run(
-            ["openssl", "pkeyutl", "-verify", "-pubin", "-inkey", str(key_path), "-rawin", "-in", str(msg_path), "-sigfile", str(sig_path)],
+            [
+                "openssl",
+                "pkeyutl",
+                "-verify",
+                "-pubin",
+                "-inkey",
+                str(key_path),
+                "-rawin",
+                "-in",
+                str(msg_path),
+                "-sigfile",
+                str(sig_path),
+            ],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
         )
@@ -468,9 +760,27 @@ def verify_bytes_ed25519(payload: bytes, signature_b64: str, public_key_material
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate and build FDBase signed registry index.json")
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parent.parent)
-    parser.add_argument("--check", action="store_true", help="Validate all entries and verify deterministic serialization")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Validate all entries and verify deterministic serialization",
+    )
+    parser.add_argument(
+        "--verify-live-urls",
+        action="store_true",
+        help="Perform HTTP HEAD checks confirming published artifact download URLs return 200 or 302",
+    )
+    parser.add_argument(
+        "--allow-custom-origins",
+        action="store_true",
+        help="Allow non-official HTTPS/OCI origins (intended only for self-hosted enterprise mirror forks)",
+    )
     parser.add_argument("--out", type=Path, help="Write deterministic index.json to this path")
-    parser.add_argument("--sign-out", type=Path, help="Write base64 Ed25519 signature to this path (uses --private-key or REGISTRY_SIGNING_PRIVATE_KEY)")
+    parser.add_argument(
+        "--sign-out",
+        type=Path,
+        help="Write base64 Ed25519 signature to this path (uses --private-key or REGISTRY_SIGNING_PRIVATE_KEY)",
+    )
     parser.add_argument("--private-key", type=Path, help="Path to Ed25519 private key PEM/raw file")
     parser.add_argument("--verify", type=Path, help="Verify an existing index.json payload file")
     parser.add_argument("--signature", type=Path, help="Path to base64 Ed25519 signature file for --verify")
@@ -492,8 +802,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"REGISTRY_SIG_OK: verified {args.verify}")
         return 0
 
+    strict_origins = not args.allow_custom_origins
+
     try:
-        doc = build_index_document(args.repo_root)
+        doc = build_index_document(args.repo_root, strict_origins=strict_origins)
     except ValidationError as exc:
         print("REGISTRY_VALIDATION_FAILED:", file=sys.stderr)
         for err in exc.errors:
@@ -503,17 +815,27 @@ def main(argv: list[str] | None = None) -> int:
     payload = serialize_index(doc)
 
     if args.check:
-        # Confirm second build produces byte-identical output
-        payload2 = serialize_index(build_index_document(args.repo_root))
+        payload2 = serialize_index(build_index_document(args.repo_root, strict_origins=strict_origins))
         if payload != payload2:
             print("ERROR: non-deterministic index serialization detected", file=sys.stderr)
             return 1
         c = doc["counts"]
         print(
             f"REGISTRY_CHECK_PASS: {c['total']} entries "
-            f"({c['plugins']} plugins, {c['templates']} templates, {c['themes']} themes), "
+            f"({c['plugins']} plugins, {c['templates']} templates, {c['themes']} themes; "
+            f"{c['published']}/{c['total']} published), "
             f"sha256={doc['contentSha256'][:16]}"
         )
+
+    if args.verify_live_urls:
+        url_errors = verify_live_urls(doc)
+        if url_errors:
+            print("REGISTRY_LIVE_URL_CHECK_FAILED:", file=sys.stderr)
+            for err in url_errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+        checked = len(collect_published_download_urls(doc))
+        print(f"REGISTRY_LIVE_URLS_PASS: verified {checked} published artifact download URLs (HTTP 200/302)")
 
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -527,7 +849,10 @@ def main(argv: list[str] | None = None) -> int:
         else:
             key_material = os.environ.get("REGISTRY_SIGNING_PRIVATE_KEY", "")
         if not key_material.strip():
-            print("ERROR: --sign-out requested but neither --private-key nor REGISTRY_SIGNING_PRIVATE_KEY is set", file=sys.stderr)
+            print(
+                "ERROR: --sign-out requested but neither --private-key nor REGISTRY_SIGNING_PRIVATE_KEY is set",
+                file=sys.stderr,
+            )
             return 2
         sig_b64 = sign_bytes_ed25519(payload, key_material)
         args.sign_out.parent.mkdir(parents=True, exist_ok=True)

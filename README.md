@@ -6,78 +6,105 @@ This repository stores **only declarative metadata entries** (`entries/{plugins,
 
 - **Published Official Feed**: `https://fdbase.com/registry/index.json`
 - **Detached Ed25519 Signature**: `https://fdbase.com/registry/index.json.sig` (base64-encoded 64-byte raw Ed25519 signature over the exact bytes of `index.json`)
-- **Upstream Repositories**:
+- **Agent Operating Guide**: [AGENTS.md](AGENTS.md)
+- **FDBase 6-Repo Ecosystem Topology**:
   - Core Platform & SDKs: [`github.com/fdbase/fdbase`](https://github.com/fdbase/fdbase)
+  - Cross-Platform Desktop & Edge Daemon: [`github.com/fdbase/desktop`](https://github.com/fdbase/desktop)
+  - Pure Native Mobile (iOS / Android): [`github.com/fdbase/mobile`](https://github.com/fdbase/mobile)
   - Official Cloud Code Plugins: [`github.com/fdbase/plugins`](https://github.com/fdbase/plugins)
   - Official Zero-Code Templates & Themes: [`github.com/fdbase/templates`](https://github.com/fdbase/templates)
-  - Cross-Platform Desktop & Edge Daemon: [`github.com/fdbase/desktop`](https://github.com/fdbase/desktop)
+  - Official Signed Registry: [`github.com/fdbase/registry`](https://github.com/fdbase/registry)
 
 ---
 
 ## Directory Layout
 
 ```text
+AGENTS.md                  # Concise AI-agent operating rules & validation commands
 entries/
-  plugins/     # Species 1: Executable code plugins (Tier 2 per-arch .fdbpkg / Tier 3 OCI)
-  templates/   # Species 2: Zero-code business blueprints (Tier 1 .fdbpkg <= 16 MiB)
-  themes/      # Species 3: Zero-code Tone UI theme/brand JSON (Tier 1)
+  plugins/                 # Species 1: Executable code plugins (Tier 2 <= 50 MiB .fdbpkg / Tier 3 OCI)
+  templates/               # Species 2: Zero-code business blueprints (Tier 1 <= 16 MiB .fdbpkg)
+  themes/                  # Species 3: Zero-code Tone UI theme/brand packs (Tier 1 <= 16 MiB .fdbpkg)
 scripts/
-  build_index.py       # Strict validator, deterministic dist/index.json builder & Ed25519 signer/verifier
-  test_build_index.py  # Unit test suite (schema, security redlines, determinism, Ed25519 round-trip)
+  build_index.py           # Strict validator, deterministic dist/index.json builder, Ed25519 signer & URL verifier
+  check-registry-hygiene.py # SHA-pinning, zero-secret/local-path & Markdown link hygiene gate
+  test_build_index.py      # Offline deterministic unit test suite (stdlib + openssl)
 .github/workflows/
-  ci.yml               # PR & push gate (unittest + build_index.py --check)
-  publish-registry.yml # Deterministic build, Ed25519 sign & Cloudflare R2 publish
+  ci.yml                   # Offline PR & push gate (unittest + hygiene + build_index.py --check)
+  publish-registry.yml     # Deterministic build, Ed25519 sign & Cloudflare R2 publish on main
+  verify-links.yml         # Weekly + manual live HTTP HEAD verification of published download URLs
 ```
 
 ---
 
-## Submitting or Updating an Entry (PR Flow)
+## Submitting or Updating an Entry (PR Guide)
 
-1. Fork or branch this repository and add/update a single entry file under `entries/<species>s/<slug>.json` (`schemaVersion: "fdbase.registry.entry/v1"`).
-2. Follow the ADR-0005 tier boundaries:
+1. Branch this repository and add or update a single entry under `entries/<species>s/<slug>.json` (`schemaVersion: "fdbase.registry.entry/v1"`). The filename stem MUST match `slug`.
+2. Respect ADR-0005 tier limits, trusted origins, and fail-closed `published` requirements:
+   - **Trusted Origins**: Official registry URLs MUST use strict `https://` pinned to `https://github.com/fdbase/...` or `https://fdbase.com/...`, and OCI images MUST be pinned to `ghcr.io/fdbase/...` with a `sha256:<64-hex>` digest.
    - **Plugins (`entries/plugins/*.json`)**:
-     - `tier2`: Lightweight self-contained static binaries packaged **per OS/Arch** (`linux-amd64`, `linux-arm64`, `darwin-arm64`; never multi-arch fat bundles), optionally accompanied by an OCI container image.
-     - `tier3`: Heavy runtimes (e.g. WOPI Office, Python/Docling OCR) referencing a pinned OCI image (`ghcr.io/...`) and optional lightweight control-plane `.fdbpkg` manifest.
-   - **Templates (`entries/templates/*.json`)**: `tier1` only, strictly zero executable code, `maxSizeBytes <= 16777216`, declaring code plugin dependencies solely via `requiresPlugins`.
-   - **Themes (`entries/themes/*.json`)**: `tier1` only, pure Tone UI `--tone-*` CSS token / brand JSON, strictly zero executable JavaScript.
-3. Run local validation before opening a PR:
+     - `tier2`: Self-contained per-OS/Arch `.fdbpkg` (`linux-amd64`, `linux-arm64`, `darwin-arm64`; never multi-arch fat bundles), each `sizeBytes <= 52428800` (50 MiB) with lowercase 64-hex `sha256`, plus optional pinned OCI image.
+     - `tier3`: Heavy runtimes referencing a pinned `ghcr.io/fdbase/...` OCI image (`sha256:<64-hex>`) and optional `manifestUrl`.
+   - **Templates (`entries/templates/*.json`)**: `tier1` only, strictly zero executable code (`oci`/`binaries`/`scripts`/`js`/`wasm` forbidden), `sizeBytes <= 16777216` (16 MiB), declaring plugin dependencies exclusively via `requiresPlugins`.
+   - **Themes (`entries/themes/*.json`)**: `tier1` only, pure Tone UI `--tone-*` semantic token / brand packs (`sizeBytes <= 16777216`), strictly zero JavaScript or CSS injection.
+3. Run all local gates before opening a PR:
 
 ```bash
 python3 -m unittest discover -s scripts -p "test_*.py" -v
-python3 scripts/build_index.py --check
+python3 scripts/check-registry-hygiene.py
+python3 scripts/build_index.py --check --out dist/index.json
 ```
 
-4. Open a PR against `main`. CI (`ci.yml`) validates every entry for schema correctness, global slug uniqueness, HTTPS artifact URLs, zero inline secrets/scripts, and deterministic `index.json` generation.
-5. Once merged to `main`, `publish-registry.yml` deterministically builds `dist/index.json`, signs `dist/index.json.sig` with the repository Ed25519 signing key (`REGISTRY_SIGNING_PRIVATE_KEY`), and publishes both files to Cloudflare R2 (`https://fdbase.com/registry/`).
+4. Optionally verify live release download URLs return HTTP `200` or `302` (never executed in offline PR CI; automated weekly in `verify-links.yml`):
+
+```bash
+python3 scripts/build_index.py --check --verify-live-urls
+```
+
+5. Open a PR against `main`. Once merged, `publish-registry.yml` deterministically builds `dist/index.json`, signs `dist/index.json.sig` with `REGISTRY_SIGNING_PRIVATE_KEY`, verifies against `REGISTRY_SIGNING_PUBLIC_KEY`, and publishes both files to Cloudflare R2 (`https://fdbase.com/registry/`).
 
 ---
 
-## Verifying `index.json` Locally (Ed25519)
+## Ed25519 Public Key Pinning & Local Verification
+
+Every FDBase host or enterprise client SHOULD pin the trusted Ed25519 public key (PEM SPKI, 64-char hex, or 32-byte base64) and verify `index.json` against `index.json.sig` before accepting catalog updates:
 
 ```bash
-# Build index locally
+# Build deterministic index locally
 python3 scripts/build_index.py --out dist/index.json
 
-# Verify signature against a trusted Ed25519 public key (PEM or base64 raw 32-byte key)
+# Verify detached signature against a pinned Ed25519 public key
 python3 scripts/build_index.py \
   --verify dist/index.json \
   --signature dist/index.json.sig \
   --public-key path/to/fdbase-registry-pub.pem
 ```
 
+Any single-byte modification to `index.json` or `index.json.sig` fails verification immediately (exit code `1`).
+
 ---
 
-## Private Enterprise Mirror & Air-Gap Mode
+## Self-Hosted Private Enterprise Mirror & Air-Gap Mode
 
-FDBase servers aggregate extension catalogs from three sources (`catalog_loader.go`): installed instances, configured signed registry feeds, and local filesystem fallback.
+FDBase servers aggregate extension catalogs from three sources (`catalog_loader.go`): installed instances, an optional configured signed registry feed, and local filesystem fallback.
 
-- **Private Enterprise Registry Mirror**:
-  1. Fork `fdbase/registry`, prune or add your internal `entries/*/*.json` pointing to your internal artifact host / private OCI registry.
-  2. Generate an organization Ed25519 keypair (`openssl genpkey -algorithm ED25519 -out org-registry.pem && openssl pkey -in org-registry.pem -pubout -out org-registry.pub.pem`).
-  3. Build and sign `index.json` + `index.json.sig` via `scripts/build_index.py --out dist/index.json --sign-out dist/index.json.sig` and host on any static HTTPS server or object store (S3/RustFS/R2).
-  4. Configure FDBase with your feed URL and trusted Ed25519 public key.
-- **Air-Gap / Offline Mode**:
-  - Set `FDBASE_REGISTRY_ENABLED=false` (or omit remote feed URLs) on `fdbased`.
+- **Self-Hosted Private Enterprise Mirror**:
+  1. Fork `fdbase/registry` and point `entries/*/*.json` to your internal HTTPS artifact store and private OCI registry.
+  2. Generate an organization Ed25519 keypair:
+     ```bash
+     openssl genpkey -algorithm ED25519 -out org-registry-priv.pem
+     openssl pkey -in org-registry-priv.pem -pubout -out org-registry-pub.pem
+     ```
+  3. Validate, build, and sign your private catalog using `--allow-custom-origins` (which relaxes the `fdbase`-only origin pin while still enforcing strict HTTPS, SHA-256, tier size caps, and zero-XSS/secret checks):
+     ```bash
+     python3 scripts/build_index.py --allow-custom-origins --check \
+       --out dist/index.json \
+       --sign-out dist/index.json.sig \
+       --private-key org-registry-priv.pem
+     ```
+  4. Host `index.json` and `index.json.sig` on any internal static HTTPS server or S3-compatible bucket (RustFS / MinIO / R2), set `FDBASE_REGISTRY_INDEX_URL=https://registry.internal.example/index.json`, and pin `org-registry-pub.pem` on your FDBase hosts.
+- **Air-Gap / Offline Disable Mode**:
+  - Set `FDBASE_REGISTRY_OFFLINE=true` (and omit `FDBASE_REGISTRY_INDEX_URL`) on `fdbased`.
   - FDBase never requires internet connectivity: administrators upload signed `.fdbpkg` bundles (and for Tier 3 plugins, `docker load` offline OCI archives) directly via the Extensions Center or CLI.
 
 ---

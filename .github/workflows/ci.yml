@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run repository hygiene checks (SHA-pinning, zero secrets, Markdown links)
+        run: python3 scripts/check-registry-hygiene.py
+
       - name: Run registry validator & Ed25519 unit tests
         run: python3 -m unittest discover -s scripts -p "test_*.py" -v
 

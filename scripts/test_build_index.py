@@ -1,37 +1,86 @@
 #!/usr/bin/env python3
-"""Unit tests for FDBase Registry build_index.py validator, builder & Ed25519 signing."""
+"""Comprehensive offline unit tests for FDBase Registry build_index.py & check-registry-hygiene.py."""
 
 from __future__ import annotations
 
+import base64
 import copy
+import importlib.util
+import io
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
 import build_index
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = SCRIPTS_DIR.parent
+
+
+def _load_hygiene_module():
+    spec = importlib.util.spec_from_file_location(
+        "check_registry_hygiene",
+        REPO_ROOT / "scripts" / "check-registry-hygiene.py",
+    )
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+HYGIENE = _load_hygiene_module()
+
+
+class _MockResponse:
+    def __init__(self, status: int, headers: dict[str, str] | None = None) -> None:
+        self.status = status
+        self.headers = headers or {}
+
+    def getcode(self) -> int:
+        return self.status
+
+    def __enter__(self) -> "_MockResponse":
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        return None
+
+
+class _MockOpener:
+    def __init__(self, responses: dict[str, tuple[int, dict[str, str]]]) -> None:
+        self.responses = responses
+        self.seen_methods: list[str] = []
+
+    def open(self, req, timeout: float = 15.0):
+        self.seen_methods.append(req.get_method())
+        code, headers = self.responses[req.full_url]
+        if code >= 400:
+            raise urllib.error.HTTPError(req.full_url, code, "mock error", headers, io.BytesIO(b""))
+        return _MockResponse(code, headers)
 
 
 class BuildIndexTest(unittest.TestCase):
-    def test_real_repo_entries_validate_and_are_deterministic(self) -> None:
+    def test_01_real_repo_entries_validate_and_are_deterministic(self) -> None:
         doc1 = build_index.build_index_document(REPO_ROOT)
         doc2 = build_index.build_index_document(REPO_ROOT)
         b1 = build_index.serialize_index(doc1)
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertGreaterEqual(doc1["counts"]["plugins"], 11)
-        self.assertGreaterEqual(doc1["counts"]["templates"], 3)
-        self.assertGreaterEqual(doc1["counts"]["themes"], 3)
-        self.assertEqual(
-            doc1["counts"]["total"],
-            doc1["counts"]["plugins"] + doc1["counts"]["templates"] + doc1["counts"]["themes"],
-        )
+        self.assertEqual(doc1["counts"]["plugins"], 11)
+        self.assertEqual(doc1["counts"]["templates"], 3)
+        self.assertEqual(doc1["counts"]["themes"], 3)
+        self.assertEqual(doc1["counts"]["total"], 17)
+        self.assertEqual(doc1["counts"]["published"], 17)
 
-    def test_rejects_duplicate_slug_across_species(self) -> None:
+    def test_02_rejects_duplicate_slug_across_species(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             for d in ("plugins", "templates", "themes"):
@@ -46,7 +95,31 @@ class BuildIndexTest(unittest.TestCase):
                 build_index.load_and_validate_entries(root / "entries")
             self.assertTrue(any("duplicate slug" in e for e in ctx.exception.errors))
 
-    def test_rejects_template_with_executable_code_or_script_injection(self) -> None:
+    def test_03_rejects_duplicate_id_across_species(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for d in ("plugins", "templates", "themes"):
+                (root / "entries" / d).mkdir(parents=True)
+            plugin_src = json.loads((REPO_ROOT / "entries/plugins/channel-slack.json").read_text("utf-8"))
+            tmpl_src = json.loads((REPO_ROOT / "entries/templates/trade-quote-starter.json").read_text("utf-8"))
+            tmpl_src["id"] = plugin_src["id"]
+            (root / "entries/plugins/channel-slack.json").write_text(json.dumps(plugin_src), "utf-8")
+            (root / "entries/templates/trade-quote-starter.json").write_text(json.dumps(tmpl_src), "utf-8")
+
+            with self.assertRaises(build_index.ValidationError) as ctx:
+                build_index.load_and_validate_entries(root / "entries")
+            self.assertTrue(any("duplicate id" in e for e in ctx.exception.errors))
+
+    def test_04_rejects_invalid_semver_and_min_host_version(self) -> None:
+        plugin = json.loads((REPO_ROOT / "entries/plugins/channel-slack.json").read_text("utf-8"))
+        bad = copy.deepcopy(plugin)
+        bad["version"] = "v0.8"
+        bad["minHostVersion"] = "01.0.0"
+        errs = build_index.validate_entry(bad, "plugin", bad["slug"], "entries/plugins/channel-slack.json")
+        self.assertTrue(any("version 'v0.8' must be valid SemVer" in e for e in errs))
+        self.assertTrue(any("minHostVersion '01.0.0' must be valid SemVer" in e for e in errs))
+
+    def test_05_rejects_template_with_executable_code_or_script_injection(self) -> None:
         tmpl = json.loads((REPO_ROOT / "entries/templates/trade-quote-starter.json").read_text("utf-8"))
         bad = copy.deepcopy(tmpl)
         bad["tier"] = "tier2"
@@ -57,15 +130,27 @@ class BuildIndexTest(unittest.TestCase):
         self.assertTrue(any("zero-code template must not declare 'oci'" in e for e in errs))
         self.assertTrue(any("forbidden executable/script pattern" in e for e in errs))
 
-    def test_rejects_theme_with_javascript_or_secret(self) -> None:
+    def test_06_rejects_theme_with_javascript_or_secret(self) -> None:
         theme = json.loads((REPO_ROOT / "entries/themes/tone-light.json").read_text("utf-8"))
         bad = copy.deepcopy(theme)
-        bad["description"]["en"] = "javascript:alert(1) with sk-live-1234567890abcdefghij"
+        fake_sk = "sk-" + "live-1234567890abcdefghij"
+        bad["description"]["en"] = f"javascript:alert(1) with {fake_sk}"
         errs = build_index.validate_entry(bad, "theme", bad["slug"], "entries/themes/tone-light.json")
         self.assertTrue(any("forbidden executable/script pattern" in e for e in errs))
         self.assertTrue(any("forbidden secret" in e for e in errs))
 
-    def test_rejects_published_tier2_plugin_without_sha256_or_missing_arch(self) -> None:
+    def test_07_rejects_plugin_with_xss_secret_or_local_path(self) -> None:
+        plugin = json.loads((REPO_ROOT / "entries/plugins/channel-slack.json").read_text("utf-8"))
+        bad = copy.deepcopy(plugin)
+        fake_pat = "ghp_" + "A" * 24
+        fake_local = "/" + "Users/alice/dev"
+        bad["description"]["en"] = f"<iframe src=evil> {fake_pat} {fake_local}"
+        errs = build_index.validate_entry(bad, "plugin", bad["slug"], "entries/plugins/channel-slack.json")
+        self.assertTrue(any("forbidden executable/script pattern" in e for e in errs))
+        self.assertTrue(any("gh[pousr]_" in e for e in errs))
+        self.assertTrue(any("Users" in e for e in errs))
+
+    def test_08_rejects_published_tier2_plugin_without_sha256_or_missing_arch(self) -> None:
         plugin = json.loads((REPO_ROOT / "entries/plugins/channel-slack.json").read_text("utf-8"))
         bad = copy.deepcopy(plugin)
         bad["status"] = "published"
@@ -75,22 +160,125 @@ class BuildIndexTest(unittest.TestCase):
         self.assertTrue(any("darwin-arm64" in e for e in errs))
         self.assertTrue(any("published asset requires 64-hex sha256" in e for e in errs))
 
-    def test_rejects_http_non_tls_url(self) -> None:
+    def test_09_rejects_published_tier2_plugin_missing_bool_or_oversized_size_bytes(self) -> None:
         plugin = json.loads((REPO_ROOT / "entries/plugins/channel-slack.json").read_text("utf-8"))
         bad = copy.deepcopy(plugin)
-        bad["repository"] = "http://github.com/fdbase/plugins"
+        bad["status"] = "published"
+        bad["artifacts"]["fdbpkg"]["linux-amd64"]["sizeBytes"] = build_index.MAX_TIER2_BYTES + 1
+        bad["artifacts"]["fdbpkg"]["linux-arm64"]["sizeBytes"] = True
+        del bad["artifacts"]["fdbpkg"]["darwin-arm64"]["sizeBytes"]
         errs = build_index.validate_entry(bad, "plugin", bad["slug"], "entries/plugins/channel-slack.json")
-        self.assertTrue(any("must be an https:// URL" in e for e in errs))
+        self.assertTrue(any("linux-amd64.sizeBytes" in e for e in errs))
+        self.assertTrue(any("linux-arm64.sizeBytes" in e for e in errs))
+        self.assertTrue(any("darwin-arm64.sizeBytes" in e for e in errs))
 
-    def test_ed25519_sign_verify_and_tamper_detection_roundtrip(self) -> None:
+    def test_10_rejects_published_tier1_template_missing_sha256_or_oversized(self) -> None:
+        tmpl = json.loads((REPO_ROOT / "entries/templates/trade-quote-starter.json").read_text("utf-8"))
+        bad = copy.deepcopy(tmpl)
+        bad["status"] = "published"
+        bad["artifacts"]["fdbpkg"]["sha256"] = "not-a-sha"
+        bad["artifacts"]["fdbpkg"]["sizeBytes"] = build_index.MAX_TIER1_BYTES + 1
+        errs = build_index.validate_entry(bad, "template", bad["slug"], "entries/templates/trade-quote-starter.json")
+        self.assertTrue(any("published asset requires 64-hex sha256" in e for e in errs))
+        self.assertTrue(any("sizeBytes" in e for e in errs))
+
+    def test_11_rejects_published_tier1_theme_missing_artifact_sha256_or_size(self) -> None:
+        theme = json.loads((REPO_ROOT / "entries/themes/tone-light.json").read_text("utf-8"))
+        bad_empty = copy.deepcopy(theme)
+        bad_empty["artifacts"] = {}
+        errs_empty = build_index.validate_entry(bad_empty, "theme", bad_empty["slug"], "entries/themes/tone-light.json")
+        self.assertTrue(any("must declare 'fdbpkg'" in e for e in errs_empty))
+
+        bad_pub = copy.deepcopy(theme)
+        bad_pub["status"] = "published"
+        bad_pub["artifacts"] = {
+            "fdbpkg": {
+                "url": "https://github.com/fdbase/templates/releases/download/v0.8.0/tone-light-0.8.0.fdbpkg",
+                "sha256": None,
+                "sizeBytes": 0,
+            }
+        }
+        errs_pub = build_index.validate_entry(bad_pub, "theme", bad_pub["slug"], "entries/themes/tone-light.json")
+        self.assertTrue(any("published asset requires 64-hex sha256" in e for e in errs_pub))
+        self.assertTrue(any("sizeBytes" in e for e in errs_pub))
+
+    def test_12_rejects_http_untrusted_origins_traversal_and_untrusted_oci(self) -> None:
+        plugin = json.loads((REPO_ROOT / "entries/plugins/channel-slack.json").read_text("utf-8"))
+        cases = [
+            ("http://github.com/fdbase/plugins", "must be an https:// URL"),
+            ("https://evil.example/fdbase/plugins", "not pinned to a trusted origin"),
+            ("https://github.com/otherorg/plugins", "not pinned to a trusted origin"),
+            ("https://github.com/fdbase/../otherorg/plugins", "traversal"),
+            ("https://user:pass@github.com/fdbase/plugins", "credentials/userinfo"),
+            ("https://github.com:8443/fdbase/plugins", "custom port"),
+        ]
+        for bad_url, expected_substr in cases:
+            bad = copy.deepcopy(plugin)
+            bad["repository"] = bad_url
+            errs = build_index.validate_entry(bad, "plugin", bad["slug"], "entries/plugins/channel-slack.json")
+            self.assertTrue(
+                any(expected_substr in e for e in errs),
+                f"expected '{expected_substr}' for {bad_url}, got {errs}",
+            )
+
+        bad_oci = copy.deepcopy(plugin)
+        bad_oci["artifacts"]["oci"]["image"] = "docker.io/evil/channel-plugin:0.8.0"
+        errs_oci = build_index.validate_entry(bad_oci, "plugin", bad_oci["slug"], "entries/plugins/channel-slack.json")
+        self.assertTrue(any("trusted OCI origin" in e for e in errs_oci))
+
+    def test_13_allow_custom_origins_permits_private_https_mirror_only(self) -> None:
+        plugin = json.loads((REPO_ROOT / "entries/plugins/channel-slack.json").read_text("utf-8"))
+        mirror = copy.deepcopy(plugin)
+        mirror["repository"] = "https://git.corp.example/fdbase/plugins"
+        for arch in build_index.REQUIRED_TIER2_ARCHES:
+            mirror["artifacts"]["fdbpkg"][arch]["url"] = (
+                f"https://artifacts.corp.example/fdbase/channel-slack-0.8.0-{arch}.fdbpkg"
+            )
+        mirror["artifacts"]["oci"]["image"] = "registry.corp.example/fdbase/channel-plugin:0.8.0"
+
+        errs_strict = build_index.validate_entry(
+            mirror, "plugin", mirror["slug"], "entries/plugins/channel-slack.json", strict_origins=True
+        )
+        self.assertTrue(errs_strict)
+
+        errs_custom = build_index.validate_entry(
+            mirror, "plugin", mirror["slug"], "entries/plugins/channel-slack.json", strict_origins=False
+        )
+        self.assertEqual(errs_custom, [])
+
+        # Custom origin mode MUST still forbid plaintext http://
+        mirror["repository"] = "http://git.corp.example/fdbase/plugins"
+        errs_http = build_index.validate_entry(
+            mirror, "plugin", mirror["slug"], "entries/plugins/channel-slack.json", strict_origins=False
+        )
+        self.assertTrue(any("must be an https:// URL" in e for e in errs_http))
+
+    def test_14_rejects_unknown_requires_plugins_reference(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for d in ("plugins", "templates", "themes"):
+                (root / "entries" / d).mkdir(parents=True)
+            tmpl = json.loads((REPO_ROOT / "entries/templates/trade-quote-starter.json").read_text("utf-8"))
+            tmpl["requiresPlugins"] = ["nonexistent-plugin"]
+            (root / "entries/templates/trade-quote-starter.json").write_text(json.dumps(tmpl), "utf-8")
+
+            with self.assertRaises(build_index.ValidationError) as ctx:
+                build_index.load_and_validate_entries(root / "entries")
+            self.assertTrue(any("unknown plugin slug 'nonexistent-plugin'" in e for e in ctx.exception.errors))
+
+    def test_15_ed25519_sign_verify_and_tamper_detection_roundtrip(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             priv_path = Path(td) / "ephemeral-priv.pem"
             pub_path = Path(td) / "ephemeral-pub.pem"
+            other_priv = Path(td) / "other-priv.pem"
+            other_pub = Path(td) / "other-pub.pem"
             out_index = Path(td) / "index.json"
             out_sig = Path(td) / "index.json.sig"
 
             subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(priv_path)], check=True)
             subprocess.run(["openssl", "pkey", "-in", str(priv_path), "-pubout", "-out", str(pub_path)], check=True)
+            subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(other_priv)], check=True)
+            subprocess.run(["openssl", "pkey", "-in", str(other_priv), "-pubout", "-out", str(other_pub)], check=True)
 
             rc = build_index.main(
                 [
@@ -109,7 +297,7 @@ class BuildIndexTest(unittest.TestCase):
             self.assertTrue(out_index.is_file())
             self.assertTrue(out_sig.is_file())
 
-            # Verify valid payload succeeds
+            # Valid signature passes
             rc_ok = build_index.main(
                 [
                     "--verify",
@@ -122,9 +310,28 @@ class BuildIndexTest(unittest.TestCase):
             )
             self.assertEqual(rc_ok, 0)
 
-            # Tampered payload MUST fail verification
+            # Wrong public key MUST fail
+            self.assertFalse(
+                build_index.verify_bytes_ed25519(
+                    out_index.read_bytes(),
+                    out_sig.read_text("utf-8"),
+                    other_pub.read_text("utf-8"),
+                )
+            )
+
+            # Tampered signature MUST fail
+            sig_raw = bytearray(base64.b64decode(out_sig.read_text("utf-8").strip()))
+            sig_raw[0] ^= 0xFF
+            self.assertFalse(
+                build_index.verify_bytes_ed25519(
+                    out_index.read_bytes(),
+                    base64.b64encode(bytes(sig_raw)).decode("ascii"),
+                    pub_path.read_text("utf-8"),
+                )
+            )
+
+            # Tampered payload MUST fail
             tampered = out_index.read_bytes().replace(b"channel-slack", b"channel-evil!")
-            out_index.write_bytes(tampered)
             self.assertFalse(
                 build_index.verify_bytes_ed25519(
                     tampered,
@@ -132,6 +339,111 @@ class BuildIndexTest(unittest.TestCase):
                     pub_path.read_text("utf-8"),
                 )
             )
+
+    def test_16_ed25519_supports_raw_hex_and_base64_keys(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            priv_der = Path(td) / "priv.der"
+            pub_der = Path(td) / "pub.der"
+            priv_pem = Path(td) / "priv.pem"
+            subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(priv_pem)], check=True)
+            subprocess.run(
+                ["openssl", "pkey", "-in", str(priv_pem), "-outform", "DER", "-out", str(priv_der)],
+                check=True,
+            )
+            subprocess.run(
+                ["openssl", "pkey", "-in", str(priv_pem), "-pubout", "-outform", "DER", "-out", str(pub_der)],
+                check=True,
+            )
+            raw_priv = priv_der.read_bytes()[-32:]
+            raw_pub = pub_der.read_bytes()[-32:]
+            payload = b'{"hello":"fdbase"}\n'
+
+            sig = build_index.sign_bytes_ed25519(payload, raw_priv.hex())
+            self.assertTrue(build_index.verify_bytes_ed25519(payload, sig, base64.b64encode(raw_pub).decode("ascii")))
+            # Also verify 64-byte Go/NaCl seed||pub private key input
+            sig64 = build_index.sign_bytes_ed25519(payload, base64.b64encode(raw_priv + raw_pub).decode("ascii"))
+            self.assertEqual(sig, sig64)
+
+    def test_17_verify_live_urls_offline_mock(self) -> None:
+        doc = {
+            "plugins": [
+                {
+                    "slug": "p1",
+                    "status": "published",
+                    "artifacts": {
+                        "fdbpkg": {
+                            "linux-amd64": {"url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/a.fdbpkg"},
+                        }
+                    },
+                }
+            ],
+            "templates": [
+                {
+                    "slug": "t1",
+                    "status": "published",
+                    "artifacts": {
+                        "fdbpkg": {"url": "https://fdbase.com/registry/t1.fdbpkg"},
+                    },
+                }
+            ],
+            "themes": [
+                {
+                    "slug": "th1",
+                    "status": "upcoming",
+                    "artifacts": {
+                        "fdbpkg": {"url": "https://github.com/fdbase/templates/releases/download/v0.8.0/th1.fdbpkg"},
+                    },
+                }
+            ],
+        }
+        good_opener = _MockOpener(
+            {
+                "https://github.com/fdbase/plugins/releases/download/v0.8.0/a.fdbpkg": (
+                    302,
+                    {"Location": "https://release-assets.githubusercontent.com/signed"},
+                ),
+                "https://fdbase.com/registry/t1.fdbpkg": (200, {}),
+            }
+        )
+        errs = build_index.verify_live_urls(doc, opener=good_opener, retries=0)
+        self.assertEqual(errs, [])
+        self.assertEqual(good_opener.seen_methods, ["HEAD", "HEAD"])
+
+        bad_opener = _MockOpener(
+            {
+                "https://github.com/fdbase/plugins/releases/download/v0.8.0/a.fdbpkg": (
+                    302,
+                    {"Location": "http://insecure.example/a.fdbpkg"},
+                ),
+                "https://fdbase.com/registry/t1.fdbpkg": (404, {}),
+            }
+        )
+        bad_errs = build_index.verify_live_urls(doc, opener=bad_opener, retries=0)
+        self.assertEqual(len(bad_errs), 2)
+        self.assertTrue(any("non-HTTPS Location" in e for e in bad_errs))
+        self.assertTrue(any("HTTP 404" in e for e in bad_errs))
+
+    def test_18_hygiene_checker_passes_repo_and_rejects_violations(self) -> None:
+        self.assertEqual(HYGIENE.check_repo_hygiene(REPO_ROOT), [])
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / ".github/workflows").mkdir(parents=True)
+            (root / ".github/workflows/bad.yml").write_text(
+                "name: Bad\non: [push]\njobs:\n  t:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n",
+                encoding="utf-8",
+            )
+            fake_key = "ghp_" + "B" * 24
+            (root / "README.md").write_text(
+                f"Broken [link](missing.md) and [http](http://example.com) and {fake_key}\n",
+                encoding="utf-8",
+            )
+            errs = HYGIENE.check_repo_hygiene(root)
+            self.assertTrue(any("40-char commit SHA" in e for e in errs))
+            self.assertTrue(any("permissions:" in e for e in errs))
+            self.assertTrue(any("broken relative Markdown link" in e for e in errs))
+            self.assertTrue(any("non-HTTPS Markdown link" in e for e in errs))
+            self.assertTrue(any("GitHub token" in e for e in errs))
 
 
 if __name__ == "__main__":
