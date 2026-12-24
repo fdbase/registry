@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.channel-whatsapp-cloud",
   "slug": "channel-whatsapp-cloud",
-  "version": "0.3.0",
-  "minHostVersion": "0.3.0",
+  "version": "0.8.0",
+  "minHostVersion": "0.8.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "channel",
   "license": "Apache-2.0",
@@ -30,24 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-whatsapp-cloud/v0.3.0/channel-whatsapp-cloud-0.3.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-whatsapp-cloud-0.8.0-linux-amd64.fdbpkg",
+        "sha256": "3728ef924b9aeb8de1d61992d02b843387b8203e9e12a6992db726a1446ed56d",
+        "sizeBytes": 3130883
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-whatsapp-cloud/v0.3.0/channel-whatsapp-cloud-0.3.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-whatsapp-cloud-0.8.0-linux-arm64.fdbpkg",
+        "sha256": "b47e26787365c8bf0fea6226dfb3ef0542c1eafd6f4ee4613cfe15acf5374225",
+        "sizeBytes": 2822172
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-whatsapp-cloud/v0.3.0/channel-whatsapp-cloud-0.3.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-whatsapp-cloud-0.8.0-darwin-arm64.fdbpkg",
+        "sha256": "f2c2cb326a57d88e47905c03a7a683db2cae9f04b0fdf9b90b7d5a1c649ef400",
+        "sizeBytes": 2917149
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.3.0",
-      "digest": null
+      "image": "ghcr.io/fdbase/channel-plugin:0.8.0",
+      "digest": "sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d"
     }
   }
 }

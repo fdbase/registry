@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.channel-bundle",
   "slug": "channel-bundle",
-  "version": "0.3.0",
-  "minHostVersion": "0.3.0",
+  "version": "0.8.0",
+  "minHostVersion": "0.8.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "channel",
   "license": "Apache-2.0",
@@ -26,37 +26,42 @@
   },
   "egressDomains": [
     "slack.com",
+    "hooks.slack.com",
+    "files.slack.com",
     "api.telegram.org",
-    "api.dingtalk.com",
     "oapi.dingtalk.com",
+    "api.dingtalk.com",
     "api.weixin.qq.com",
     "qyapi.weixin.qq.com",
     "discord.com",
+    "gateway.discord.gg",
+    "cdn.discordapp.com",
     "graph.facebook.com",
+    "login.microsoftonline.com",
     "smba.trafficmanager.net",
-    "login.microsoftonline.com"
+    "api.botframework.com"
   ],
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-bundle/v0.3.0/channel-bundle-0.3.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-bundle-0.8.0-linux-amd64.fdbpkg",
+        "sha256": "33022ced38cfb000d94942b6326a693989112c5528fa38213d1dd18f0d1b5fcc",
+        "sizeBytes": 3134200
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-bundle/v0.3.0/channel-bundle-0.3.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-bundle-0.8.0-linux-arm64.fdbpkg",
+        "sha256": "f6071305b15e901a080a360ba9fd799d003f5bf334e80a3947e697e5b89b3281",
+        "sizeBytes": 2826589
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-bundle/v0.3.0/channel-bundle-0.3.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-bundle-0.8.0-darwin-arm64.fdbpkg",
+        "sha256": "565d601c15c22725ced017ebdfb6e1c2a95f210fe9783e4b6f33d94d8a4d7d4c",
+        "sizeBytes": 2922973
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.3.0",
-      "digest": null
+      "image": "ghcr.io/fdbase/channel-plugin:0.8.0",
+      "digest": "sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d"
     }
   }
 }
