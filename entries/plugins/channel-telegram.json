@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.channel-telegram",
   "slug": "channel-telegram",
-  "version": "0.3.0",
-  "minHostVersion": "0.3.0",
+  "version": "0.8.0",
+  "minHostVersion": "0.8.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "channel",
   "license": "Apache-2.0",
@@ -30,24 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-telegram/v0.3.0/channel-telegram-0.3.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-telegram-0.8.0-linux-amd64.fdbpkg",
+        "sha256": "b66ed5e5f4e46f971f52291fbcdeb625ee4bc46bf0276b4ff87046ef9f9a16e4",
+        "sizeBytes": 3130659
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-telegram/v0.3.0/channel-telegram-0.3.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-telegram-0.8.0-linux-arm64.fdbpkg",
+        "sha256": "e07c9ed14aab662d6b72d212461d5f4f82afcca609e1bc17b5d8da3d80933ed2",
+        "sizeBytes": 2821930
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-telegram/v0.3.0/channel-telegram-0.3.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-telegram-0.8.0-darwin-arm64.fdbpkg",
+        "sha256": "77bc87cbf8daecd40272f43fe38f5f56178e3b75e2078d4a2749a5099c025645",
+        "sizeBytes": 2916870
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.3.0",
-      "digest": null
+      "image": "ghcr.io/fdbase/channel-plugin:0.8.0",
+      "digest": "sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d"
     }
   }
 }

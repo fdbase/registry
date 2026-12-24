@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.channel-discord",
   "slug": "channel-discord",
-  "version": "0.3.0",
-  "minHostVersion": "0.3.0",
+  "version": "0.8.0",
+  "minHostVersion": "0.8.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "channel",
   "license": "Apache-2.0",
@@ -32,24 +32,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-discord/v0.3.0/channel-discord-0.3.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-discord-0.8.0-linux-amd64.fdbpkg",
+        "sha256": "677347d292ac217de7db3070d2aa835b78fdce4790930374f399fb35b52f9374",
+        "sizeBytes": 3130756
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-discord/v0.3.0/channel-discord-0.3.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-discord-0.8.0-linux-arm64.fdbpkg",
+        "sha256": "055b8971883ed041d36655fde47c751f3d6042d3b84b5be34e076c55a389b682",
+        "sizeBytes": 2822045
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/channel-discord/v0.3.0/channel-discord-0.3.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-discord-0.8.0-darwin-arm64.fdbpkg",
+        "sha256": "14c80e2b416b3c9d4bafc0c15353ac1c40ee47f4dfb94de12a3f70a47cfc936a",
+        "sizeBytes": 2917003
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.3.0",
-      "digest": null
+      "image": "ghcr.io/fdbase/channel-plugin:0.8.0",
+      "digest": "sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d"
     }
   }
 }

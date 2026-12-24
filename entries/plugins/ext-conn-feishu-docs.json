@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-feishu-docs",
   "slug": "ext-conn-feishu-docs",
-  "version": "1.0.0",
-  "minHostVersion": "0.3.0",
+  "version": "0.8.0",
+  "minHostVersion": "0.8.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "connector",
   "license": "Apache-2.0",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-conn-feishu-docs/v1.0.0/ext-conn-feishu-docs-1.0.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/ext-conn-feishu-docs-0.8.0-linux-amd64.fdbpkg",
+        "sha256": "07786347776fa6656ddc0e2d472e88e3c7db4fc5931bb899be131fd9c53e9a60",
+        "sizeBytes": 2945666
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-conn-feishu-docs/v1.0.0/ext-conn-feishu-docs-1.0.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/ext-conn-feishu-docs-0.8.0-linux-arm64.fdbpkg",
+        "sha256": "5c4d38589fc0649e21ed001bc7e70e3882213c801c878512dc8f7c94ccd8ec3a",
+        "sizeBytes": 2654092
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-conn-feishu-docs/v1.0.0/ext-conn-feishu-docs-1.0.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/ext-conn-feishu-docs-0.8.0-darwin-arm64.fdbpkg",
+        "sha256": "d865e472a13ccb775ce43c9b51e486fb929ca8c6f5a36d4bed48fd9f7a8e150e",
+        "sizeBytes": 2740676
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-feishu-docs:1.0.0",
-      "digest": null
+      "image": "ghcr.io/fdbase/ext-conn-feishu-docs:0.8.0",
+      "digest": "sha256:5c2d80c52f70490e904ffc0ea2c256bb116f212734416d57392f0ec361f7b3b2"
     }
   }
 }
