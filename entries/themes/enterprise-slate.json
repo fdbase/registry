@@ -26,9 +26,9 @@
   },
   "artifacts": {
     "fdbpkg": {
-      "url": "https://github.com/fdbase/templates/releases/download/v0.8.1/enterprise-slate-1.0.1.fdbpkg",
-      "sha256": "f8e0346c773e3a82d205c255945f7c07f62fa1dc1d278f13b6d59c11c440229b",
-      "sizeBytes": 2819,
+      "url": "https://github.com/fdbase/templates/releases/download/v0.9.0/enterprise-slate-1.0.1.fdbpkg",
+      "sha256": "75d03e5412bbe5952e06f9c34e9eba33f875177fcd67ef5ef22dadd69d8ef381",
+      "sizeBytes": 2794,
       "maxSizeBytes": 16777216
     }
   }

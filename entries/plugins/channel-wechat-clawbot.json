@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-wechat-clawbot",
   "slug": "channel-wechat-clawbot",
-  "version": "0.9.0",
+  "version": "0.10.1",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-wechat-clawbot-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "d35b569b20847c2fe3b4e178344be825894824051269605ce29c9e99766a94e6",
-        "sizeBytes": 3162227
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-wechat-clawbot-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "d0c1b7eb0368e0e6a7422cb5eef32ab5312df5d9e410f762b89ff68282c6006f",
+        "sizeBytes": 3165639
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-wechat-clawbot-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "53141a7372cd45c9fb647d5179df4b54625b26dad76bbdf6d24fe99bc776f940",
-        "sizeBytes": 2852330
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-wechat-clawbot-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "27db262046a885fccfd8b13744b60e8ee674e8c7dead850515f04d8c3e00bd7c",
+        "sizeBytes": 2856859
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-wechat-clawbot-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "e1594b683d182f493480a3c3b71d69483e8b8daac205b5986b7b61e58008e39d",
-        "sizeBytes": 2951136
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-wechat-clawbot-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "c1de6f5bc81241f69f66b36aa7f1d3c6c7a086c4a66054f01a1e3de0a690ebcd",
+        "sizeBytes": 2953885
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
-      "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
+      "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
+      "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
     }
   }
 }

@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-teams",
   "slug": "channel-teams",
-  "version": "0.9.0",
+  "version": "0.10.1",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -32,24 +32,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-teams-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "d3138e5b7cdd5c634290f7ed90cbc6689c8c615a5f759c6ed66598e8233fb9b6",
-        "sizeBytes": 3162400
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-teams-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "2ff5203a5ac847de4c2042b6f4a7a61721381b0b1b6684cb1353738100ebfdad",
+        "sizeBytes": 3165947
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-teams-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "007d7f3e7f733f6391b14322a3c7fb1b343e47bef658cccb1bc8f829bc1330cc",
-        "sizeBytes": 2852703
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-teams-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "4f080c6b279f12cece1b17508133a9bf66b1f0cdfb222d4aa29cabb0182c58ee",
+        "sizeBytes": 2857086
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-teams-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "f3a38131edca3bb6848448d13f7e565428edc72d764654d30d4766e1727ffbd4",
-        "sizeBytes": 2951253
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-teams-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "99a4dc287ef74fbb7e27f12c69e9ab71cbe0aa1ac1d7304cb154211ace043e93",
+        "sizeBytes": 2954159
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
-      "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
+      "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
+      "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
     }
   }
 }

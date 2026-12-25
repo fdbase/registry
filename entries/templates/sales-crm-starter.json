@@ -26,7 +26,7 @@
   "requiresPlugins": [],
   "artifacts": {
     "fdbpkg": {
-      "url": "https://github.com/fdbase/templates/releases/download/v0.8.1/sales-crm-starter-0.3.1.fdbpkg",
+      "url": "https://github.com/fdbase/templates/releases/download/v0.9.0/sales-crm-starter-0.3.1.fdbpkg",
       "sha256": "30adc3e5ef407e060392e270ee9be90e1df99add7018466b2de67a67ea5ee2e9",
       "sizeBytes": 6582,
       "maxSizeBytes": 16777216

@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-office-preview",
   "slug": "ext-office-preview",
-  "version": "0.9.0",
+  "version": "0.10.1",
   "minHostVersion": "0.9.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-preview-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "3aa9a3c4ffc27e3b973b6b2bfc206a6d1cb4112d64c7affafa02cd8d991ef08b",
-        "sizeBytes": 3209513
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-preview-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "34f01d5aca267c63067b4509addc2daf056c80754d76f7ef8077a46a5171d217",
+        "sizeBytes": 3228668
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-preview-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "e7c218bae661dfdfbfe0855b4d1483baa7fca49bef685802cc2d9ffa68c5e6c2",
-        "sizeBytes": 2896034
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-preview-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "84259d125c2f2475e60db07304658855331a2ba9422aab2fd95245233de8d9b6",
+        "sizeBytes": 2909996
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-preview-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "ade305112a7146d6713b60bee49d77badfefb858adee1e22ca1bd7c5d3b0514f",
-        "sizeBytes": 2988400
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-preview-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "165940b98f26fdcedd12dfef3917bb53e004904cff406a63420745bb76646b83",
+        "sizeBytes": 3006884
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-office-preview:0.9.0",
-      "digest": "sha256:2ab8574e1f04cb2fddc163350ceeffdc4c2f02eb2c1d311d2c0f4ae9be7aa707"
+      "image": "ghcr.io/fdbase/ext-office-preview:0.10.1",
+      "digest": "sha256:203992b8a7c0834eaba045ecc88e3b467cbfc72d609c8942c1591fcd6ca39f55"
     }
   }
 }

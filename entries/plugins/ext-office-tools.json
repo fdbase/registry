@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-office-tools",
   "slug": "ext-office-tools",
-  "version": "0.9.0",
+  "version": "0.10.1",
   "minHostVersion": "0.9.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-tools-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "7c86df1d67ea9b28db2b93cb21e4aef5f8897a57434015e52252132853749509",
-        "sizeBytes": 3084312
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-tools-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "5917fdde3ba2626cc0443301827507426315039b4d666406f0c53d970b3018a2",
+        "sizeBytes": 3103325
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-tools-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "f5a03cbb6a1aef0f5e916ff728a2dbb32ef0c1f94fc7e56fee96b1afa7631fb9",
-        "sizeBytes": 2778156
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-tools-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "0a59baf9fdbed5281a02ed202b0b9cbdca245f33357a9dcc240563d1c5547098",
+        "sizeBytes": 2795160
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-tools-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "5bfc1f1c4afacde78ac9e4712cb7162e84ff3511324b111a8e9d6a242fd66a5a",
-        "sizeBytes": 2875149
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-tools-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "0b3b0c3a9b2c7a53fdccc1fdd7cec558b3f08cbe4c8a11446ba575200adb513d",
+        "sizeBytes": 2892250
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-office-tools:0.9.0",
-      "digest": "sha256:5572dac507f2f392544c8df6ae757ef8748fd090349eae27e0155ddcdb6c809c"
+      "image": "ghcr.io/fdbase/ext-office-tools:0.10.1",
+      "digest": "sha256:c6138ecd09dcd03dfd7ac1b53e77c0d93732322ca06bf88cdeb4fca15338c78f"
     }
   }
 }

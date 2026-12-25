@@ -6,7 +6,7 @@
   "version": "1.0.0",
   "minHostVersion": "0.10.0",
   "tier": "tier1",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "license": "Apache-2.0",
   "repository": "https://github.com/fdbase/templates",
@@ -29,8 +29,8 @@
   "artifacts": {
     "fdbpkg": {
       "url": "https://github.com/fdbase/templates/releases/download/v0.9.0/project-delivery-starter-1.0.0.fdbpkg",
-      "sha256": null,
-      "sizeBytes": null,
+      "sha256": "813d187a0bd85d8411213d39977f4bf773d9bf7f6a14dc551ae50d846e8f398d",
+      "sizeBytes": 15489,
       "maxSizeBytes": 16777216
     }
   }

@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-github",
   "slug": "ext-conn-github",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "connector",
   "license": "Apache-2.0",
@@ -30,24 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-github-0.10.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-github-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "3d0ef818ed72f9d80c5cc4f9a89d29780a2b26c51e854a4bce1e61fdd49059ef",
+        "sizeBytes": 2980767
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-github-0.10.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-github-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "d166991b6d493ac1f7b80c070268405806f5bb4485f06143614e3cf915914fad",
+        "sizeBytes": 2685695
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-github-0.10.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-github-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "510c338faa53c8dd0b889c1dd8dd91b4e72083ff64e59279f3d6d556cdb04bd4",
+        "sizeBytes": 2773826
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-github:0.10.0",
-      "digest": null
+      "image": "ghcr.io/fdbase/ext-conn-github:0.10.1",
+      "digest": "sha256:20c6a257fccc4e7bd35fd250fe22d44454b354eeebe767253ddde103c5967a8e"
     }
   }
 }

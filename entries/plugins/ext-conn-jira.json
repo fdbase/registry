@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-jira",
   "slug": "ext-conn-jira",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "connector",
   "license": "Apache-2.0",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-jira-0.10.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-jira-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "b2ac486f06948eaf6a1b6eb150202ccfeb0b20f57381ed3b5d6037640bedbb74",
+        "sizeBytes": 2996387
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-jira-0.10.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-jira-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "c56c126f837cafa0723386136edb44c53cf6ee8b0348655a54bc7040b568bc6b",
+        "sizeBytes": 2700019
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-jira-0.10.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-jira-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "85d955153a673c7f334ceb004fe4c33b46216f13eb006c00d7c342ff6ba45c8c",
+        "sizeBytes": 2789723
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-jira:0.10.0",
-      "digest": null
+      "image": "ghcr.io/fdbase/ext-conn-jira:0.10.1",
+      "digest": "sha256:5c089fa2632b1167374544a30d32673fb002f99190c02edf91e5b28b3392d23f"
     }
   }
 }

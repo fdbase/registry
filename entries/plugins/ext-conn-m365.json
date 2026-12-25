@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-m365",
   "slug": "ext-conn-m365",
-  "version": "0.9.0",
+  "version": "0.10.1",
   "minHostVersion": "0.9.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-m365-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "d4c4253e836a1ac3a77cbcb8a43b9602a05cb0e7c0c78faf87a4c262fba954b7",
-        "sizeBytes": 2964681
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-m365-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "e00a815281653702c539ae135014b56ccdb662b473e29367931670d841608553",
+        "sizeBytes": 2983154
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-m365-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "77a1310a99a639f04c18879e79fa2d8028399b6430b5908878af3f4e715e91f0",
-        "sizeBytes": 2671233
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-m365-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "fb15199bdf3b4cd8bbddc4aa474c2804196d7cb32814bf76040a6810db61a8d7",
+        "sizeBytes": 2688680
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-m365-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "91e57caca1218fe3796682cceeff4803e69d2003ba06c1b9a06498ae9d0604cd",
-        "sizeBytes": 2760477
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-m365-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "90ec1a8397c81c907be901330cd31827b22a4ce3e58a4da9fe52d2f5a1ba3837",
+        "sizeBytes": 2776431
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-m365:0.9.0",
-      "digest": "sha256:42964ab425bca21a0199048837d8cb3821a06ab572981f3b6f10a8010d277183"
+      "image": "ghcr.io/fdbase/ext-conn-m365:0.10.1",
+      "digest": "sha256:5322df60258ba6350a5deb7a996c6ad53a764373abb3b752085ee8d273549d6d"
     }
   }
 }
