@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-email",
   "slug": "channel-email",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -21,8 +21,8 @@
     "zh-CN": "企业邮箱（SMTP/IMAP & XOAUTH2）"
   },
   "description": {
-    "en": "Poll inbound emails over IMAP, parse MIME threads and attachments, and send approval cards and replies via TLS SMTP with XOAUTH2 or password authentication.",
-    "zh-CN": "通过 IMAP 轮询解析入站邮件与附件，支持 Gmail/M365 XOAUTH2 凭据刷新，经由 TLS SMTP 发送审批通知与线程回复。"
+    "en": "Governed outbound email thread reply executor (HITL approved_payload_hash, In-Reply-To/References threading, streaming attachments, rate-limit breaker) and IMAP/XOAUTH2 notification channel.",
+    "zh-CN": "受 L1 HITL 审批哈希强校验的合规邮件线程外发出口（In-Reply-To/References 线程串联、流式附件与出站频控熔断）及 IMAP/XOAUTH2 通知通道。"
   },
   "egressDomains": [
     "oauth2.googleapis.com",
@@ -35,24 +35,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "436a999854e2d0d9f92acfb2df6a6ce7cf96b32fdd917e5b8b69fd2423e20bad",
-        "sizeBytes": 3042915
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/channel-email-0.13.0-linux-amd64.fdbpkg",
+        "sha256": "3dac3c6fe5a560bbb00dc4305901ea490286230154fb2c46c69831dbbc2fcd75",
+        "sizeBytes": 3102534
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "82bb011b88a3c33e30c137d1b03fc5865750ee14a0b2a478f47b3669cb0e8590",
-        "sizeBytes": 2743538
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/channel-email-0.13.0-linux-arm64.fdbpkg",
+        "sha256": "e0e175f9885050a8ffdb16e4ad12db2f40e67db18363920e46e9d88d60c93a4a",
+        "sizeBytes": 2796771
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "6f1b0ebb01b028223d456f9c2ee3287c716baee1b0297593aa12c0741ea7d0f8",
-        "sizeBytes": 2837139
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/channel-email-0.13.0-darwin-arm64.fdbpkg",
+        "sha256": "75ec2f56e5931f5026440557c85399cf3472a53fea8e44e7995e267f8d586e28",
+        "sizeBytes": 2892374
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-email:0.12.0",
-      "digest": "sha256:a2998b7f0e49b3dc611eb836f67d31a9dac2ca302ba317156e6a1cfc746d093d"
+      "image": "ghcr.io/fdbase/channel-email:0.13.0",
+      "digest": "sha256:f62663eebf8b27bb128a8d266c696e0d20aaf1c7e29524f9870b7f3cf36c8bbd"
     }
   }
 }

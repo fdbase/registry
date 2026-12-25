@@ -74,17 +74,18 @@ class BuildIndexTest(unittest.TestCase):
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertEqual(doc1["counts"]["plugins"], 50)
-        self.assertEqual(doc1["counts"]["templates"], 8)
+        self.assertEqual(doc1["counts"]["plugins"], 51)
+        self.assertEqual(doc1["counts"]["templates"], 10)
         self.assertEqual(doc1["counts"]["themes"], 3)
         self.assertEqual(doc1["counts"]["presets"], 4)
-        self.assertEqual(doc1["counts"]["total"], 61)
-        self.assertEqual(doc1["counts"]["published"], 52)
+        self.assertEqual(doc1["counts"]["total"], 64)
+        self.assertEqual(doc1["counts"]["published"], 55)
         plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
         plugin_slugs = set(plugin_by_slug.keys())
         self.assertTrue(
             {
                 "channel-email",
+                "ext-mail-archive",
                 "channel-feishu",
                 "channel-wecom",
                 "ext-conn-feishu-bitable",
@@ -137,11 +138,22 @@ class BuildIndexTest(unittest.TestCase):
             self.assertEqual(ws_entry["tier"], "tier2")
             self.assertEqual(ws_entry["status"], "upcoming")
             self.assertEqual(ws_entry["repository"], "https://github.com/fdbase/workspace-suite")
-        for p6_chan in ("channel-email", "channel-feishu", "channel-wecom"):
+        for p6_chan in ("channel-feishu", "channel-wecom"):
             self.assertEqual(plugin_by_slug[p6_chan]["version"], "0.12.0")
             self.assertEqual(plugin_by_slug[p6_chan]["status"], "published")
             self.assertEqual(plugin_by_slug[p6_chan]["category"], "channel")
             self.assertTrue(plugin_by_slug[p6_chan]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        self.assertEqual(plugin_by_slug["channel-email"]["version"], "0.13.0")
+        self.assertEqual(plugin_by_slug["channel-email"]["status"], "published")
+        self.assertEqual(plugin_by_slug["channel-email"]["category"], "channel")
+        self.assertTrue(plugin_by_slug["channel-email"]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        mail_arc = plugin_by_slug["ext-mail-archive"]
+        self.assertEqual(mail_arc["id"], "fdbase.ext-mail-archive")
+        self.assertEqual(mail_arc["version"], "0.13.0")
+        self.assertEqual(mail_arc["tier"], "tier2")
+        self.assertEqual(mail_arc["status"], "published")
+        self.assertEqual(mail_arc["category"], "connector")
+        self.assertTrue(mail_arc["artifacts"]["oci"]["digest"].startswith("sha256:"))
         for p6_conn in ("ext-conn-feishu-bitable", "ext-conn-feishu-drive", "ext-conn-gdrive"):
             self.assertEqual(plugin_by_slug[p6_conn]["version"], "0.12.0")
             self.assertEqual(plugin_by_slug[p6_conn]["status"], "published")
@@ -188,6 +200,16 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(tmpl_by_slug["meeting-ontology-pack"]["tier"], "tier1")
         self.assertEqual(tmpl_by_slug["meeting-ontology-pack"]["certification"], "gold")
         self.assertEqual(tmpl_by_slug["meeting-ontology-pack"]["requiresPlugins"], [])
+        for mail_tmpl, req_plugins in (
+            ("trade-mail-workbench", ["ext-mail-archive", "channel-email", "ext-ambient-capture", "ext-atomic-handover"]),
+            ("sales-mail-archive-handover", ["ext-mail-archive", "ext-atomic-handover", "channel-email"]),
+        ):
+            self.assertIn(mail_tmpl, tmpl_by_slug)
+            self.assertEqual(tmpl_by_slug[mail_tmpl]["version"], "1.0.0")
+            self.assertEqual(tmpl_by_slug[mail_tmpl]["tier"], "tier1")
+            self.assertEqual(tmpl_by_slug[mail_tmpl]["status"], "published")
+            self.assertEqual(tmpl_by_slug[mail_tmpl]["certification"], "gold")
+            self.assertEqual(tmpl_by_slug[mail_tmpl]["requiresPlugins"], req_plugins)
         self.assertLessEqual(
             tmpl_by_slug["meeting-ontology-pack"]["artifacts"]["fdbpkg"]["maxSizeBytes"],
             build_index.MAX_TIER1_BYTES,

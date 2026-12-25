@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-mail-archive",
+  "slug": "ext-mail-archive",
+  "version": "0.13.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "connector",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Enterprise Mail Archive & Memory",
+    "zh-CN": "企业邮件档案与记忆引擎"
+  },
+  "description": {
+    "en": "High-throughput multi-source enterprise email archiver (IMAP, M365 Graph, Gmail API, passive TLS SMTP Journal) with streaming S3 CAS deduplication, PG17 isolated storage, wash-on-ingest semantic extraction, fail-closed ACLs, and Ontology binding.",
+    "zh-CN": "高吞吐多源企业邮件归档与记忆引擎（支持 IMAP / M365 Graph / Gmail API / 被动 TLS SMTP 合规归档）：流式 S3 CAS 去重、PG17 独立隔离存储、三段式入库即洗、单存多权零信任权限与企业本体自动归集。"
+  },
+  "egressDomains": [
+    "graph.microsoft.com",
+    "login.microsoftonline.com",
+    "gmail.googleapis.com",
+    "oauth2.googleapis.com",
+    "imap.gmail.com",
+    "outlook.office365.com",
+    "imap.exmail.qq.com",
+    "imap.qiye.aliyun.com",
+    "imaphz.qiye.163.com",
+    "imap.263.net"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/ext-mail-archive-0.13.0-linux-amd64.fdbpkg",
+        "sha256": "ce41f11d04017a0b89d80ae330c4da845a67cbcc5d9e2d6857a5b5ae33d598fc",
+        "sizeBytes": 4842265
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/ext-mail-archive-0.13.0-linux-arm64.fdbpkg",
+        "sha256": "e77e018d5030cc6a6630e79434baf5210e3e7fe2a3662db7a89c5ed3f760bc3f",
+        "sizeBytes": 4414616
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/ext-mail-archive-0.13.0-darwin-arm64.fdbpkg",
+        "sha256": "901564ba55b84767c8589612e29788c5942237ba38f0eb23d7b4586227fee379",
+        "sizeBytes": 4602840
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-mail-archive:0.13.0",
+      "digest": "sha256:247ed14a98d8e1e2bf2ccd3a44770a8e8fb415c4a551b8f49080ff2f9af19b8c"
+    }
+  }
+}
