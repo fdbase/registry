@@ -74,11 +74,11 @@ class BuildIndexTest(unittest.TestCase):
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertEqual(doc1["counts"]["plugins"], 11)
+        self.assertEqual(doc1["counts"]["plugins"], 10)
         self.assertEqual(doc1["counts"]["templates"], 3)
         self.assertEqual(doc1["counts"]["themes"], 3)
-        self.assertEqual(doc1["counts"]["total"], 17)
-        self.assertEqual(doc1["counts"]["published"], 17)
+        self.assertEqual(doc1["counts"]["total"], 16)
+        self.assertEqual(doc1["counts"]["published"], 16)
 
     def test_02_rejects_duplicate_slug_across_species(self) -> None:
         with tempfile.TemporaryDirectory() as td:
