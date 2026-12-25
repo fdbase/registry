@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-local-asr",
+  "slug": "ext-local-asr",
+  "version": "0.9.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "asr",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Local ASR & Speaker Diarization",
+    "zh-CN": "本地语音转写与声纹引擎"
+  },
+  "description": {
+    "en": "Privacy-first local speech-to-text, 192d CAM++ speaker diarization, 0.1s zero-GPU reprocessing, and vocabulary evolution plugin supporting Mac Tier C (zero resident VRAM) sidecars and Linux GPU Tier D OCI containers over ext/wire v2.",
+    "zh-CN": "隐私优先的本地语音转写、192 维 CAM++ 声纹分离、0.1 秒零 GPU 重处理与词库自进化插件，通过 ext/wire v2 双形态支持 Mac Tier C 零常驻显存 Sidecar 与 Linux GPU Tier D OCI 容器。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-local-asr:0.9.0",
+      "digest": null
+    }
+  }
+}

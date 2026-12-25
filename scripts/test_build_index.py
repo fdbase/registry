@@ -74,12 +74,13 @@ class BuildIndexTest(unittest.TestCase):
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertEqual(doc1["counts"]["plugins"], 32)
-        self.assertEqual(doc1["counts"]["templates"], 4)
+        self.assertEqual(doc1["counts"]["plugins"], 34)
+        self.assertEqual(doc1["counts"]["templates"], 5)
         self.assertEqual(doc1["counts"]["themes"], 3)
-        self.assertEqual(doc1["counts"]["total"], 39)
+        self.assertEqual(doc1["counts"]["total"], 42)
         self.assertEqual(doc1["counts"]["published"], 39)
-        plugin_slugs = {p["slug"] for p in doc1["plugins"]}
+        plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
+        plugin_slugs = set(plugin_by_slug.keys())
         self.assertTrue(
             {
                 "ext-pm",
@@ -98,11 +99,23 @@ class BuildIndexTest(unittest.TestCase):
                 "ext-ai-ledger",
                 "ext-erp-sync",
                 "ext-tencent-meeting",
+                "ext-local-asr",
+                "ext-webhook-ingest",
             }.issubset(plugin_slugs)
         )
+        self.assertEqual(plugin_by_slug["ext-local-asr"]["category"], "asr")
+        self.assertEqual(plugin_by_slug["ext-local-asr"]["id"], "fdbase.ext-local-asr")
+        self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["category"], "audio_bridge")
+        self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["id"], "fdbase.ext-webhook-ingest")
+        self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["version"], "0.10.0")
         tmpl_by_slug = {t["slug"]: t for t in doc1["templates"]}
         self.assertIn("project-delivery-starter", tmpl_by_slug)
         self.assertEqual(tmpl_by_slug["project-delivery-starter"]["requiresPlugins"], ["ext-pm"])
+        self.assertIn("card-omi-ble-opus", tmpl_by_slug)
+        self.assertEqual(tmpl_by_slug["card-omi-ble-opus"]["templateKind"], "device_card")
+        self.assertEqual(tmpl_by_slug["card-omi-ble-opus"]["tier"], "tier1")
+        self.assertEqual(tmpl_by_slug["card-omi-ble-opus"]["requiresPlugins"], [])
+        self.assertLessEqual(tmpl_by_slug["card-omi-ble-opus"]["artifacts"]["fdbpkg"]["maxSizeBytes"], 16 * 1024)
 
     def test_02_rejects_duplicate_slug_across_species(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -574,6 +587,49 @@ class BuildIndexTest(unittest.TestCase):
             (hygiene_repo / "leaked.pem").write_text(priv_path.read_text("utf-8"), encoding="utf-8")
             leak_errs = HYGIENE.check_repo_hygiene(hygiene_repo)
             self.assertTrue(any("private key block" in e for e in leak_errs))
+
+    def test_20_adr0005_four_species_lock_voice_categories_and_device_card_cap(self) -> None:
+        # ADR-0005 four-species boundary MUST remain immutable
+        self.assertEqual(
+            build_index.SPECIES_DIRS,
+            {"plugin": "plugins", "template": "templates", "theme": "themes"},
+        )
+        self.assertIn("asr", build_index.ALLOWED_PLUGIN_CATEGORIES)
+        self.assertIn("audio_bridge", build_index.ALLOWED_PLUGIN_CATEGORIES)
+        self.assertEqual(build_index.MAX_DEVICE_CARD_BYTES, 16 * 1024)
+
+        plugin = json.loads((REPO_ROOT / "entries/plugins/ext-local-asr.json").read_text("utf-8"))
+        bad_cat = copy.deepcopy(plugin)
+        bad_cat["category"] = "firmware"
+        errs_cat = build_index.validate_entry(bad_cat, "plugin", bad_cat["slug"], "entries/plugins/ext-local-asr.json")
+        self.assertTrue(any("category" in e for e in errs_cat))
+
+        card = json.loads((REPO_ROOT / "entries/templates/card-omi-ble-opus.json").read_text("utf-8"))
+        self.assertEqual(
+            build_index.validate_entry(card, "template", card["slug"], "entries/templates/card-omi-ble-opus.json"),
+            [],
+        )
+
+        bad_card_size = copy.deepcopy(card)
+        bad_card_size["artifacts"]["fdbpkg"]["maxSizeBytes"] = 16 * 1024 + 1
+        errs_size = build_index.validate_entry(
+            bad_card_size, "template", bad_card_size["slug"], "entries/templates/card-omi-ble-opus.json"
+        )
+        self.assertTrue(any("device_card" in e and "16384" in e for e in errs_size))
+
+        bad_card_kind = copy.deepcopy(card)
+        bad_card_kind["templateKind"] = "firmware_blob"
+        errs_kind = build_index.validate_entry(
+            bad_card_kind, "template", bad_card_kind["slug"], "entries/templates/card-omi-ble-opus.json"
+        )
+        self.assertTrue(any("templateKind" in e for e in errs_kind))
+
+        bad_card_code = copy.deepcopy(card)
+        bad_card_code["artifacts"]["binaries"] = {"linux-amd64": "https://github.com/fdbase/templates/bad"}
+        errs_code = build_index.validate_entry(
+            bad_card_code, "template", bad_card_code["slug"], "entries/templates/card-omi-ble-opus.json"
+        )
+        self.assertTrue(any("zero-code template must not declare 'binaries'" in e for e in errs_code))
 
 
 if __name__ == "__main__":
