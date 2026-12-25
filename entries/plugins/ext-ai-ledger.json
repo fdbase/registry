@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-ai-ledger",
+  "slug": "ext-ai-ledger",
+  "version": "0.11.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "tool",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "AI Workload & Cost Ledger",
+    "zh-CN": "AI 工作量与花费账本"
+  },
+  "description": {
+    "en": "Exact integer micro-unit AI cost accounting, multi-dimensional department/employee/project attribution, human-hours ROI tracking, budget guardrails, and finance-ready CSV/Markdown statements.",
+    "zh-CN": "算清每一笔 AI 真实花费与产出：纯整数微元精确计账，按部门、员工、项目与模型多维归属分摊，自动核算节省工时与回本倍数并导出财务对账单。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-ledger-0.11.0-linux-amd64.fdbpkg",
+        "sha256": "9cab55f93fe9342e1ba5557f5c6ae36ba26284676a6d65c448c258b5d53e814a",
+        "sizeBytes": 4091642
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-ledger-0.11.0-linux-arm64.fdbpkg",
+        "sha256": "f097a4420f733576017422f505ff5ec7ed5e0f5251a6dc71ac4db9459888c83f",
+        "sizeBytes": 3695458
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-ledger-0.11.0-darwin-arm64.fdbpkg",
+        "sha256": "d1cc6a9f930c77f0e14ee8e4f9b77493f0ca45cfde36214f6ac870f15ab6c83e",
+        "sizeBytes": 3861953
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-ai-ledger:0.11.0",
+      "digest": "sha256:c42e32946b4101bfc40d2f3703469f20dd5a7108403e7defa019c9e28eb361d7"
+    }
+  }
+}

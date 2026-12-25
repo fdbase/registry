@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-atomic-handover",
+  "slug": "ext-atomic-handover",
+  "version": "0.11.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "tool",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "One-Click Employee Handover",
+    "zh-CN": "员工离职一键交接"
+  },
+  "description": {
+    "en": "Inventory and atomically hand over customers, active orders, open receivables, partner portals, pending approvals, and AI assistants during offboarding with dry-run checks and one-click rollback.",
+    "zh-CN": "员工离职或转岗时一键盘点并原子交接客户档案、在途订单、未结应收、对账页、待办审批与 AI 助手，支持预演查漏、误操作回滚与自动汇编交接手册。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-atomic-handover-0.11.0-linux-amd64.fdbpkg",
+        "sha256": "fa3d4b0a71a1513873897cf70f6cb02be30f27f3af664e262ec2babe6a0d1aaa",
+        "sizeBytes": 4119899
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-atomic-handover-0.11.0-linux-arm64.fdbpkg",
+        "sha256": "63fa3698e812c7d7e4c44b37afc945841b623c277b77ec26dfb47507a49a39ec",
+        "sizeBytes": 3718649
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-atomic-handover-0.11.0-darwin-arm64.fdbpkg",
+        "sha256": "26679e813f6bef7ac308ac701c859b74c40454bf35bd70c2403b8899e5d2b82b",
+        "sizeBytes": 3885261
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-atomic-handover:0.11.0",
+      "digest": "sha256:c31910b54d946e7f262c17a1c8e1f45a0955c7b41a86bbedce319560543fd0f7"
+    }
+  }
+}
