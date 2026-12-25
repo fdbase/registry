@@ -74,12 +74,12 @@ class BuildIndexTest(unittest.TestCase):
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertEqual(doc1["counts"]["plugins"], 51)
-        self.assertEqual(doc1["counts"]["templates"], 10)
+        self.assertEqual(doc1["counts"]["plugins"], 52)
+        self.assertEqual(doc1["counts"]["templates"], 12)
         self.assertEqual(doc1["counts"]["themes"], 3)
         self.assertEqual(doc1["counts"]["presets"], 4)
-        self.assertEqual(doc1["counts"]["total"], 64)
-        self.assertEqual(doc1["counts"]["published"], 55)
+        self.assertEqual(doc1["counts"]["total"], 67)
+        self.assertEqual(doc1["counts"]["published"], 58)
         plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
         plugin_slugs = set(plugin_by_slug.keys())
         self.assertTrue(
@@ -120,6 +120,7 @@ class BuildIndexTest(unittest.TestCase):
                 "ext-sheet",
                 "ext-dify-runtime",
                 "ext-js-connectors",
+                "plugin-tables-pro",
             }.issubset(plugin_slugs)
         )
         self.assertEqual(plugin_by_slug["ext-local-asr"]["category"], "asr")
@@ -154,11 +155,25 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(mail_arc["status"], "published")
         self.assertEqual(mail_arc["category"], "connector")
         self.assertTrue(mail_arc["artifacts"]["oci"]["digest"].startswith("sha256:"))
-        for p6_conn in ("ext-conn-feishu-bitable", "ext-conn-feishu-drive", "ext-conn-gdrive"):
+        self.assertEqual(plugin_by_slug["ext-conn-feishu-bitable"]["version"], "0.14.0")
+        self.assertEqual(plugin_by_slug["ext-conn-feishu-bitable"]["status"], "published")
+        self.assertEqual(plugin_by_slug["ext-conn-feishu-bitable"]["category"], "connector")
+        self.assertTrue(plugin_by_slug["ext-conn-feishu-bitable"]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        for p6_conn in ("ext-conn-feishu-drive", "ext-conn-gdrive"):
             self.assertEqual(plugin_by_slug[p6_conn]["version"], "0.12.0")
             self.assertEqual(plugin_by_slug[p6_conn]["status"], "published")
             self.assertEqual(plugin_by_slug[p6_conn]["category"], "connector")
             self.assertTrue(plugin_by_slug[p6_conn]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        tables_pro = plugin_by_slug["plugin-tables-pro"]
+        self.assertEqual(tables_pro["id"], "fdbase.plugin-tables-pro")
+        self.assertEqual(tables_pro["version"], "1.0.0")
+        self.assertEqual(tables_pro["tier"], "tier1.5")
+        self.assertEqual(tables_pro["renderMode"], "trusted_esm")
+        self.assertEqual(tables_pro["hostSdkRange"], ">=1.0.0 <2.0.0")
+        self.assertEqual(tables_pro["status"], "published")
+        self.assertEqual(tables_pro["category"], "office")
+        self.assertEqual(tables_pro["egressDomains"], [])
+        self.assertLessEqual(tables_pro["artifacts"]["fdbpkg"]["sizeBytes"], build_index.MAX_TIER1_BYTES)
         for v012_office in ("ext-office-tools", "ext-slides", "ext-whiteboard", "ext-sheet"):
             self.assertEqual(plugin_by_slug[v012_office]["version"], "0.12.0")
             self.assertEqual(plugin_by_slug[v012_office]["status"], "published")
@@ -203,6 +218,8 @@ class BuildIndexTest(unittest.TestCase):
         for mail_tmpl, req_plugins in (
             ("trade-mail-workbench", ["ext-mail-archive", "channel-email", "ext-ambient-capture", "ext-atomic-handover"]),
             ("sales-mail-archive-handover", ["ext-mail-archive", "ext-atomic-handover", "channel-email"]),
+            ("trade-quote-bitable", ["plugin-tables-pro"]),
+            ("feishu-crm-migration", ["plugin-tables-pro", "ext-conn-feishu-bitable"]),
         ):
             self.assertIn(mail_tmpl, tmpl_by_slug)
             self.assertEqual(tmpl_by_slug[mail_tmpl]["version"], "1.0.0")
@@ -831,6 +848,33 @@ class BuildIndexTest(unittest.TestCase):
             bad_js_pub, "plugin", bad_js_pub["slug"], "entries/plugins/ext-js-connectors.json"
         )
         self.assertTrue(any("published OCI artifact requires pinned" in e for e in errs_js_pub))
+
+    def test_23_tier15_trusted_esm_plugin_validation(self) -> None:
+        tables_pro = json.loads((REPO_ROOT / "entries/plugins/plugin-tables-pro.json").read_text("utf-8"))
+        self.assertEqual(
+            build_index.validate_entry(tables_pro, "plugin", tables_pro["slug"], "entries/plugins/plugin-tables-pro.json"),
+            [],
+        )
+
+        bad_egress = copy.deepcopy(tables_pro)
+        bad_egress["egressDomains"] = ["example.com"]
+        bad_egress["renderMode"] = "iframe"
+        bad_egress["artifacts"]["oci"] = {"image": "ghcr.io/fdbase/plugin-tables-pro:1.0.0", "digest": None}
+        errs = build_index.validate_entry(
+            bad_egress, "plugin", bad_egress["slug"], "entries/plugins/plugin-tables-pro.json"
+        )
+        self.assertTrue(any("must not declare 'oci'" in e for e in errs))
+        self.assertTrue(any("must declare empty egressDomains" in e for e in errs))
+        self.assertTrue(any("renderMode must be 'trusted_esm'" in e for e in errs))
+
+        bad_oversized = copy.deepcopy(tables_pro)
+        bad_oversized["artifacts"]["fdbpkg"]["sizeBytes"] = build_index.MAX_TIER1_BYTES + 1
+        bad_oversized["artifacts"]["fdbpkg"]["sha256"] = None
+        errs_size = build_index.validate_entry(
+            bad_oversized, "plugin", bad_oversized["slug"], "entries/plugins/plugin-tables-pro.json"
+        )
+        self.assertTrue(any("sizeBytes" in e for e in errs_size))
+        self.assertTrue(any("published asset requires 64-hex sha256" in e for e in errs_size))
 
 
 if __name__ == "__main__":
