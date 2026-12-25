@@ -13,7 +13,7 @@ Catalog repository for the [FDBase](https://github.com/fdbase/fdbase) extension 
 
 ```text
 entries/
-  plugins/                    # Standalone plugins (chat channels & document connectors)
+  plugins/                    # Standalone plugins (channels, connectors, Office & project management)
   templates/                  # No-code business templates
   themes/                     # No-code visual themes
 scripts/

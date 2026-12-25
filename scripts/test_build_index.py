@@ -74,11 +74,24 @@ class BuildIndexTest(unittest.TestCase):
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertEqual(doc1["counts"]["plugins"], 16)
-        self.assertEqual(doc1["counts"]["templates"], 3)
+        self.assertEqual(doc1["counts"]["plugins"], 21)
+        self.assertEqual(doc1["counts"]["templates"], 4)
         self.assertEqual(doc1["counts"]["themes"], 3)
-        self.assertEqual(doc1["counts"]["total"], 22)
+        self.assertEqual(doc1["counts"]["total"], 28)
         self.assertEqual(doc1["counts"]["published"], 22)
+        plugin_slugs = {p["slug"] for p in doc1["plugins"]}
+        self.assertTrue(
+            {
+                "ext-pm",
+                "ext-conn-github",
+                "ext-conn-linear",
+                "ext-conn-jira",
+                "ext-conn-feishu-project",
+            }.issubset(plugin_slugs)
+        )
+        tmpl_by_slug = {t["slug"]: t for t in doc1["templates"]}
+        self.assertIn("project-delivery-starter", tmpl_by_slug)
+        self.assertEqual(tmpl_by_slug["project-delivery-starter"]["requiresPlugins"], ["ext-pm"])
 
     def test_02_rejects_duplicate_slug_across_species(self) -> None:
         with tempfile.TemporaryDirectory() as td:

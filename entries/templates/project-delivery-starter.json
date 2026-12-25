@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "template",
+  "id": "fdbase.project-delivery-starter",
+  "slug": "project-delivery-starter",
+  "version": "1.0.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier1",
+  "status": "upcoming",
+  "certification": "gold",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/templates",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Project Delivery",
+    "zh-CN": "项目管理与交付"
+  },
+  "description": {
+    "en": "Track milestones, tasks, delivery risks, and schedule approvals in one workspace.",
+    "zh-CN": "管项目里程碑、任务排期、交付风险与调期审批的通用项目交付模板。"
+  },
+  "requiresPlugins": [
+    "ext-pm"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "url": "https://github.com/fdbase/templates/releases/download/v0.9.0/project-delivery-starter-1.0.0.fdbpkg",
+      "sha256": null,
+      "sizeBytes": null,
+      "maxSizeBytes": 16777216
+    }
+  }
+}
