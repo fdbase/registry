@@ -5,6 +5,7 @@
   "slug": "workspace-hub-chat",
   "version": "0.9.0",
   "minHostVersion": "0.10.0",
+  "extsdkRange": ">=0.10.0 <1.0.0",
   "tier": "tier2",
   "status": "upcoming",
   "certification": "gold",
@@ -16,13 +17,28 @@
     "desktop",
     "mobile"
   ],
+  "capabilities": [
+    "fdb.tool.provider",
+    "fdb.search.provider",
+    "fdb.resource.resolver",
+    "http.assets",
+    "cap.workspace.hub-chat/v1"
+  ],
+  "mobileSupport": {
+    "renderTier": "l2_iframe",
+    "mobileFallback": "summary_card",
+    "toneIrSchema": "tone.blocks/v1",
+    "toneIrEndpoints": [
+      "/api/v1/ext/routes/workspace-hub-chat/mobile/summary"
+    ]
+  },
   "name": {
     "en": "Workspace Hub Chat",
     "zh-CN": "协作频道与编排室"
   },
   "description": {
-    "en": "Team channels, DMs, thread read cursors, and multi-agent rooms powered by FDBase Headless Agent Run API.",
-    "zh-CN": "面向 FDBase 空间的多人频道、私聊、未读游标与多 Agent 编排室插件，通过无头推理接口安全触发 AI 回复。"
+    "en": "Team channels, DMs, thread read cursors, multi-agent rooms powered by FDBase Headless Agent Run API, and pure-native zero-WebView mobile L1 Tone IR channel summary cards.",
+    "zh-CN": "面向 FDBase 空间的多人频道、私聊、未读游标与多 Agent 编排室插件，通过无头推理接口安全触发 AI 回复，并支持纯原生零 WebView 移动端 L1 Tone IR 频道摘要卡。"
   },
   "egressDomains": [],
   "artifacts": {

@@ -5,6 +5,7 @@
   "slug": "ext-js-connectors",
   "version": "0.1.0",
   "minHostVersion": "0.10.0",
+  "extsdkRange": ">=0.10.0 <1.0.0",
   "tier": "tier3",
   "status": "upcoming",
   "certification": "gold",
@@ -16,6 +17,15 @@
     "desktop",
     "mobile"
   ],
+  "capabilities": [
+    "fdb.tool.provider",
+    "cap.activepieces.runtime/v1",
+    "cap.n8n.community.shim/v1"
+  ],
+  "mobileSupport": {
+    "renderTier": "headless",
+    "mobileFallback": "hidden"
+  },
   "name": {
     "en": "JS Connectors Runtime (Activepieces & Community Shim)",
     "zh-CN": "JS 连接器运行时（Activepieces 与社区垫片）"

@@ -24,10 +24,7 @@
       "kb-connectors"
     ],
     "disable": [
-      "conversations",
-      "meetings",
-      "mod-calendar",
-      "projects"
+      "channels"
     ]
   },
   "plugins": [

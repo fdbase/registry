@@ -5,6 +5,7 @@
   "slug": "workspace-meetings",
   "version": "0.9.0",
   "minHostVersion": "0.10.0",
+  "extsdkRange": ">=0.10.0 <1.0.0",
   "tier": "tier2",
   "status": "upcoming",
   "certification": "gold",
@@ -16,13 +17,28 @@
     "desktop",
     "mobile"
   ],
+  "capabilities": [
+    "fdb.tool.provider",
+    "fdb.search.provider",
+    "fdb.resource.resolver",
+    "http.assets",
+    "cap.workspace.meetings/v1"
+  ],
+  "mobileSupport": {
+    "renderTier": "l2_iframe",
+    "mobileFallback": "summary_card",
+    "toneIrSchema": "tone.blocks/v1",
+    "toneIrEndpoints": [
+      "/api/v1/ext/routes/workspace-meetings/mobile/summary"
+    ]
+  },
   "name": {
     "en": "Workspace Meetings",
     "zh-CN": "协作会议"
   },
   "description": {
-    "en": "Meeting transcripts, ASR transcription, dual-ink AI enhancement, ADR-0011 tenant-governed voiceprints & ASR glossary flywheel, cross-device capture deduplication & promotion, 7-state honest retrieval, HITL Ontology action proposals, and DECISIONS #26 host scoped-ticket VFS audio streaming.",
-    "zh-CN": "面向 FDBase 空间的会议纪要、ASR 转写、双墨增强、ADR-0011 租户级声纹治理与词库进化飞轮、跨端三层去重采集与显式晋升、7 态诚实检索、HITL 本体动作提案及 DECISIONS #26 宿主签名 scoped-ticket/vfs-stream 音频流插件。"
+    "en": "Meeting transcripts, ASR transcription, dual-ink AI enhancement, ADR-0011 tenant-governed voiceprints & ASR glossary flywheel, cross-device capture deduplication & promotion, 7-state honest retrieval, HITL Ontology action proposals, DECISIONS #26 host scoped-ticket VFS audio streaming, and pure-native zero-WebView mobile L1 Tone IR meeting summary cards.",
+    "zh-CN": "面向 FDBase 空间的会议纪要、ASR 转写、双墨增强、ADR-0011 租户级声纹治理与词库进化飞轮、跨端三层去重采集与显式晋升、7 态诚实检索、HITL 本体动作提案、DECISIONS #26 宿主签名 scoped-ticket/vfs-stream 音频流及纯原生零 WebView 移动端 L1 Tone IR 会议摘要卡插件。"
   },
   "egressDomains": [],
   "artifacts": {

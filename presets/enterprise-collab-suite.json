@@ -8,18 +8,14 @@
     "zh-CN": "企业团队协作台"
   },
   "description": {
-    "en": "Team-ready enterprise workspace with Knowledge Base, Tables, Collaboration, Meetings, Calendar, Projects, Approval Flow, and Project Delivery template.",
-    "zh-CN": "面向团队协作的企业级工作台：知识馆、多维表、协同评论、会议纪要、日历、项目协作、审批流插件与项目交付起步模板。"
+    "en": "Team-ready enterprise workspace combining built-in Knowledge Base, Tables, Collaboration, Workflows, and IM Channels with external Workspace Suite plugins (Hub Chat, Calendar, Meetings, Projects), Approval Flow, Project Management, and the Project Delivery template.",
+    "zh-CN": "面向团队协作的企业级工作台：内置知识馆、多维表、协同评论、工作流与 IM 通道，联动外置 Workspace Suite 协作插件（频道与编排室、日历、会议、项目）、审批流、项目管理插件与项目交付起步模板。"
   },
   "builtin_modules": {
     "enable": [
       "kb",
       "tables",
       "collab",
-      "conversations",
-      "meetings",
-      "mod-calendar",
-      "projects",
       "workflows",
       "channels",
       "dev-studio"
@@ -27,6 +23,10 @@
     "disable": []
   },
   "plugins": [
+    "workspace-hub-chat",
+    "workspace-calendar",
+    "workspace-meetings",
+    "workspace-projects",
     "ext-approval-flow",
     "ext-pm"
   ],

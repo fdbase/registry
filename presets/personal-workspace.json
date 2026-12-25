@@ -8,16 +8,14 @@
     "zh-CN": "个人全能工作台"
   },
   "description": {
-    "en": "Full-featured solo AI workspace combining Knowledge Base, Tables, Workflows, Personal Projects, AI Assistant, Git KB, and Office Tools.",
-    "zh-CN": "面向个人创作者与独立开发者的全能 AI 工作台：知识馆、多维表、工作流、个人项目管理、AI 助手与办公文档工具。"
+    "en": "Full-featured solo AI workspace combining Knowledge Base, Tables, Workflows, Git KB, Developer Studio, and Office Tools.",
+    "zh-CN": "面向个人创作者与独立开发者的全能 AI 工作台：知识馆、多维表、工作流、Git 知识库、开发工作台与办公文档工具。"
   },
   "builtin_modules": {
     "enable": [
       "kb",
       "tables",
       "workflows",
-      "projects",
-      "conversations",
       "dev-studio",
       "git-kb"
     ],

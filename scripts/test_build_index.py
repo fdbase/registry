@@ -139,6 +139,28 @@ class BuildIndexTest(unittest.TestCase):
             self.assertEqual(ws_entry["tier"], "tier2")
             self.assertEqual(ws_entry["status"], "upcoming")
             self.assertEqual(ws_entry["repository"], "https://github.com/fdbase/workspace-suite")
+            self.assertEqual(ws_entry["extsdkRange"], ">=0.10.0 <1.0.0")
+            self.assertIn("http.assets", ws_entry["capabilities"])
+            self.assertEqual(ws_entry["mobileSupport"]["renderTier"], "l2_iframe")
+            self.assertEqual(ws_entry["mobileSupport"]["mobileFallback"], "summary_card")
+            self.assertEqual(ws_entry["mobileSupport"]["toneIrSchema"], "tone.blocks/v1")
+            self.assertEqual(
+                ws_entry["mobileSupport"]["toneIrEndpoints"],
+                [f"/api/v1/ext/routes/{ws_slug}/mobile/summary"],
+            )
+            for arch in build_index.REQUIRED_TIER2_ARCHES:
+                self.assertIsNone(ws_entry["artifacts"]["fdbpkg"][arch]["sha256"])
+                self.assertIsNone(ws_entry["artifacts"]["fdbpkg"][arch]["sizeBytes"])
+            self.assertIsNone(ws_entry["artifacts"]["oci"]["digest"])
+        ext_pm = plugin_by_slug["ext-pm"]
+        self.assertEqual(ext_pm["version"], "0.14.0")
+        self.assertEqual(ext_pm["status"], "published")
+        self.assertEqual(ext_pm["extsdkRange"], ">=0.10.0 <1.0.0")
+        self.assertIn("cap.wire.ontology_provider/v1", ext_pm["capabilities"])
+        self.assertEqual(ext_pm["mobileSupport"]["renderTier"], "l1_block+l2_iframe")
+        self.assertEqual(ext_pm["mobileSupport"]["mobileFallback"], "summary_card")
+        self.assertEqual(ext_pm["mobileSupport"]["toneIrSchema"], "tone.blocks/v1")
+        self.assertTrue(ext_pm["artifacts"]["oci"]["digest"].startswith("sha256:"))
         for chan_with_oci in ("channel-feishu", "channel-wecom", "channel-email"):
             self.assertEqual(plugin_by_slug[chan_with_oci]["version"], "0.14.0")
             self.assertEqual(plugin_by_slug[chan_with_oci]["status"], "published")
@@ -220,6 +242,15 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(js_conn["version"], "0.1.0")
         self.assertEqual(js_conn["status"], "upcoming")
         self.assertEqual(js_conn["category"], "connector")
+        self.assertEqual(js_conn["extsdkRange"], ">=0.10.0 <1.0.0")
+        self.assertEqual(
+            js_conn["capabilities"],
+            ["fdb.tool.provider", "cap.activepieces.runtime/v1", "cap.n8n.community.shim/v1"],
+        )
+        self.assertEqual(
+            js_conn["mobileSupport"],
+            {"renderTier": "headless", "mobileFallback": "hidden"},
+        )
         self.assertIsNone(js_conn["artifacts"]["oci"]["digest"])
         tmpl_by_slug = {t["slug"]: t for t in doc1["templates"]}
         self.assertIn("project-delivery-starter", tmpl_by_slug)
@@ -796,9 +827,76 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(by_id["enterprise-collab-suite"]["mode"], "enterprise")
         self.assertEqual(by_id["enterprise-ontology-fde"]["mode"], "enterprise")
 
+        # Verify every official preset uses strictly post-Stage-3A/3B built-in module slugs.
+        for preset in presets:
+            bm = preset["builtin_modules"]
+            for slug in bm["enable"] + bm["disable"]:
+                self.assertIn(slug, build_index.KNOWN_BUILTIN_MODULES)
+                self.assertNotIn(slug, build_index.RETIRED_BUILTIN_MODULE_REPLACEMENTS)
+
+        self.assertEqual(
+            by_id["personal-ai-starter"]["builtin_modules"],
+            {"enable": ["kb", "tables", "dev-studio"], "disable": ["collab", "channels"]},
+        )
+        self.assertEqual(
+            by_id["personal-workspace"]["builtin_modules"],
+            {"enable": ["kb", "tables", "workflows", "dev-studio", "git-kb"], "disable": ["channels", "collab"]},
+        )
+        self.assertEqual(
+            by_id["enterprise-collab-suite"]["builtin_modules"],
+            {"enable": ["kb", "tables", "collab", "workflows", "channels", "dev-studio"], "disable": []},
+        )
+        self.assertEqual(
+            by_id["enterprise-collab-suite"]["plugins"],
+            [
+                "workspace-hub-chat",
+                "workspace-calendar",
+                "workspace-meetings",
+                "workspace-projects",
+                "ext-approval-flow",
+                "ext-pm",
+            ],
+        )
+        self.assertEqual(
+            by_id["enterprise-ontology-fde"]["builtin_modules"],
+            {
+                "enable": [
+                    "ontology",
+                    "connectors",
+                    "workflows",
+                    "kb",
+                    "tables",
+                    "collab",
+                    "dev-studio",
+                    "git-kb",
+                    "kb-connectors",
+                ],
+                "disable": ["channels"],
+            },
+        )
+
         known_plugins = {p["slug"] for p in doc["plugins"]}
         known_templates = {t["slug"] for t in doc["templates"]}
         known_themes = {th["slug"] for th in doc["themes"]}
+
+        # Rejects retired Stage 3A/3B built-in slugs and unknown built-in slugs in presets.
+        bad_retired = copy.deepcopy(by_id["personal-ai-starter"])
+        bad_retired["builtin_modules"]["enable"] = ["kb", "conversations", "mod-calendar", "unknown-mod"]
+        bad_retired["builtin_modules"]["disable"] = ["projects", "meetings", "agent-rooms"]
+        retired_errs = build_index.validate_preset(
+            bad_retired,
+            bad_retired["id"],
+            f"presets/{bad_retired['id']}.json",
+            known_plugin_slugs=known_plugins,
+            known_template_slugs=known_templates,
+            known_theme_slugs=known_themes,
+        )
+        for retired_slug in ("conversations", "mod-calendar", "projects", "meetings", "agent-rooms"):
+            self.assertTrue(
+                any(retired_slug in e and "retired post-Stage-3A/3B" in e for e in retired_errs),
+                f"expected retired error for {retired_slug}, got {retired_errs}",
+            )
+        self.assertTrue(any("unknown built-in module slug 'unknown-mod'" in e for e in retired_errs))
 
         # Rejects unknown plugin/template/theme references, invalid mode, builtin overlap, and embedded assets/scripts.
         bad = copy.deepcopy(by_id["enterprise-collab-suite"])
@@ -896,6 +994,39 @@ class BuildIndexTest(unittest.TestCase):
         )
         self.assertTrue(any("sizeBytes" in e for e in errs_size))
         self.assertTrue(any("published asset requires 64-hex sha256" in e for e in errs_size))
+
+    def test_24_plugin_mobile_support_capabilities_and_extsdk_range_validation(self) -> None:
+        ws = json.loads((REPO_ROOT / "entries/plugins/workspace-calendar.json").read_text("utf-8"))
+        self.assertEqual(
+            build_index.validate_entry(ws, "plugin", ws["slug"], "entries/plugins/workspace-calendar.json"),
+            [],
+        )
+
+        bad = copy.deepcopy(ws)
+        bad["extsdkRange"] = "not-a-semver-range"
+        bad["capabilities"] = ["fdb.tool.provider", "fdb.tool.provider", "INVALID CAP!"]
+        bad["mobileSupport"] = {
+            "renderTier": "webview",
+            "mobileFallback": "iframe_popup",
+            "toneIrSchema": "tone.blocks/v99",
+            "toneIrEndpoints": [
+                "https://evil.example/api/v1/ext/routes/workspace-calendar/mobile/summary",
+                "/api/v1/ext/routes/other-plugin/mobile/summary",
+                "/api/v1/ext/routes/workspace-calendar/../other/mobile/summary",
+                "//evil.example/summary",
+            ],
+        }
+        errs = build_index.validate_entry(bad, "plugin", bad["slug"], "entries/plugins/workspace-calendar.json")
+        self.assertTrue(any("extsdkRange: invalid SemVer range" in e for e in errs))
+        self.assertTrue(any("duplicate capability" in e for e in errs))
+        self.assertTrue(any("invalid capability identifier" in e for e in errs))
+        self.assertTrue(any("mobileSupport.renderTier" in e for e in errs))
+        self.assertTrue(any("mobileSupport.mobileFallback" in e for e in errs))
+        self.assertTrue(any("mobileSupport.toneIrSchema" in e for e in errs))
+        self.assertTrue(any("toneIrEndpoints[0]" in e for e in errs))
+        self.assertTrue(any("toneIrEndpoints[1]" in e and "same-plugin relative path" in e for e in errs))
+        self.assertTrue(any("toneIrEndpoints[2]" in e and "'.'/'..'" in e for e in errs))
+        self.assertTrue(any("toneIrEndpoints[3]" in e for e in errs))
 
 
 if __name__ == "__main__":
