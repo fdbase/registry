@@ -27,6 +27,45 @@ PRESET_SCHEMA_VERSION = "fdbase.registry.preset/v1"
 INDEX_SCHEMA_VERSION = "fdbase.registry.index/v1"
 
 ALLOWED_PRESET_MODES = {"opc", "enterprise"}
+# Canonical post-Stage-3A (#230) & post-Stage-3B (#268) compiled-in L3 built-in modules in fdbase.
+KNOWN_BUILTIN_MODULES = {
+    "kb",
+    "tables",
+    "ontology",
+    "connectors",
+    "collab",
+    "dev-studio",
+    "workflows",
+    "git-kb",
+    "kb-connectors",
+    "ext-refinery",
+    "rag-pgvector",
+    "channels",
+}
+RETIRED_BUILTIN_MODULE_REPLACEMENTS = {
+    "conversations": "workspace-hub-chat",
+    "ext-conversations": "workspace-hub-chat",
+    "hub": "workspace-hub-chat",
+    "hub-chat": "workspace-hub-chat",
+    "agent-rooms": "workspace-hub-chat",
+    "agentrooms": "workspace-hub-chat",
+    "ext-agentrooms": "workspace-hub-chat",
+    "mod-calendar": "workspace-calendar",
+    "calendar": "workspace-calendar",
+    "ext-calendar": "workspace-calendar",
+    "projects": "workspace-projects",
+    "ext-projects": "workspace-projects",
+    "meetings": "workspace-meetings",
+    "ext-meetings": "workspace-meetings",
+    "cloud-assets": "ext-conn-gdrive / ext-conn-feishu-drive",
+    "cloudassets": "ext-conn-gdrive / ext-conn-feishu-drive",
+    "ext-cloudassets": "ext-conn-gdrive / ext-conn-feishu-drive",
+    "samples": "(retired in fdbase #263/#264)",
+    "ext-samples": "(retired in fdbase #263/#264)",
+}
+ALLOWED_MOBILE_RENDER_TIERS = {"l1_block", "l2_iframe", "l1_block+l2_iframe", "headless"}
+ALLOWED_MOBILE_FALLBACKS = {"summary_card", "link", "hidden"}
+ALLOWED_TONE_IR_SCHEMAS = {"tone.blocks/v1"}
 FORBIDDEN_PRESET_ASSET_KEYS = (
     "artifacts",
     "oci",
@@ -75,6 +114,10 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{2,126}[a-z0-9]$")
 SEMVER_RE = re.compile(
     r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$"
 )
+SEMVER_RANGE_TOKEN_RE = re.compile(
+    r"^(?:>=|<=|>|<|=|\^|~)?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$"
+)
+CAPABILITY_RE = re.compile(r"^[a-z0-9][a-z0-9._:/-]{1,126}[a-z0-9]$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 OCI_DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 TRUSTED_OCI_IMAGE_RE = re.compile(
@@ -267,6 +310,78 @@ def _validate_tier1_artifact(
             )
 
 
+def _validate_semver_range(value: Any, field: str, errors: list[str]) -> None:
+    if not isinstance(value, str) or not value.strip():
+        errors.append(f"{field}: must be a non-empty SemVer range string")
+        return
+    tokens = value.strip().split()
+    if not tokens or not all(SEMVER_RANGE_TOKEN_RE.match(tok) for tok in tokens):
+        errors.append(f"{field}: invalid SemVer range '{value}'")
+
+
+def _validate_capabilities(value: Any, field: str, errors: list[str]) -> None:
+    if not isinstance(value, list) or not value:
+        errors.append(f"{field}: must be a non-empty list of capability identifiers")
+        return
+    seen: set[str] = set()
+    for idx, cap in enumerate(value):
+        if not isinstance(cap, str) or not CAPABILITY_RE.match(cap):
+            errors.append(f"{field}[{idx}]: invalid capability identifier '{cap}'")
+            continue
+        if cap in seen:
+            errors.append(f"{field}[{idx}]: duplicate capability '{cap}'")
+            continue
+        seen.add(cap)
+
+
+def _validate_tone_ir_endpoint(value: Any, slug: str, field: str, errors: list[str]) -> None:
+    if not isinstance(value, str) or not value:
+        errors.append(f"{field}: must be a non-empty relative path under '/api/v1/ext/routes/{slug}/'")
+        return
+    if any(ch.isspace() or ord(ch) < 32 for ch in value):
+        errors.append(f"{field}: must not contain whitespace or control characters")
+        return
+    lower = value.lower()
+    if "\\" in value or "//" in value or "?" in value or "#" in value or "%2e" in lower or "%2f" in lower:
+        errors.append(f"{field}: forbidden URL/traversal/query syntax in '{value}'")
+        return
+    expected_prefix = f"/api/v1/ext/routes/{slug}/"
+    if not value.startswith(expected_prefix) or len(value) <= len(expected_prefix):
+        errors.append(f"{field}: must be a same-plugin relative path starting with '{expected_prefix}'")
+        return
+    segments = value[len(expected_prefix) :].split("/")
+    if any(seg in ("", ".", "..") for seg in segments):
+        errors.append(f"{field}: path segments must not be empty or contain '.'/'..' in '{value}'")
+
+
+def _validate_mobile_support(value: Any, slug: Any, field: str, errors: list[str]) -> None:
+    if not isinstance(value, dict):
+        errors.append(f"{field}: must be an object")
+        return
+    render_tier = value.get("renderTier")
+    if render_tier not in ALLOWED_MOBILE_RENDER_TIERS:
+        errors.append(f"{field}.renderTier: must be one of {sorted(ALLOWED_MOBILE_RENDER_TIERS)}")
+    fallback = value.get("mobileFallback")
+    if fallback not in ALLOWED_MOBILE_FALLBACKS:
+        errors.append(f"{field}.mobileFallback: must be one of {sorted(ALLOWED_MOBILE_FALLBACKS)}")
+    tone_schema = value.get("toneIrSchema")
+    if tone_schema is not None and tone_schema not in ALLOWED_TONE_IR_SCHEMAS:
+        errors.append(f"{field}.toneIrSchema: must be one of {sorted(ALLOWED_TONE_IR_SCHEMAS)}")
+    endpoints = value.get("toneIrEndpoints")
+    if endpoints is not None:
+        if not isinstance(endpoints, list) or not endpoints:
+            errors.append(f"{field}.toneIrEndpoints: must be a non-empty list of same-plugin relative paths")
+        else:
+            seen: set[str] = set()
+            slug_str = slug if isinstance(slug, str) else ""
+            for idx, ep in enumerate(endpoints):
+                _validate_tone_ir_endpoint(ep, slug_str, f"{field}.toneIrEndpoints[{idx}]", errors)
+                if isinstance(ep, str):
+                    if ep in seen:
+                        errors.append(f"{field}.toneIrEndpoints[{idx}]: duplicate endpoint '{ep}'")
+                    seen.add(ep)
+
+
 def _validate_oci(
     oci: Any,
     field: str,
@@ -374,6 +489,13 @@ def validate_entry(
         cat = entry.get("category")
         if cat not in ALLOWED_PLUGIN_CATEGORIES:
             errors.append(f"{prefix}.category: must be one of {sorted(ALLOWED_PLUGIN_CATEGORIES)}")
+
+        if "extsdkRange" in entry and entry["extsdkRange"] is not None:
+            _validate_semver_range(entry["extsdkRange"], f"{prefix}.extsdkRange", errors)
+        if "capabilities" in entry and entry["capabilities"] is not None:
+            _validate_capabilities(entry["capabilities"], f"{prefix}.capabilities", errors)
+        if "mobileSupport" in entry and entry["mobileSupport"] is not None:
+            _validate_mobile_support(entry["mobileSupport"], slug, f"{prefix}.mobileSupport", errors)
 
         egress = entry.get("egressDomains", [])
         if not isinstance(egress, list):
@@ -650,7 +772,21 @@ def validate_preset(
         overlap = sorted(set(enabled) & set(disabled))
         if overlap:
             errors.append(f"{prefix}.builtin_modules: modules cannot appear in both enable and disable: {overlap}")
+        for direction, mod_list in (("enable", enabled), ("disable", disabled)):
+            for mod_slug in mod_list:
+                if mod_slug in RETIRED_BUILTIN_MODULE_REPLACEMENTS:
+                    errors.append(
+                        f"{prefix}.builtin_modules.{direction}: retired post-Stage-3A/3B module slug '{mod_slug}' "
+                        f"must not be referenced (migrated to {RETIRED_BUILTIN_MODULE_REPLACEMENTS[mod_slug]})"
+                    )
+                elif mod_slug not in KNOWN_BUILTIN_MODULES:
+                    errors.append(
+                        f"{prefix}.builtin_modules.{direction}: unknown built-in module slug '{mod_slug}' "
+                        f"(allowed: {sorted(KNOWN_BUILTIN_MODULES)})"
+                    )
 
+    # Declarative presets may reference any registered plugin slug (both 'published' and 'upcoming')
+    # without fabricating artifact checksums; hosts skip 'upcoming' plugins during apply until published.
     plugins = _validate_slug_list(preset.get("plugins"), f"{prefix}.plugins", errors)
     if known_plugin_slugs is not None:
         for slug in plugins:

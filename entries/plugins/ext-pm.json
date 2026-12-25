@@ -3,8 +3,9 @@
   "species": "plugin",
   "id": "fdbase.ext-pm",
   "slug": "ext-pm",
-  "version": "0.12.0",
+  "version": "0.14.0",
   "minHostVersion": "0.10.0",
+  "extsdkRange": ">=0.10.0 <1.0.0",
   "tier": "tier2",
   "status": "published",
   "certification": "gold",
@@ -16,36 +17,48 @@
     "desktop",
     "mobile"
   ],
+  "capabilities": [
+    "cap.wire.ontology_provider/v1",
+    "space.lifecycle",
+    "http.invoke",
+    "http.assets",
+    "fdb.tool.provider"
+  ],
+  "mobileSupport": {
+    "renderTier": "l1_block+l2_iframe",
+    "mobileFallback": "summary_card",
+    "toneIrSchema": "tone.blocks/v1"
+  },
   "name": {
     "en": "Project Management",
     "zh-CN": "项目管理"
   },
   "description": {
-    "en": "AI-native project boards, cycles, milestones, Gantt timelines, and governed approvals.",
-    "zh-CN": "官方项目管理：看板、迭代、里程碑、甘特图与 AI 审批排期。"
+    "en": "AI-native project boards, cycles, milestones, Gantt timelines, governed approvals, L1 Tone IR mobile milestones timeline, and summary-card mobile fallback.",
+    "zh-CN": "官方项目管理：看板、迭代、里程碑、甘特图、AI 审批排期、移动端 L1 Tone IR 里程碑时间轴与摘要卡降级。"
   },
   "egressDomains": [],
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-pm-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "b73de396ea4cecd64fdf2d6b9317493188a54f34f730bfe255af65f496da2bb6",
-        "sizeBytes": 4196068
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/ext-pm-0.14.0-linux-amd64.fdbpkg",
+        "sha256": "91f5738e8ca2fb0adb8f3aaf99123978ae590f421220a5217d45b1a52beeb97a",
+        "sizeBytes": 4215311
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-pm-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "9f703a1e1467778041d73708fc22d678e69f0e3887beadbbfa2626bf6f7647f1",
-        "sizeBytes": 3787953
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/ext-pm-0.14.0-linux-arm64.fdbpkg",
+        "sha256": "a09001a12bc82785b0b03d672e43bc8c8cf32ec3d918d4ad1ce3e38298da15df",
+        "sizeBytes": 3805549
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-pm-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "3170e16932e46b9bbccb997ff1e8bc22883cf2be5722d2ff1f75ed36243786d6",
-        "sizeBytes": 3957411
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/ext-pm-0.14.0-darwin-arm64.fdbpkg",
+        "sha256": "f49471f55b035a47e5a4b3a376ba14132353b742f9febf0703ccadbcb9756020",
+        "sizeBytes": 3975247
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-pm:0.12.0",
-      "digest": "sha256:2a3007d26d7314b8f5f934a6ac97f88d9a1ef710dc523efe6089ab52d1285f11"
+      "image": "ghcr.io/fdbase/ext-pm:0.14.0",
+      "digest": "sha256:896e1db969c45fbafb439eddd27945c268fedf6fbae7594d9645d1c4c329188f"
     }
   }
 }

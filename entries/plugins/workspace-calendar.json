@@ -5,6 +5,7 @@
   "slug": "workspace-calendar",
   "version": "0.9.0",
   "minHostVersion": "0.10.0",
+  "extsdkRange": ">=0.10.0 <1.0.0",
   "tier": "tier2",
   "status": "upcoming",
   "certification": "gold",
@@ -16,13 +17,28 @@
     "desktop",
     "mobile"
   ],
+  "capabilities": [
+    "fdb.tool.provider",
+    "fdb.search.provider",
+    "fdb.resource.resolver",
+    "http.assets",
+    "cap.workspace.calendar/v1"
+  ],
+  "mobileSupport": {
+    "renderTier": "l2_iframe",
+    "mobileFallback": "summary_card",
+    "toneIrSchema": "tone.blocks/v1",
+    "toneIrEndpoints": [
+      "/api/v1/ext/routes/workspace-calendar/mobile/summary"
+    ]
+  },
   "name": {
     "en": "Workspace Calendar",
     "zh-CN": "协作日历"
   },
   "description": {
-    "en": "Shared team calendars, recurring events, reminders, and RFC 5545 ICS export for FDBase spaces.",
-    "zh-CN": "面向 FDBase 空间的团队共享日历、日程事件、提醒派发与 RFC 5545 ICS 导出插件。"
+    "en": "Shared team calendars, recurring events, reminders, RFC 5545 ICS export, and pure-native zero-WebView mobile L1 Tone IR schedule summary cards for FDBase spaces.",
+    "zh-CN": "面向 FDBase 空间的团队共享日历、日程事件、提醒派发、RFC 5545 ICS 导出及纯原生零 WebView 移动端 L1 Tone IR 日程摘要卡插件。"
   },
   "egressDomains": [],
   "artifacts": {

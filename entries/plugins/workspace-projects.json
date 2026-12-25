@@ -5,6 +5,7 @@
   "slug": "workspace-projects",
   "version": "0.9.0",
   "minHostVersion": "0.10.0",
+  "extsdkRange": ">=0.10.0 <1.0.0",
   "tier": "tier2",
   "status": "upcoming",
   "certification": "gold",
@@ -16,13 +17,29 @@
     "desktop",
     "mobile"
   ],
+  "capabilities": [
+    "fdb.tool.provider",
+    "fdb.search.provider",
+    "fdb.resource.resolver",
+    "fdb.context.provider",
+    "http.assets",
+    "cap.workspace.projects/v1"
+  ],
+  "mobileSupport": {
+    "renderTier": "l2_iframe",
+    "mobileFallback": "summary_card",
+    "toneIrSchema": "tone.blocks/v1",
+    "toneIrEndpoints": [
+      "/api/v1/ext/routes/workspace-projects/mobile/summary"
+    ]
+  },
   "name": {
     "en": "Workspace Projects",
     "zh-CN": "协作项目"
   },
   "description": {
-    "en": "Project spaces, private membership, polymorphic fdb:// links, governed project memory, and AI context packs.",
-    "zh-CN": "面向 FDBase 空间的项目管理、私有成员权限、多态 fdb:// 关联、受控项目记忆与 AI 上下文包插件。"
+    "en": "Project spaces, private membership, polymorphic fdb:// links, governed project memory, AI context packs, and pure-native zero-WebView mobile L1 Tone IR project summary cards.",
+    "zh-CN": "面向 FDBase 空间的项目管理、私有成员权限、多态 fdb:// 关联、受控项目记忆、AI 上下文包及纯原生零 WebView 移动端 L1 Tone IR 项目摘要卡插件。"
   },
   "egressDomains": [],
   "artifacts": {

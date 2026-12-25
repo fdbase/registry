@@ -18,13 +18,8 @@
       "dev-studio"
     ],
     "disable": [
-      "conversations",
-      "meetings",
-      "mod-calendar",
-      "projects",
       "collab",
-      "channels",
-      "agent-rooms"
+      "channels"
     ]
   },
   "plugins": [],
