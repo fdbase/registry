@@ -3,8 +3,8 @@
   "species": "plugin",
   "id": "fdbase.channel-wechat-clawbot",
   "slug": "channel-wechat-clawbot",
-  "version": "0.12.0",
-  "minHostVersion": "0.8.0",
+  "version": "0.14.0",
+  "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
   "certification": "gold",
@@ -31,24 +31,20 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wechat-clawbot-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "3fbb3627755ec742db6f133a39d0a68dc1469d1c4335185ed5d10619e6502da4",
-        "sizeBytes": 3165645
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wechat-clawbot-0.14.0-linux-amd64.fdbpkg",
+        "sha256": "4ac82ecaa301168b3f9e4e5c63a2ea11e834c7280485311a59d8183a90d3ab23",
+        "sizeBytes": 3082857
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wechat-clawbot-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "e2586ff88e33c6f9b852ea586cc64eef4cb786eb10ac21500881d021ff529ae9",
-        "sizeBytes": 2856859
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wechat-clawbot-0.14.0-linux-arm64.fdbpkg",
+        "sha256": "7b8095c11992d78043992613e4e03253f3eab5195aa88d94f91dd297ebf2f2de",
+        "sizeBytes": 2780149
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wechat-clawbot-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "7c32170a73ccbb638b18866bec3eb31cd82691308d1617fc41bf1465c1301a79",
-        "sizeBytes": 2953878
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wechat-clawbot-0.14.0-darwin-arm64.fdbpkg",
+        "sha256": "37ea3252515a3bcc9fdb3b06da7221cbb23d8444bc45c39cb27bdf0b5b8805e5",
+        "sizeBytes": 2871578
       }
-    },
-    "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
-      "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
     }
   }
 }

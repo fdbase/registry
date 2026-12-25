@@ -3,8 +3,8 @@
   "species": "plugin",
   "id": "fdbase.channel-telegram",
   "slug": "channel-telegram",
-  "version": "0.12.0",
-  "minHostVersion": "0.8.0",
+  "version": "0.14.0",
+  "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
   "certification": "gold",
@@ -30,24 +30,20 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-telegram-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "5aa05cb39bac169e94beb27a84dcc9f7c24ac3cb3ffbe986b68c7a5c92bdd541",
-        "sizeBytes": 3165347
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-telegram-0.14.0-linux-amd64.fdbpkg",
+        "sha256": "506fa846544a288b6d5bdf2a2ee61b7cb6144de1c99d0ded5d9c87e9e3140ad7",
+        "sizeBytes": 3081549
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-telegram-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "78a5aa5063e616fa93380895c09f2a11bec520a73116fadc343e24f521e92027",
-        "sizeBytes": 2856451
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-telegram-0.14.0-linux-arm64.fdbpkg",
+        "sha256": "818fb542bcb999df9eab63d9c1755dabfabbd2b3c58bbb87de6da7a110cfc806",
+        "sizeBytes": 2778604
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-telegram-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "66156a670fde91dd564cfec43883a1e2b9867da977968d8f96f5a94baabcc450",
-        "sizeBytes": 2953526
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-telegram-0.14.0-darwin-arm64.fdbpkg",
+        "sha256": "0545efff1f3bb1cbb830ad023863761ffe42ccd1483cc8c1a0f95d5cde93a1de",
+        "sizeBytes": 2871079
       }
-    },
-    "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
-      "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
     }
   }
 }

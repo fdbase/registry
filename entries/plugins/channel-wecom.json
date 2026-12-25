@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-wecom",
   "slug": "channel-wecom",
-  "version": "0.12.0",
+  "version": "0.14.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -30,24 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wecom-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "16c047001df6ca71dc94201969209fec5d72153fce4700939ab4b0966455e150",
-        "sizeBytes": 3174984
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wecom-0.14.0-linux-amd64.fdbpkg",
+        "sha256": "b24560e0ebd9864e737f78211fa83971a779e965f2f667de977ce48e28dc2cd9",
+        "sizeBytes": 3199486
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wecom-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "eb21ec53532cc2b6a2594146eeb8a1e897b59fa35cf878a2c94f7c8859baf5ca",
-        "sizeBytes": 2861476
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wecom-0.14.0-linux-arm64.fdbpkg",
+        "sha256": "7681c399ab45f7160c2a096355106b1a08bb5e0fc503296ae61870cf5d437f8e",
+        "sizeBytes": 2885185
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wecom-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "71ce6965f040ed50cb1cad8b5769371c38841be403427d82b9769ecc04bd9012",
-        "sizeBytes": 2959364
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wecom-0.14.0-darwin-arm64.fdbpkg",
+        "sha256": "43fe772d04158d7b633ba8e9a1b48311fdc70ad17b021d802b33de90e234ffe9",
+        "sizeBytes": 2983611
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-wecom:0.12.0",
-      "digest": "sha256:c007349063058f783a41acce8fac03f18ffd9a8d077e834e9c01f2a1c1d678e7"
+      "image": "ghcr.io/fdbase/channel-wecom:0.14.0",
+      "digest": "sha256:c6dad07206c8cb2efedb31a8b5e66892e5b64d6be964498692742fc30cc575d0"
     }
   }
 }
