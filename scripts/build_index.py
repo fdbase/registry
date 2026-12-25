@@ -40,11 +40,13 @@ ALLOWED_TIERS = {
 ALLOWED_CERTIFICATIONS = {"gold", "silver", "community"}
 ALLOWED_PLATFORMS = {"web", "desktop", "mobile"}
 ALLOWED_STATUSES = {"published", "upcoming"}
-ALLOWED_PLUGIN_CATEGORIES = {"channel", "connector", "parser", "office", "tool"}
+ALLOWED_PLUGIN_CATEGORIES = {"channel", "connector", "parser", "office", "tool", "asr", "audio_bridge"}
+ALLOWED_TEMPLATE_KINDS = {"workspace", "device_card"}
 ALLOWED_THEME_SCOPES = {"brand", "user", "both"}
 REQUIRED_TIER2_ARCHES = ("linux-amd64", "linux-arm64", "darwin-arm64")
 
 MAX_TIER1_BYTES = 16 * 1024 * 1024  # 16 MiB
+MAX_DEVICE_CARD_BYTES = 16 * 1024  # 16 KiB (ADR-0011 device_card Tier 1 cap)
 MAX_TIER2_BYTES = 50 * 1024 * 1024  # 50 MiB
 
 TRUSTED_HTTPS_ORIGIN_RULES = (
@@ -230,17 +232,20 @@ def _validate_tier1_artifact(
     errors: list[str],
     *,
     strict_origins: bool = True,
+    cap_bytes: int = MAX_TIER1_BYTES,
+    cap_label: str = "",
 ) -> None:
     if not isinstance(artifact, dict):
         errors.append(f"{field}: must be an object")
         return
     _check_https_url(artifact.get("url"), f"{field}.url", errors, strict_origins=strict_origins)
     _check_sha256(artifact.get("sha256"), f"{field}.sha256", status, errors)
-    _check_size_bytes(artifact.get("sizeBytes"), f"{field}.sizeBytes", status, MAX_TIER1_BYTES, errors)
+    _check_size_bytes(artifact.get("sizeBytes"), f"{field}.sizeBytes", status, cap_bytes, errors)
     if "maxSizeBytes" in artifact and artifact["maxSizeBytes"] is not None:
         max_bytes = artifact["maxSizeBytes"]
-        if not _is_strict_int(max_bytes) or max_bytes <= 0 or max_bytes > MAX_TIER1_BYTES:
-            errors.append(f"{field}.maxSizeBytes: must be integer in 1..{MAX_TIER1_BYTES}")
+        if not _is_strict_int(max_bytes) or max_bytes <= 0 or max_bytes > cap_bytes:
+            suffix = f" ({cap_label})" if cap_label else ""
+            errors.append(f"{field}.maxSizeBytes: must be integer in 1..{cap_bytes}{suffix}")
         elif _is_strict_int(artifact.get("sizeBytes")) and artifact["sizeBytes"] > max_bytes:
             errors.append(
                 f"{field}.sizeBytes: {artifact['sizeBytes']} exceeds declared maxSizeBytes {max_bytes}"
@@ -408,6 +413,9 @@ def validate_entry(
         for forbidden_key in ("oci", "binaries", "scripts", "js", "wasm"):
             if forbidden_key in artifacts or forbidden_key in entry:
                 errors.append(f"{prefix}: zero-code template must not declare '{forbidden_key}'")
+        template_kind = entry.get("templateKind")
+        if template_kind is not None and template_kind not in ALLOWED_TEMPLATE_KINDS:
+            errors.append(f"{prefix}.templateKind: must be one of {sorted(ALLOWED_TEMPLATE_KINDS)}")
         req_plugins = entry.get("requiresPlugins")
         if not isinstance(req_plugins, list) or not all(isinstance(p, str) and SLUG_RE.match(p) for p in req_plugins):
             errors.append(f"{prefix}.requiresPlugins: must be a list of valid plugin slugs")
@@ -415,12 +423,15 @@ def validate_entry(
         if not isinstance(fdbpkg, dict):
             errors.append(f"{prefix}.artifacts.fdbpkg: tier1 template must declare single cross-platform fdbpkg")
         else:
+            is_device_card = template_kind == "device_card"
             _validate_tier1_artifact(
                 fdbpkg,
                 f"{prefix}.artifacts.fdbpkg",
                 status,
                 errors,
                 strict_origins=strict_origins,
+                cap_bytes=MAX_DEVICE_CARD_BYTES if is_device_card else MAX_TIER1_BYTES,
+                cap_label="device_card" if is_device_card else "",
             )
 
     elif expected_species == "theme":
