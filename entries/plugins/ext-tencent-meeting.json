@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-tencent-meeting",
+  "slug": "ext-tencent-meeting",
+  "version": "0.1.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "connector",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop"
+  ],
+  "name": {
+    "en": "Tencent Meeting Importer",
+    "zh-CN": "腾讯会议导入插件"
+  },
+  "description": {
+    "en": "Import Tencent Meeting transcripts, AI minutes, and recordings into Spaces and Meetings.",
+    "zh-CN": "多通道导入腾讯会议逐字稿、AI 纪要与录制到知识库及会议中心。"
+  },
+  "egressDomains": [
+    "api.meeting.qq.com",
+    "meeting.tencent.com",
+    "work.medialab.qq.com",
+    "*.meeting.qq.com",
+    "*.cos.ap-guangzhou.myqcloud.com",
+    "*.cos.ap-shanghai.myqcloud.com",
+    "*.cos.ap-beijing.myqcloud.com",
+    "*.myqcloud.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.1.0/ext-tencent-meeting-0.1.0-linux-amd64.fdbpkg",
+        "sha256": "30e31bd5a75542c353e56f67e1292babe6f8f5728d799ae67be8a8567861a664",
+        "sizeBytes": 4540115
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.1.0/ext-tencent-meeting-0.1.0-linux-arm64.fdbpkg",
+        "sha256": "57295c23366a5baff30098654e71b22cc86d93e6170c689f8d02f55df5f57b9c",
+        "sizeBytes": 4103908
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.1.0/ext-tencent-meeting-0.1.0-darwin-arm64.fdbpkg",
+        "sha256": "2fe2c7bbe61c24e3b844b6bac7608a6df70fd447c0d165c7ef02b1e5846fb92e",
+        "sizeBytes": 4275897
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-tencent-meeting:0.1.0",
+      "digest": "sha256:41380f183cf75022e2475beac5c0823a21886a5db950ba1f933a4d00c3cdafbe"
+    }
+  }
+}
