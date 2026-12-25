@@ -27,7 +27,9 @@
   "egressDomains": [
     "slack.com",
     "hooks.slack.com",
-    "files.slack.com"
+    "files.slack.com",
+    "wss-primary.slack.com",
+    "wss-backup.slack.com"
   ],
   "artifacts": {
     "fdbpkg": {
