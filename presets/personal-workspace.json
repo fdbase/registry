@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "fdbase.registry.preset/v1",
+  "id": "personal-workspace",
+  "version": "1.0.0",
+  "mode": "opc",
+  "name": {
+    "en": "Personal All-in-One Workspace",
+    "zh-CN": "个人全能工作台"
+  },
+  "description": {
+    "en": "Full-featured solo AI workspace combining Knowledge Base, Tables, Workflows, Personal Projects, AI Assistant, Git KB, and Office Tools.",
+    "zh-CN": "面向个人创作者与独立开发者的全能 AI 工作台：知识馆、多维表、工作流、个人项目管理、AI 助手与办公文档工具。"
+  },
+  "builtin_modules": {
+    "enable": [
+      "kb",
+      "tables",
+      "workflows",
+      "projects",
+      "conversations",
+      "dev-studio",
+      "git-kb"
+    ],
+    "disable": [
+      "channels",
+      "collab"
+    ]
+  },
+  "plugins": [
+    "ext-office-tools"
+  ],
+  "templates": [],
+  "theme": "tone-light"
+}

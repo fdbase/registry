@@ -77,6 +77,7 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(doc1["counts"]["plugins"], 37)
         self.assertEqual(doc1["counts"]["templates"], 6)
         self.assertEqual(doc1["counts"]["themes"], 3)
+        self.assertEqual(doc1["counts"]["presets"], 4)
         self.assertEqual(doc1["counts"]["total"], 46)
         self.assertEqual(doc1["counts"]["published"], 39)
         plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
@@ -649,6 +650,66 @@ class BuildIndexTest(unittest.TestCase):
             bad_card_code, "template", bad_card_code["slug"], "entries/templates/card-omi-ble-opus.json"
         )
         self.assertTrue(any("zero-code template must not declare 'binaries'" in e for e in errs_code))
+
+    def test_21_declarative_presets_validate_cross_refs_and_enforce_zero_code_boundary(self) -> None:
+        doc = build_index.build_index_document(REPO_ROOT)
+        presets = doc.get("presets", [])
+        self.assertEqual(len(presets), 4)
+        by_id = {p["id"]: p for p in presets}
+        self.assertEqual(
+            set(by_id.keys()),
+            {
+                "personal-ai-starter",
+                "personal-workspace",
+                "enterprise-collab-suite",
+                "enterprise-ontology-fde",
+            },
+        )
+        self.assertEqual(by_id["personal-ai-starter"]["mode"], "opc")
+        self.assertEqual(by_id["personal-workspace"]["mode"], "opc")
+        self.assertEqual(by_id["enterprise-collab-suite"]["mode"], "enterprise")
+        self.assertEqual(by_id["enterprise-ontology-fde"]["mode"], "enterprise")
+
+        known_plugins = {p["slug"] for p in doc["plugins"]}
+        known_templates = {t["slug"] for t in doc["templates"]}
+        known_themes = {th["slug"] for th in doc["themes"]}
+
+        # Rejects unknown plugin/template/theme references, invalid mode, builtin overlap, and embedded assets/scripts.
+        bad = copy.deepcopy(by_id["enterprise-collab-suite"])
+        bad["mode"] = "hybrid"
+        bad["builtin_modules"]["disable"] = ["kb"]
+        bad["plugins"] = ["nonexistent-plugin"]
+        bad["templates"] = ["nonexistent-template"]
+        bad["theme"] = "nonexistent-theme"
+        bad["binaries"] = {"linux-amd64": "https://github.com/fdbase/bad"}
+        bad["description"]["en"] = "<script>alert(1)</script>"
+        errs = build_index.validate_preset(
+            bad,
+            bad["id"],
+            f"presets/{bad['id']}.json",
+            known_plugin_slugs=known_plugins,
+            known_template_slugs=known_templates,
+            known_theme_slugs=known_themes,
+        )
+        self.assertTrue(any("mode 'hybrid'" in e for e in errs))
+        self.assertTrue(any("both enable and disable" in e for e in errs))
+        self.assertTrue(any("unknown plugin slug 'nonexistent-plugin'" in e for e in errs))
+        self.assertTrue(any("unknown template slug 'nonexistent-template'" in e for e in errs))
+        self.assertTrue(any("unknown theme slug 'nonexistent-theme'" in e for e in errs))
+        self.assertTrue(any("must not embed 'binaries'" in e for e in errs))
+        self.assertTrue(any("forbidden executable/script pattern" in e for e in errs))
+
+        # Verify Ed25519 signature detects preset tampering inside index.json.
+        with tempfile.TemporaryDirectory() as td:
+            priv_path = Path(td) / "priv.pem"
+            pub_path = Path(td) / "pub.pem"
+            subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(priv_path)], check=True)
+            subprocess.run(["openssl", "pkey", "-in", str(priv_path), "-pubout", "-out", str(pub_path)], check=True)
+            payload = build_index.serialize_index(doc)
+            sig = build_index.sign_bytes_ed25519(payload, priv_path.read_text("utf-8"))
+            self.assertTrue(build_index.verify_bytes_ed25519(payload, sig, pub_path.read_text("utf-8")))
+            tampered = payload.replace(b"personal-ai-starter", b"personal-ai-evil!!!")
+            self.assertFalse(build_index.verify_bytes_ed25519(tampered, sig, pub_path.read_text("utf-8")))
 
 
 if __name__ == "__main__":

@@ -23,7 +23,22 @@ from pathlib import Path
 from typing import Any
 
 ENTRY_SCHEMA_VERSION = "fdbase.registry.entry/v1"
+PRESET_SCHEMA_VERSION = "fdbase.registry.preset/v1"
 INDEX_SCHEMA_VERSION = "fdbase.registry.index/v1"
+
+ALLOWED_PRESET_MODES = {"opc", "enterprise"}
+FORBIDDEN_PRESET_ASSET_KEYS = (
+    "artifacts",
+    "oci",
+    "binaries",
+    "scripts",
+    "js",
+    "wasm",
+    "files",
+    "archive",
+    "fdbpkg",
+    "sql",
+)
 
 SPECIES_DIRS = {
     "plugin": "plugins",
@@ -523,6 +538,165 @@ def load_and_validate_entries(
     return grouped
 
 
+def _validate_slug_list(
+    value: Any,
+    field: str,
+    errors: list[str],
+    *,
+    allow_short_slug: bool = False,
+) -> list[str]:
+    if not isinstance(value, list):
+        errors.append(f"{field}: must be a list of slug strings")
+        return []
+    seen: set[str] = set()
+    out: list[str] = []
+    short_re = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}[a-z0-9]$")
+    pat = short_re if allow_short_slug else SLUG_RE
+    for idx, item in enumerate(value):
+        if not isinstance(item, str) or not pat.match(item):
+            errors.append(f"{field}[{idx}]: invalid slug '{item}'")
+            continue
+        if item in seen:
+            errors.append(f"{field}[{idx}]: duplicate slug '{item}'")
+            continue
+        seen.add(item)
+        out.append(item)
+    return out
+
+
+def validate_preset(
+    preset: Any,
+    expected_id: str,
+    rel_path: str,
+    *,
+    known_plugin_slugs: set[str] | None = None,
+    known_template_slugs: set[str] | None = None,
+    known_theme_slugs: set[str] | None = None,
+) -> list[str]:
+    """Validate a declarative ADR-0014 Preset manifest (pure pointer layer, zero embedded code/assets)."""
+    errors: list[str] = []
+    prefix = rel_path
+
+    if not isinstance(preset, dict):
+        return [f"{prefix}: top-level JSON must be an object"]
+
+    if preset.get("schemaVersion") != PRESET_SCHEMA_VERSION:
+        errors.append(f"{prefix}: schemaVersion must be '{PRESET_SCHEMA_VERSION}'")
+
+    for forbidden_key in FORBIDDEN_PRESET_ASSET_KEYS:
+        if forbidden_key in preset:
+            errors.append(
+                f"{prefix}: declarative preset must remain a pure pointer manifest and must not embed '{forbidden_key}'"
+            )
+
+    preset_id = preset.get("id")
+    if not isinstance(preset_id, str) or not SLUG_RE.match(preset_id):
+        errors.append(f"{prefix}: id '{preset_id}' must match {SLUG_RE.pattern}")
+    elif preset_id != expected_id:
+        errors.append(f"{prefix}: id '{preset_id}' must match filename '{expected_id}.json'")
+
+    version = preset.get("version")
+    if not isinstance(version, str) or not SEMVER_RE.match(version):
+        errors.append(f"{prefix}: version '{version}' must be valid SemVer")
+
+    mode = preset.get("mode")
+    if mode not in ALLOWED_PRESET_MODES:
+        errors.append(f"{prefix}: mode '{mode}' must be one of {sorted(ALLOWED_PRESET_MODES)}")
+
+    _check_bilingual(preset.get("name"), f"{prefix}.name", errors)
+    _check_bilingual(preset.get("description"), f"{prefix}.description", errors)
+
+    builtin_modules = preset.get("builtin_modules")
+    if not isinstance(builtin_modules, dict):
+        errors.append(f"{prefix}.builtin_modules: must be an object with 'enable' and 'disable' lists")
+    else:
+        enabled = _validate_slug_list(
+            builtin_modules.get("enable"),
+            f"{prefix}.builtin_modules.enable",
+            errors,
+            allow_short_slug=True,
+        )
+        disabled = _validate_slug_list(
+            builtin_modules.get("disable"),
+            f"{prefix}.builtin_modules.disable",
+            errors,
+            allow_short_slug=True,
+        )
+        overlap = sorted(set(enabled) & set(disabled))
+        if overlap:
+            errors.append(f"{prefix}.builtin_modules: modules cannot appear in both enable and disable: {overlap}")
+
+    plugins = _validate_slug_list(preset.get("plugins"), f"{prefix}.plugins", errors)
+    if known_plugin_slugs is not None:
+        for slug in plugins:
+            if slug not in known_plugin_slugs:
+                errors.append(f"{prefix}.plugins: references unknown plugin slug '{slug}'")
+
+    templates = _validate_slug_list(preset.get("templates"), f"{prefix}.templates", errors)
+    if known_template_slugs is not None:
+        for slug in templates:
+            if slug not in known_template_slugs:
+                errors.append(f"{prefix}.templates: references unknown template slug '{slug}'")
+
+    theme = preset.get("theme")
+    if theme is not None and theme != "":
+        if not isinstance(theme, str) or not SLUG_RE.match(theme):
+            errors.append(f"{prefix}.theme: invalid theme slug '{theme}'")
+        elif known_theme_slugs is not None and theme not in known_theme_slugs:
+            errors.append(f"{prefix}.theme: references unknown theme slug '{theme}'")
+
+    _scan_strings(preset, prefix, check_code=True, errors=errors)
+    return errors
+
+
+def load_and_validate_presets(
+    presets_root: Path,
+    *,
+    known_plugin_slugs: set[str],
+    known_template_slugs: set[str],
+    known_theme_slugs: set[str],
+) -> list[dict[str, Any]]:
+    if not presets_root.exists():
+        return []
+    if not presets_root.is_dir():
+        raise ValidationError([f"presets path is not a directory: {presets_root}"])
+
+    errors: list[str] = []
+    seen_ids: dict[str, str] = {}
+    presets: list[dict[str, Any]] = []
+
+    for fpath in sorted(presets_root.glob("*.json")):
+        rel = str(fpath.relative_to(presets_root.parent))
+        try:
+            raw = json.loads(fpath.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"{rel}: invalid JSON: {exc}")
+            continue
+        preset_errors = validate_preset(
+            raw,
+            fpath.stem,
+            rel,
+            known_plugin_slugs=known_plugin_slugs,
+            known_template_slugs=known_template_slugs,
+            known_theme_slugs=known_theme_slugs,
+        )
+        errors.extend(preset_errors)
+        pid = raw.get("id") if isinstance(raw, dict) else None
+        if isinstance(pid, str):
+            if pid in seen_ids:
+                errors.append(f"{rel}: duplicate preset id '{pid}' (already defined in {seen_ids[pid]})")
+            else:
+                seen_ids[pid] = rel
+        if isinstance(raw, dict):
+            presets.append(raw)
+
+    if errors:
+        raise ValidationError(errors)
+
+    presets.sort(key=lambda item: item["id"])
+    return presets
+
+
 def collect_published_download_urls(doc: dict[str, Any]) -> list[tuple[str, str]]:
     """Return sorted list of (label, url) pairs for all published artifact download URLs."""
     urls: list[tuple[str, str]] = []
@@ -648,8 +822,21 @@ def _detect_deterministic_timestamp(repo_root: Path) -> str:
 def build_index_document(repo_root: Path, *, strict_origins: bool = True) -> dict[str, Any]:
     entries_root = repo_root / "entries"
     grouped = load_and_validate_entries(entries_root, strict_origins=strict_origins)
+    presets = load_and_validate_presets(
+        repo_root / "presets",
+        known_plugin_slugs={e["slug"] for e in grouped["plugins"]},
+        known_template_slugs={e["slug"] for e in grouped["templates"]},
+        known_theme_slugs={e["slug"] for e in grouped["themes"]},
+    )
+    canonical_payload: dict[str, Any] = {
+        "plugins": grouped["plugins"],
+        "templates": grouped["templates"],
+        "themes": grouped["themes"],
+    }
+    if presets:
+        canonical_payload["presets"] = presets
     canonical_entries = json.dumps(
-        grouped, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        canonical_payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
     ).encode("utf-8")
     content_sha256 = hashlib.sha256(canonical_entries).hexdigest()
 
@@ -667,12 +854,14 @@ def build_index_document(repo_root: Path, *, strict_origins: bool = True) -> dic
             "plugins": len(grouped["plugins"]),
             "templates": len(grouped["templates"]),
             "themes": len(grouped["themes"]),
+            "presets": len(presets),
             "published": published_count,
             "total": len(all_entries),
         },
         "plugins": grouped["plugins"],
         "templates": grouped["templates"],
         "themes": grouped["themes"],
+        "presets": presets,
     }
 
 
@@ -878,7 +1067,8 @@ def main(argv: list[str] | None = None) -> int:
         c = doc["counts"]
         print(
             f"REGISTRY_CHECK_PASS: {c['total']} entries "
-            f"({c['plugins']} plugins, {c['templates']} templates, {c['themes']} themes; "
+            f"({c['plugins']} plugins, {c['templates']} templates, {c['themes']} themes, "
+            f"{c.get('presets', 0)} presets; "
             f"{c['published']}/{c['total']} published), "
             f"sha256={doc['contentSha256'][:16]}"
         )
