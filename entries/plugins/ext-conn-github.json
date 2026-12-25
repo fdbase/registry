@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-conn-github",
+  "slug": "ext-conn-github",
+  "version": "0.10.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "connector",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "GitHub Issues & Projects",
+    "zh-CN": "GitHub Issues 与项目"
+  },
+  "description": {
+    "en": "Two-way sync for GitHub Issues and Projects v2 with FDBase work items.",
+    "zh-CN": "双向同步 GitHub Issues 与 Projects v2 工作项。"
+  },
+  "egressDomains": [
+    "api.github.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-github-0.10.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-github-0.10.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-github-0.10.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-conn-github:0.10.0",
+      "digest": null
+    }
+  }
+}

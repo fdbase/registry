@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-conn-linear",
+  "slug": "ext-conn-linear",
+  "version": "0.10.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "connector",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Linear",
+    "zh-CN": "Linear"
+  },
+  "description": {
+    "en": "Two-way sync for Linear issues, cycles, and comments with FDBase.",
+    "zh-CN": "双向同步 Linear 议题、迭代周期与评论。"
+  },
+  "egressDomains": [
+    "api.linear.app"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-linear-0.10.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-linear-0.10.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-linear-0.10.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-conn-linear:0.10.0",
+      "digest": null
+    }
+  }
+}
