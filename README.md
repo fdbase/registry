@@ -7,13 +7,14 @@ This repository stores **only declarative metadata entries** (`entries/{plugins,
 - **Published Official Feed**: `https://fdbase.com/registry/index.json`
 - **Detached Ed25519 Signature**: `https://fdbase.com/registry/index.json.sig` (base64-encoded 64-byte raw Ed25519 signature over the exact bytes of `index.json`)
 - **Agent Operating Guide**: [AGENTS.md](AGENTS.md)
-- **FDBase 6-Repo Ecosystem Topology**:
+- **FDBase 7-Repo Ecosystem Topology**:
   - Core Platform & SDKs: [`github.com/fdbase/fdbase`](https://github.com/fdbase/fdbase)
   - Cross-Platform Desktop & Edge Daemon: [`github.com/fdbase/desktop`](https://github.com/fdbase/desktop)
   - Pure Native Mobile (iOS / Android): [`github.com/fdbase/mobile`](https://github.com/fdbase/mobile)
   - Official Cloud Code Plugins: [`github.com/fdbase/plugins`](https://github.com/fdbase/plugins)
   - Official Zero-Code Templates & Themes: [`github.com/fdbase/templates`](https://github.com/fdbase/templates)
-  - Official Signed Registry: [`github.com/fdbase/registry`](https://github.com/fdbase/registry)
+  - Official Signed Registry: **`github.com/fdbase/registry`** *(this repo)*
+  - Official Website & R2 Edge Gateway: [`github.com/fdbase/site`](https://github.com/fdbase/site)
 
 ---
 
