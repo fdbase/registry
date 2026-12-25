@@ -31,7 +31,7 @@ SECRET_PATTERNS = [
     ("Windows local path", re.compile(r"[A-Za-z]:\\Users\\[A-Za-z0-9._-]+\\")),
 ]
 
-TEXT_EXTENSIONS = {".json", ".py", ".md", ".yml", ".yaml", ".txt", ".sh"}
+TEXT_EXTENSIONS = {".json", ".py", ".md", ".yml", ".yaml", ".txt", ".sh", ".key", ".pem"}
 SKIP_DIRS = {".git", "dist", "__pycache__", ".venv", "node_modules"}
 
 

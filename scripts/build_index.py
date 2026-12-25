@@ -690,6 +690,43 @@ def _normalize_ed25519_key_to_pem(raw_key: str, *, is_private: bool) -> bytes:
     return f"-----BEGIN {label}-----\n{b64}\n-----END {label}-----\n".encode("ascii")
 
 
+def derive_public_key_pem_ed25519(private_key_material: str) -> str:
+    """Derive canonical RFC 8410 SPKI PEM public key from Ed25519 private key material."""
+    pem = _normalize_ed25519_key_to_pem(private_key_material, is_private=True)
+    with tempfile.TemporaryDirectory() as td:
+        key_path = Path(td) / "priv.pem"
+        key_path.write_bytes(pem)
+        os.chmod(key_path, 0o600)
+        res = subprocess.run(
+            ["openssl", "pkey", "-in", str(key_path), "-pubout"],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        pub_pem = res.stdout.decode("ascii").strip() + "\n"
+        if not pub_pem.startswith("-----BEGIN PUBLIC KEY-----\n"):
+            raise RuntimeError("openssl failed to emit canonical SPKI PUBLIC KEY PEM")
+        return pub_pem
+
+
+def normalize_public_key_pem_ed25519(public_key_material: str) -> str:
+    """Validate and normalize Ed25519 public key material (PEM, hex, or base64) to SPKI PEM."""
+    pem = _normalize_ed25519_key_to_pem(public_key_material, is_private=False)
+    with tempfile.TemporaryDirectory() as td:
+        key_path = Path(td) / "pub.pem"
+        key_path.write_bytes(pem)
+        res = subprocess.run(
+            ["openssl", "pkey", "-pubin", "-in", str(key_path), "-pubout"],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        pub_pem = res.stdout.decode("ascii").strip() + "\n"
+        if not pub_pem.startswith("-----BEGIN PUBLIC KEY-----\n"):
+            raise RuntimeError("openssl failed to emit canonical SPKI PUBLIC KEY PEM")
+        return pub_pem
+
+
 def sign_bytes_ed25519(payload: bytes, private_key_material: str) -> str:
     pem = _normalize_ed25519_key_to_pem(private_key_material, is_private=True)
     with tempfile.TemporaryDirectory() as td:
@@ -781,10 +818,18 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="Write base64 Ed25519 signature to this path (uses --private-key or REGISTRY_SIGNING_PRIVATE_KEY)",
     )
+    parser.add_argument(
+        "--public-key-out",
+        type=Path,
+        help=(
+            "Write canonical SPKI PEM Ed25519 public key to this path "
+            "(derived from --private-key/REGISTRY_SIGNING_PRIVATE_KEY, or normalized from --public-key/REGISTRY_SIGNING_PUBLIC_KEY)"
+        ),
+    )
     parser.add_argument("--private-key", type=Path, help="Path to Ed25519 private key PEM/raw file")
     parser.add_argument("--verify", type=Path, help="Verify an existing index.json payload file")
     parser.add_argument("--signature", type=Path, help="Path to base64 Ed25519 signature file for --verify")
-    parser.add_argument("--public-key", type=Path, help="Path to Ed25519 public key PEM/raw file for --verify")
+    parser.add_argument("--public-key", type=Path, help="Path to Ed25519 public key PEM/raw file for --verify or --public-key-out")
     args = parser.parse_args(argv)
 
     if args.verify:
@@ -842,22 +887,60 @@ def main(argv: list[str] | None = None) -> int:
         args.out.write_bytes(payload)
         print(f"WROTE_INDEX: {args.out} ({len(payload)} bytes)")
 
-    if args.sign_out:
-        key_material = ""
+    private_key_material = ""
+    if args.sign_out or args.public_key_out:
         if args.private_key:
-            key_material = args.private_key.read_text(encoding="utf-8")
+            private_key_material = args.private_key.read_text(encoding="utf-8")
         else:
-            key_material = os.environ.get("REGISTRY_SIGNING_PRIVATE_KEY", "")
-        if not key_material.strip():
+            private_key_material = os.environ.get("REGISTRY_SIGNING_PRIVATE_KEY", "")
+
+    sig_b64: str | None = None
+    if args.sign_out:
+        if not private_key_material.strip():
             print(
                 "ERROR: --sign-out requested but neither --private-key nor REGISTRY_SIGNING_PRIVATE_KEY is set",
                 file=sys.stderr,
             )
             return 2
-        sig_b64 = sign_bytes_ed25519(payload, key_material)
+        sig_b64 = sign_bytes_ed25519(payload, private_key_material)
         args.sign_out.parent.mkdir(parents=True, exist_ok=True)
         args.sign_out.write_text(sig_b64 + "\n", encoding="utf-8")
         print(f"WROTE_SIGNATURE: {args.sign_out}")
+
+    if args.public_key_out:
+        expected_pub_material = ""
+        if args.public_key:
+            expected_pub_material = args.public_key.read_text(encoding="utf-8")
+        else:
+            expected_pub_material = os.environ.get("REGISTRY_SIGNING_PUBLIC_KEY", "")
+
+        if private_key_material.strip():
+            pub_pem = derive_public_key_pem_ed25519(private_key_material)
+            if expected_pub_material.strip():
+                expected_pem = normalize_public_key_pem_ed25519(expected_pub_material)
+                if pub_pem != expected_pem:
+                    print(
+                        "ERROR: derived Ed25519 public key does not match --public-key / REGISTRY_SIGNING_PUBLIC_KEY",
+                        file=sys.stderr,
+                    )
+                    return 1
+        elif expected_pub_material.strip():
+            pub_pem = normalize_public_key_pem_ed25519(expected_pub_material)
+        else:
+            print(
+                "ERROR: --public-key-out requested but neither --private-key/REGISTRY_SIGNING_PRIVATE_KEY "
+                "nor --public-key/REGISTRY_SIGNING_PUBLIC_KEY is set",
+                file=sys.stderr,
+            )
+            return 2
+
+        if sig_b64 is not None and not verify_bytes_ed25519(payload, sig_b64, pub_pem):
+            print("ERROR: self-verification failed for newly emitted signature and public key", file=sys.stderr)
+            return 1
+
+        args.public_key_out.parent.mkdir(parents=True, exist_ok=True)
+        args.public_key_out.write_text(pub_pem, encoding="utf-8")
+        print(f"WROTE_PUBLIC_KEY: {args.public_key_out}")
 
     return 0
 

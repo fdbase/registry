@@ -6,6 +6,7 @@ This repository stores **only declarative metadata entries** (`entries/{plugins,
 
 - **Published Official Feed**: `https://fdbase.com/registry/index.json`
 - **Detached Ed25519 Signature**: `https://fdbase.com/registry/index.json.sig` (base64-encoded 64-byte raw Ed25519 signature over the exact bytes of `index.json`)
+- **Pinned Ed25519 Public Key**: `https://fdbase.com/registry/public.key` (also tracked in [public.key](public.key); canonical RFC 8410 SPKI PEM)
 - **Agent Operating Guide**: [AGENTS.md](AGENTS.md)
 - **FDBase 7-Repo Ecosystem Topology**:
   - Core Platform & SDKs: [`github.com/fdbase/fdbase`](https://github.com/fdbase/fdbase)
@@ -62,7 +63,7 @@ python3 scripts/build_index.py --check --out dist/index.json
 python3 scripts/build_index.py --check --verify-live-urls
 ```
 
-5. Open a PR against `main`. Once merged, `publish-registry.yml` deterministically builds `dist/index.json`, signs `dist/index.json.sig` with `REGISTRY_SIGNING_PRIVATE_KEY`, verifies against `REGISTRY_SIGNING_PUBLIC_KEY`, and publishes both files to Cloudflare R2 (`https://fdbase.com/registry/`).
+5. Open a PR against `main`. Once merged, `publish-registry.yml` deterministically builds `dist/index.json`, signs `dist/index.json.sig` with `REGISTRY_SIGNING_PRIVATE_KEY`, exports `dist/public.key`, verifies the signature and public key against `REGISTRY_SIGNING_PUBLIC_KEY` / [public.key](public.key), and publishes all three files to Cloudflare R2 (`https://fdbase.com/registry/`).
 
 ---
 
@@ -74,11 +75,11 @@ Every FDBase host or enterprise client SHOULD pin the trusted Ed25519 public key
 # Build deterministic index locally
 python3 scripts/build_index.py --out dist/index.json
 
-# Verify detached signature against a pinned Ed25519 public key
+# Verify detached signature against the pinned Ed25519 public key
 python3 scripts/build_index.py \
   --verify dist/index.json \
   --signature dist/index.json.sig \
-  --public-key path/to/fdbase-registry-pub.pem
+  --public-key public.key
 ```
 
 Any single-byte modification to `index.json` or `index.json.sig` fails verification immediately (exit code `1`).
@@ -101,9 +102,10 @@ FDBase servers aggregate extension catalogs from three sources (`catalog_loader.
      python3 scripts/build_index.py --allow-custom-origins --check \
        --out dist/index.json \
        --sign-out dist/index.json.sig \
+       --public-key-out dist/public.key \
        --private-key org-registry-priv.pem
      ```
-  4. Host `index.json` and `index.json.sig` on any internal static HTTPS server or S3-compatible bucket (RustFS / MinIO / R2), set `FDBASE_REGISTRY_INDEX_URL=https://registry.internal.example/index.json`, and pin `org-registry-pub.pem` on your FDBase hosts.
+  4. Host `index.json`, `index.json.sig`, and `public.key` on any internal static HTTPS server or S3-compatible bucket (RustFS / MinIO / R2), set `FDBASE_REGISTRY_INDEX_URL=https://registry.internal.example/index.json`, and pin `org-registry-pub.pem` on your FDBase hosts.
 - **Air-Gap / Offline Disable Mode**:
   - Set `FDBASE_REGISTRY_OFFLINE=true` (and omit `FDBASE_REGISTRY_INDEX_URL`) on `fdbased`.
   - FDBase never requires internet connectivity: administrators upload signed `.fdbpkg` bundles (and for Tier 3 plugins, `docker load` offline OCI archives) directly via the Extensions Center or CLI.

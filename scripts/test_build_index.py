@@ -445,6 +445,112 @@ class BuildIndexTest(unittest.TestCase):
             self.assertTrue(any("non-HTTPS Markdown link" in e for e in errs))
             self.assertTrue(any("GitHub token" in e for e in errs))
 
+    def test_19_public_key_out_mismatch_rejection_and_hygiene_key_guard(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            priv_path = root / "priv.pem"
+            pub_path = root / "pub.pem"
+            other_priv = root / "other-priv.pem"
+            other_pub = root / "other-pub.pem"
+            out_index = root / "index.json"
+            out_sig = root / "index.json.sig"
+            out_pub = root / "public.key"
+
+            subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(priv_path)], check=True)
+            subprocess.run(["openssl", "pkey", "-in", str(priv_path), "-pubout", "-out", str(pub_path)], check=True)
+            subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(other_priv)], check=True)
+            subprocess.run(["openssl", "pkey", "-in", str(other_priv), "-pubout", "-out", str(other_pub)], check=True)
+
+            # 1. Derive & emit public.key alongside index.json + index.json.sig
+            rc = build_index.main(
+                [
+                    "--repo-root",
+                    str(REPO_ROOT),
+                    "--check",
+                    "--out",
+                    str(out_index),
+                    "--sign-out",
+                    str(out_sig),
+                    "--public-key-out",
+                    str(out_pub),
+                    "--private-key",
+                    str(priv_path),
+                    "--public-key",
+                    str(pub_path),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            self.assertEqual(out_pub.read_text("utf-8"), pub_path.read_text("utf-8"))
+            self.assertEqual(
+                build_index.main(
+                    [
+                        "--verify",
+                        str(out_index),
+                        "--signature",
+                        str(out_sig),
+                        "--public-key",
+                        str(out_pub),
+                    ]
+                ),
+                0,
+            )
+
+            # 2. Mismatched private/public keypair MUST fail closed
+            rc_mismatch = build_index.main(
+                [
+                    "--repo-root",
+                    str(REPO_ROOT),
+                    "--out",
+                    str(out_index),
+                    "--sign-out",
+                    str(out_sig),
+                    "--public-key-out",
+                    str(root / "mismatch.key"),
+                    "--private-key",
+                    str(priv_path),
+                    "--public-key",
+                    str(other_pub),
+                ]
+            )
+            self.assertEqual(rc_mismatch, 1)
+            self.assertFalse((root / "mismatch.key").exists())
+
+            # 3. Normalize raw base64 public key into canonical SPKI PEM without private key
+            pub_der = root / "pub.der"
+            subprocess.run(
+                ["openssl", "pkey", "-in", str(priv_path), "-pubout", "-outform", "DER", "-out", str(pub_der)],
+                check=True,
+            )
+            raw_pub_b64 = root / "raw-pub.txt"
+            raw_pub_b64.write_text(base64.b64encode(pub_der.read_bytes()[-32:]).decode("ascii"), "utf-8")
+            norm_pub = root / "normalized.key"
+            rc_norm = build_index.main(
+                [
+                    "--repo-root",
+                    str(REPO_ROOT),
+                    "--public-key",
+                    str(raw_pub_b64),
+                    "--public-key-out",
+                    str(norm_pub),
+                ]
+            )
+            self.assertEqual(rc_norm, 0)
+            self.assertEqual(norm_pub.read_text("utf-8"), pub_path.read_text("utf-8"))
+
+            # 4. Hygiene checker allows public.key (BEGIN PUBLIC KEY) and rejects committed private .pem/.key
+            hygiene_repo = root / "hygiene-repo"
+            (hygiene_repo / ".github/workflows").mkdir(parents=True)
+            (hygiene_repo / ".github/workflows/ok.yml").write_text(
+                "name: OK\non: [push]\npermissions:\n  contents: read\njobs:\n  t:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ok\n",
+                encoding="utf-8",
+            )
+            (hygiene_repo / "public.key").write_text(pub_path.read_text("utf-8"), encoding="utf-8")
+            self.assertEqual(HYGIENE.check_repo_hygiene(hygiene_repo), [])
+
+            (hygiene_repo / "leaked.pem").write_text(priv_path.read_text("utf-8"), encoding="utf-8")
+            leak_errs = HYGIENE.check_repo_hygiene(hygiene_repo)
+            self.assertTrue(any("private key block" in e for e in leak_errs))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -22,18 +22,14 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-
       - name: Run hygiene checks, unit tests & build deterministic dist/index.json
         run: |
+          set -euo pipefail
           python3 scripts/check-registry-hygiene.py
           python3 -m unittest discover -s scripts -p "test_*.py" -v
           python3 scripts/build_index.py --check --out dist/index.json
 
-      - name: Sign dist/index.json with Ed25519 (if REGISTRY_SIGNING_PRIVATE_KEY configured)
+      - name: Sign dist/index.json & export dist/public.key with Ed25519 (if REGISTRY_SIGNING_PRIVATE_KEY configured)
         env:
           REGISTRY_SIGNING_PRIVATE_KEY: ${{ secrets.REGISTRY_SIGNING_PRIVATE_KEY }}
           REGISTRY_SIGNING_PUBLIC_KEY: ${{ vars.REGISTRY_SIGNING_PUBLIC_KEY }}
@@ -43,11 +39,19 @@ jobs:
             echo "DRY-RUN: REGISTRY_SIGNING_PRIVATE_KEY secret not yet provisioned; skipping Ed25519 signing."
             exit 0
           fi
-          python3 scripts/build_index.py --out dist/index.json --sign-out dist/index.json.sig
-          if [[ -n "${REGISTRY_SIGNING_PUBLIC_KEY}" ]]; then
-            printf '%s\n' "${REGISTRY_SIGNING_PUBLIC_KEY}" > /tmp/registry-pub.pem
-            python3 scripts/build_index.py --verify dist/index.json --signature dist/index.json.sig --public-key /tmp/registry-pub.pem
-            rm -f /tmp/registry-pub.pem
+          python3 scripts/build_index.py \
+            --out dist/index.json \
+            --sign-out dist/index.json.sig \
+            --public-key-out dist/public.key
+          python3 scripts/build_index.py \
+            --verify dist/index.json \
+            --signature dist/index.json.sig \
+            --public-key dist/public.key
+          if [[ -f public.key ]]; then
+            cmp -s dist/public.key public.key || {
+              echo "ERROR: derived dist/public.key does not match tracked public.key" >&2
+              exit 1
+            }
           fi
 
       - name: Sync to Cloudflare R2 (https://fdbase.com/registry/) if R2 secrets configured
@@ -62,23 +66,27 @@ jobs:
             echo "DRY-RUN: Cloudflare R2 credentials/bucket not yet provisioned; skipping R2 sync."
             exit 0
           fi
-          if [[ ! -f dist/index.json.sig ]]; then
-            echo "ERROR: refusing to publish unsigned index.json to R2 (missing dist/index.json.sig)" >&2
+          if [[ ! -f dist/index.json.sig || ! -f dist/public.key ]]; then
+            echo "ERROR: refusing to publish unsigned registry feed to R2 (missing dist/index.json.sig or dist/public.key)" >&2
             exit 1
           fi
           export AWS_ACCESS_KEY_ID="${R2_ACCESS_KEY_ID}"
           export AWS_SECRET_ACCESS_KEY="${R2_SECRET_ACCESS_KEY}"
           export AWS_DEFAULT_REGION="auto"
           ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 cp dist/public.key "s3://${R2_BUCKET}/registry/public.key" \
+            --endpoint-url "${ENDPOINT}" \
+            --content-type "text/plain; charset=utf-8" \
+            --cache-control "public, max-age=300, stale-while-revalidate=86400"
           aws s3 cp dist/index.json "s3://${R2_BUCKET}/registry/index.json" \
             --endpoint-url "${ENDPOINT}" \
             --content-type "application/json; charset=utf-8" \
-            --cache-control "public, max-age=300"
+            --cache-control "public, max-age=300, stale-while-revalidate=86400"
           aws s3 cp dist/index.json.sig "s3://${R2_BUCKET}/registry/index.json.sig" \
             --endpoint-url "${ENDPOINT}" \
             --content-type "text/plain; charset=utf-8" \
-            --cache-control "public, max-age=300"
-          echo "PUBLISHED: https://fdbase.com/registry/index.json (+ .sig)"
+            --cache-control "public, max-age=300, stale-while-revalidate=86400"
+          echo "PUBLISHED: https://fdbase.com/registry/index.json (+ .sig + public.key)"
 
       - name: Upload built registry artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
