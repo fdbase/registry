@@ -74,12 +74,12 @@ class BuildIndexTest(unittest.TestCase):
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertEqual(doc1["counts"]["plugins"], 38)
+        self.assertEqual(doc1["counts"]["plugins"], 40)
         self.assertEqual(doc1["counts"]["templates"], 6)
         self.assertEqual(doc1["counts"]["themes"], 3)
         self.assertEqual(doc1["counts"]["presets"], 4)
-        self.assertEqual(doc1["counts"]["total"], 47)
-        self.assertEqual(doc1["counts"]["published"], 43)
+        self.assertEqual(doc1["counts"]["total"], 49)
+        self.assertEqual(doc1["counts"]["published"], 44)
         plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
         plugin_slugs = set(plugin_by_slug.keys())
         self.assertTrue(
@@ -107,6 +107,8 @@ class BuildIndexTest(unittest.TestCase):
                 "ext-doc",
                 "ext-whiteboard",
                 "ext-sheet",
+                "ext-dify-runtime",
+                "ext-js-connectors",
             }.issubset(plugin_slugs)
         )
         self.assertEqual(plugin_by_slug["ext-local-asr"]["category"], "asr")
@@ -123,6 +125,20 @@ class BuildIndexTest(unittest.TestCase):
             self.assertEqual(plugin_by_slug[v012_conn]["version"], "0.12.0")
             self.assertEqual(plugin_by_slug[v012_conn]["status"], "published")
             self.assertTrue(plugin_by_slug[v012_conn]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        dify_rt = plugin_by_slug["ext-dify-runtime"]
+        self.assertEqual(dify_rt["id"], "fdbase.ext-dify-runtime")
+        self.assertEqual(dify_rt["tier"], "tier3")
+        self.assertEqual(dify_rt["version"], "0.12.0")
+        self.assertEqual(dify_rt["status"], "published")
+        self.assertEqual(dify_rt["category"], "tool")
+        self.assertTrue(dify_rt["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        js_conn = plugin_by_slug["ext-js-connectors"]
+        self.assertEqual(js_conn["id"], "fdbase.ext-js-connectors")
+        self.assertEqual(js_conn["tier"], "tier3")
+        self.assertEqual(js_conn["version"], "0.1.0")
+        self.assertEqual(js_conn["status"], "upcoming")
+        self.assertEqual(js_conn["category"], "connector")
+        self.assertIsNone(js_conn["artifacts"]["oci"]["digest"])
         tmpl_by_slug = {t["slug"]: t for t in doc1["templates"]}
         self.assertIn("project-delivery-starter", tmpl_by_slug)
         self.assertEqual(tmpl_by_slug["project-delivery-starter"]["requiresPlugins"], ["ext-pm"])
@@ -715,6 +731,39 @@ class BuildIndexTest(unittest.TestCase):
             self.assertTrue(build_index.verify_bytes_ed25519(payload, sig, pub_path.read_text("utf-8")))
             tampered = payload.replace(b"personal-ai-starter", b"personal-ai-evil!!!")
             self.assertFalse(build_index.verify_bytes_ed25519(tampered, sig, pub_path.read_text("utf-8")))
+
+    def test_22_tier3_plugin_requires_pinned_oci_digest_when_published(self) -> None:
+        dify_rt = json.loads((REPO_ROOT / "entries/plugins/ext-dify-runtime.json").read_text("utf-8"))
+        self.assertEqual(
+            build_index.validate_entry(dify_rt, "plugin", dify_rt["slug"], "entries/plugins/ext-dify-runtime.json"),
+            [],
+        )
+
+        bad_missing_digest = copy.deepcopy(dify_rt)
+        bad_missing_digest["artifacts"]["oci"]["digest"] = None
+        errs_digest = build_index.validate_entry(
+            bad_missing_digest, "plugin", bad_missing_digest["slug"], "entries/plugins/ext-dify-runtime.json"
+        )
+        self.assertTrue(any("published OCI artifact requires pinned" in e for e in errs_digest))
+
+        bad_missing_oci = copy.deepcopy(dify_rt)
+        bad_missing_oci["artifacts"] = {}
+        errs_oci = build_index.validate_entry(
+            bad_missing_oci, "plugin", bad_missing_oci["slug"], "entries/plugins/ext-dify-runtime.json"
+        )
+        self.assertTrue(any("tier3 plugins must declare an OCI container artifact" in e for e in errs_oci))
+
+        js_conn = json.loads((REPO_ROOT / "entries/plugins/ext-js-connectors.json").read_text("utf-8"))
+        self.assertEqual(
+            build_index.validate_entry(js_conn, "plugin", js_conn["slug"], "entries/plugins/ext-js-connectors.json"),
+            [],
+        )
+        bad_js_pub = copy.deepcopy(js_conn)
+        bad_js_pub["status"] = "published"
+        errs_js_pub = build_index.validate_entry(
+            bad_js_pub, "plugin", bad_js_pub["slug"], "entries/plugins/ext-js-connectors.json"
+        )
+        self.assertTrue(any("published OCI artifact requires pinned" in e for e in errs_js_pub))
 
 
 if __name__ == "__main__":
