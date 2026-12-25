@@ -79,7 +79,7 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(doc1["counts"]["themes"], 3)
         self.assertEqual(doc1["counts"]["presets"], 4)
         self.assertEqual(doc1["counts"]["total"], 67)
-        self.assertEqual(doc1["counts"]["published"], 58)
+        self.assertEqual(doc1["counts"]["published"], 62)
         plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
         plugin_slugs = set(plugin_by_slug.keys())
         self.assertTrue(
@@ -137,7 +137,7 @@ class BuildIndexTest(unittest.TestCase):
             self.assertEqual(ws_entry["id"], f"fdbase.{ws_slug}")
             self.assertEqual(ws_entry["version"], "0.9.0")
             self.assertEqual(ws_entry["tier"], "tier2")
-            self.assertEqual(ws_entry["status"], "upcoming")
+            self.assertEqual(ws_entry["status"], "published")
             self.assertEqual(ws_entry["repository"], "https://github.com/fdbase/workspace-suite")
             self.assertEqual(ws_entry["extsdkRange"], ">=0.10.0 <1.0.0")
             self.assertIn("http.assets", ws_entry["capabilities"])
@@ -149,9 +149,10 @@ class BuildIndexTest(unittest.TestCase):
                 [f"/api/v1/ext/routes/{ws_slug}/mobile/summary"],
             )
             for arch in build_index.REQUIRED_TIER2_ARCHES:
-                self.assertIsNone(ws_entry["artifacts"]["fdbpkg"][arch]["sha256"])
-                self.assertIsNone(ws_entry["artifacts"]["fdbpkg"][arch]["sizeBytes"])
-            self.assertIsNone(ws_entry["artifacts"]["oci"]["digest"])
+                self.assertRegex(ws_entry["artifacts"]["fdbpkg"][arch]["sha256"], build_index.SHA256_RE)
+                self.assertGreater(ws_entry["artifacts"]["fdbpkg"][arch]["sizeBytes"], 0)
+            self.assertEqual(ws_entry["artifacts"]["oci"]["image"], f"ghcr.io/fdbase/{ws_slug}:0.9.0")
+            self.assertTrue(ws_entry["artifacts"]["oci"]["digest"].startswith("sha256:"))
         ext_pm = plugin_by_slug["ext-pm"]
         self.assertEqual(ext_pm["version"], "0.14.0")
         self.assertEqual(ext_pm["status"], "published")
@@ -161,16 +162,7 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(ext_pm["mobileSupport"]["mobileFallback"], "summary_card")
         self.assertEqual(ext_pm["mobileSupport"]["toneIrSchema"], "tone.blocks/v1")
         self.assertTrue(ext_pm["artifacts"]["oci"]["digest"].startswith("sha256:"))
-        for chan_with_oci in ("channel-feishu", "channel-wecom", "channel-email"):
-            self.assertEqual(plugin_by_slug[chan_with_oci]["version"], "0.14.0")
-            self.assertEqual(plugin_by_slug[chan_with_oci]["status"], "published")
-            self.assertEqual(plugin_by_slug[chan_with_oci]["category"], "channel")
-            self.assertEqual(
-                plugin_by_slug[chan_with_oci]["artifacts"]["oci"]["image"],
-                f"ghcr.io/fdbase/{chan_with_oci}:0.14.0",
-            )
-            self.assertTrue(plugin_by_slug[chan_with_oci]["artifacts"]["oci"]["digest"].startswith("sha256:"))
-        for migrated_chan in (
+        for ch_slug in (
             "channel-slack",
             "channel-telegram",
             "channel-dingtalk",
@@ -178,11 +170,19 @@ class BuildIndexTest(unittest.TestCase):
             "channel-discord",
             "channel-whatsapp-cloud",
             "channel-teams",
+            "channel-feishu",
+            "channel-wecom",
+            "channel-email",
         ):
-            self.assertEqual(plugin_by_slug[migrated_chan]["version"], "0.14.0")
-            self.assertEqual(plugin_by_slug[migrated_chan]["status"], "published")
-            self.assertEqual(plugin_by_slug[migrated_chan]["category"], "channel")
-            self.assertNotIn("oci", plugin_by_slug[migrated_chan]["artifacts"])
+            ch_entry = plugin_by_slug[ch_slug]
+            self.assertEqual(ch_entry["version"], "0.15.0")
+            self.assertEqual(ch_entry["status"], "published")
+            self.assertEqual(ch_entry["category"], "channel")
+            self.assertEqual(
+                ch_entry["artifacts"]["oci"]["image"],
+                f"ghcr.io/fdbase/{ch_slug}:0.15.0",
+            )
+            self.assertTrue(ch_entry["artifacts"]["oci"]["digest"].startswith("sha256:"))
         for plugin in doc1["plugins"]:
             oci_img = (plugin.get("artifacts") or {}).get("oci", {}).get("image", "")
             self.assertNotIn("channel-plugin", oci_img)
@@ -198,12 +198,12 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(plugin_by_slug["ext-conn-feishu-bitable"]["category"], "connector")
         self.assertTrue(plugin_by_slug["ext-conn-feishu-bitable"]["artifacts"]["oci"]["digest"].startswith("sha256:"))
         for p6_conn in ("ext-conn-feishu-drive", "ext-conn-gdrive"):
-            self.assertEqual(plugin_by_slug[p6_conn]["version"], "0.14.0")
+            self.assertEqual(plugin_by_slug[p6_conn]["version"], "0.15.0")
             self.assertEqual(plugin_by_slug[p6_conn]["status"], "published")
             self.assertEqual(plugin_by_slug[p6_conn]["category"], "connector")
             self.assertEqual(
                 plugin_by_slug[p6_conn]["artifacts"]["oci"]["image"],
-                f"ghcr.io/fdbase/{p6_conn}:0.14.0",
+                f"ghcr.io/fdbase/{p6_conn}:0.15.0",
             )
             self.assertTrue(plugin_by_slug[p6_conn]["artifacts"]["oci"]["digest"].startswith("sha256:"))
         tables_pro = plugin_by_slug["plugin-tables-pro"]

@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-discord",
   "slug": "channel-discord",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -32,20 +32,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-discord-0.14.0-linux-amd64.fdbpkg",
-        "sha256": "ec02bfad6b9f386385ab71f44704c46c8b35fb591a08caac060de646799069c5",
-        "sizeBytes": 3085474
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-discord-0.15.0-linux-amd64.fdbpkg",
+        "sha256": "7be1bf391ea4cf7f77334a8ba3164c1ce8a81a09f2594762bd6fcdcda29e20ae",
+        "sizeBytes": 3085988
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-discord-0.14.0-linux-arm64.fdbpkg",
-        "sha256": "79c609a2746a56409fc95fc5c240f20a8775973e9f40fb072c0f96c455b8a815",
-        "sizeBytes": 2783703
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-discord-0.15.0-linux-arm64.fdbpkg",
+        "sha256": "10d6a8337ee4c1d8bfe814047ff23119a36a88c018d462065960152662a086b8",
+        "sizeBytes": 2784219
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-discord-0.14.0-darwin-arm64.fdbpkg",
-        "sha256": "4a7e55821b72698500dc71126336bbb45b1cf2dd8ab2e02c00d010d2984640fe",
-        "sizeBytes": 2874743
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-discord-0.15.0-darwin-arm64.fdbpkg",
+        "sha256": "9e1ca312ffaf8ef0a514efd646ced019f105ff20ead3a112209f7924aaeeb507",
+        "sizeBytes": 2875884
       }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-discord:0.15.0",
+      "digest": "sha256:a5f11e84d555819d57bb56206f65210f812e8b2724e1a64ee0eb7da09d077628"
     }
   }
 }

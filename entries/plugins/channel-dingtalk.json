@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-dingtalk",
   "slug": "channel-dingtalk",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -31,20 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-dingtalk-0.14.0-linux-amd64.fdbpkg",
-        "sha256": "367843f6cdbde2295ba62b8cf5140da94fe7f93c9c31db20b3c59aecf1da8515",
-        "sizeBytes": 3086461
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-dingtalk-0.15.0-linux-amd64.fdbpkg",
+        "sha256": "85a708bd0c0cc7ebfe28da3d2d349a650e068dee5075cc14e3550b82219591e5",
+        "sizeBytes": 3086838
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-dingtalk-0.14.0-linux-arm64.fdbpkg",
-        "sha256": "bd780f3211589a76faafde4bcd913ab15124d238d440930757ae1b9a3c791fce",
-        "sizeBytes": 2785261
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-dingtalk-0.15.0-linux-arm64.fdbpkg",
+        "sha256": "4366d2c7fede558a5b4295776a50d9f70410c2c2472497582de2f037ebf6be8d",
+        "sizeBytes": 2785665
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-dingtalk-0.14.0-darwin-arm64.fdbpkg",
-        "sha256": "a90b5ea6ac77b05401f7270fa80ef88833a591b8ef4a0777edb8a1e95632720f",
-        "sizeBytes": 2878354
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-dingtalk-0.15.0-darwin-arm64.fdbpkg",
+        "sha256": "17fb51f3ddc6d338f21d33d47ec0ad2ca595ed4a1c6d12879b1055daa23594ed",
+        "sizeBytes": 2878694
       }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-dingtalk:0.15.0",
+      "digest": "sha256:e51803a81cf6a7cad553e368d5f4db6dc6a4b12b8024aa0533d8eed8a3beb1e1"
     }
   }
 }

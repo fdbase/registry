@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-telegram",
   "slug": "channel-telegram",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -30,20 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-telegram-0.14.0-linux-amd64.fdbpkg",
-        "sha256": "506fa846544a288b6d5bdf2a2ee61b7cb6144de1c99d0ded5d9c87e9e3140ad7",
-        "sizeBytes": 3081549
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-telegram-0.15.0-linux-amd64.fdbpkg",
+        "sha256": "ca9ef809f84cc0ff978c05fbbe81de0741e039a150d5c716a5c4e20aaf6a7797",
+        "sizeBytes": 3082273
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-telegram-0.14.0-linux-arm64.fdbpkg",
-        "sha256": "818fb542bcb999df9eab63d9c1755dabfabbd2b3c58bbb87de6da7a110cfc806",
-        "sizeBytes": 2778604
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-telegram-0.15.0-linux-arm64.fdbpkg",
+        "sha256": "e9ad33e909ad428b45c66e6b5888ea191d18b5a04d6d11c669deb63c58f87037",
+        "sizeBytes": 2779203
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-telegram-0.14.0-darwin-arm64.fdbpkg",
-        "sha256": "0545efff1f3bb1cbb830ad023863761ffe42ccd1483cc8c1a0f95d5cde93a1de",
-        "sizeBytes": 2871079
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-telegram-0.15.0-darwin-arm64.fdbpkg",
+        "sha256": "d5f39cba2005488c49b0dc73c097db01f2eea79414032ff0f4f4af5cbf7d0262",
+        "sizeBytes": 2871551
       }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-telegram:0.15.0",
+      "digest": "sha256:a87f045762bb6fed0132623c7aca58cbf90d87b1ca6f113ee3862cd52e14a54e"
     }
   }
 }

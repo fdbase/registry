@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-wechat-clawbot",
   "slug": "channel-wechat-clawbot",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -31,20 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wechat-clawbot-0.14.0-linux-amd64.fdbpkg",
-        "sha256": "4ac82ecaa301168b3f9e4e5c63a2ea11e834c7280485311a59d8183a90d3ab23",
-        "sizeBytes": 3082857
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-wechat-clawbot-0.15.0-linux-amd64.fdbpkg",
+        "sha256": "833101a4332ca2b8ffc915212d9e9982242d45c88ce3c9fdf704553ba5551f80",
+        "sizeBytes": 3083413
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wechat-clawbot-0.14.0-linux-arm64.fdbpkg",
-        "sha256": "7b8095c11992d78043992613e4e03253f3eab5195aa88d94f91dd297ebf2f2de",
-        "sizeBytes": 2780149
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-wechat-clawbot-0.15.0-linux-arm64.fdbpkg",
+        "sha256": "795b6a07bf9513c74ae86bb301bcef5d32be3983f044e2b8d8444c03accff3d0",
+        "sizeBytes": 2780739
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wechat-clawbot-0.14.0-darwin-arm64.fdbpkg",
-        "sha256": "37ea3252515a3bcc9fdb3b06da7221cbb23d8444bc45c39cb27bdf0b5b8805e5",
-        "sizeBytes": 2871578
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-wechat-clawbot-0.15.0-darwin-arm64.fdbpkg",
+        "sha256": "73e172c6e8807a0fac5c36c46228ac1eceacac32f744cf0b9896d8e5314ca6eb",
+        "sizeBytes": 2872072
       }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-wechat-clawbot:0.15.0",
+      "digest": "sha256:cfbf521d59024d4e7db3c8445734e7f03004290f48ba2aea8f41f316ada5a3b2"
     }
   }
 }

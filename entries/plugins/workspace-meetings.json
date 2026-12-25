@@ -7,7 +7,7 @@
   "minHostVersion": "0.10.0",
   "extsdkRange": ">=0.10.0 <1.0.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "tool",
   "license": "Apache-2.0",
@@ -45,23 +45,23 @@
     "fdbpkg": {
       "linux-amd64": {
         "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "sha256": "742cdcc6c26ead0b0c8ecbb0dcd2f8db2832baff59ad2efa10ded920799c554a",
+        "sizeBytes": 4787165
       },
       "linux-arm64": {
         "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "sha256": "0ec5f962d7638a6f710d44f6f439ccd6f5b70328032368919fb41734045e3514",
+        "sizeBytes": 4305545
       },
       "darwin-arm64": {
         "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "sha256": "bea70351bb6cc581e77f685c33140098a6478c8a7495efc569e3a230de22c810",
+        "sizeBytes": 4488621
       }
     },
     "oci": {
       "image": "ghcr.io/fdbase/workspace-meetings:0.9.0",
-      "digest": null
+      "digest": "sha256:276e73f042f3fb378af614e2cf6aa6d7c6fc081c14ea52e36fccbe9f31998064"
     }
   }
 }
