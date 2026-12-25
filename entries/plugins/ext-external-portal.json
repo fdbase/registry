@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-external-portal",
+  "slug": "ext-external-portal",
+  "version": "0.11.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "tool",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "External Partner Portal",
+    "zh-CN": "客户与供应商免登录对账页"
+  },
+  "description": {
+    "en": "Generate revocable, login-free reconciliation links for customers and suppliers with automatic cost masking, line-item disputes, receipt notes, and tamper-evident e-signoff.",
+    "zh-CN": "为客户与供应商生成免登录、有有效期、可随时撤销的安全对账页，自动隐藏成本与毛利，支持逐行提争议、传回执与电子签认存证。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-external-portal-0.11.0-linux-amd64.fdbpkg",
+        "sha256": "5d549d3c59fa4933c523c1f9bdd20bebfecaabdf134cb14a75574b3fde647399",
+        "sizeBytes": 5298332
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-external-portal-0.11.0-linux-arm64.fdbpkg",
+        "sha256": "ad3cd94f76eca4829d8022e067faee67103a118d6eb98ea27e72c841ac25bfee",
+        "sizeBytes": 4780954
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-external-portal-0.11.0-darwin-arm64.fdbpkg",
+        "sha256": "76cd52d98a012985ed8e76ea9768bb295a18804b3167d5417e42a19589c5a990",
+        "sizeBytes": 4993512
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-external-portal:0.11.0",
+      "digest": "sha256:776b28c433bf3bbcbad76719d4eaa9ed573a730d42997db0a36761ef65400147"
+    }
+  }
+}

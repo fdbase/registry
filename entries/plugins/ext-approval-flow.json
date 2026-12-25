@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-approval-flow",
+  "slug": "ext-approval-flow",
+  "version": "0.11.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "tool",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Enterprise Approval Flow",
+    "zh-CN": "公司通用审批流"
+  },
+  "description": {
+    "en": "Universal company approval workflows for quotes, low-margin exceptions, payments, and contracts with conditional multi-stage routing, anti-self-approval guards, SLA tracking, and a SHA-256 audit ledger.",
+    "zh-CN": "面向报价特批、低毛利放行、采购付款与合同用印的公司通用审批流，支持条件分流、会签或签、严格禁自批、超时催办与 SHA-256 哈希链审计账本。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-approval-flow-0.11.0-linux-amd64.fdbpkg",
+        "sha256": "e7793b652025e8220191ee527316b6d024ad39ab97d91a94d0c751bb8e9e4b1c",
+        "sizeBytes": 4085036
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-approval-flow-0.11.0-linux-arm64.fdbpkg",
+        "sha256": "7bad18585acdcf94408d474bea693126c9bbfb109e26f456e76a5f4a822a6f0d",
+        "sizeBytes": 3687941
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-approval-flow-0.11.0-darwin-arm64.fdbpkg",
+        "sha256": "941a2c920c4ef49348c83cc67b8ecba5409e0cf40c3d1da73b7b27f8a9578ff2",
+        "sizeBytes": 3854303
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-approval-flow:0.11.0",
+      "digest": "sha256:dff39bcdf963219973c760eeb352b45ba39581fabacb0ef326842144cf50d293"
+    }
+  }
+}

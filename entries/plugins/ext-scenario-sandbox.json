@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-scenario-sandbox",
+  "slug": "ext-scenario-sandbox",
+  "version": "0.11.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "tool",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Business Scenario Sandbox",
+    "zh-CN": "经营模拟沙盘"
+  },
+  "description": {
+    "en": "Run exact integer-cent what-if simulations for pricing, discounts, freight, FX, hiring, and payment terms with 12-week rolling cash-flow stress tests and side-by-side plan comparison.",
+    "zh-CN": "在调价、打折、运费波动、扩招或拉长账期前先做沙盘推演，用纯整数分测算预计净利、盈亏平衡线与未来 12 周滚动现金流断流风险。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-scenario-sandbox-0.11.0-linux-amd64.fdbpkg",
+        "sha256": "3b689b28ec96be294c8879d0d2606704ae623ab6e53a59fd3c8108f26cc82bf4",
+        "sizeBytes": 4089998
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-scenario-sandbox-0.11.0-linux-arm64.fdbpkg",
+        "sha256": "98ea2b553438a026f9ae9e280eee524bf3ebd23a85b6b2b6e582bc300b8e7d3f",
+        "sizeBytes": 3693903
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-scenario-sandbox-0.11.0-darwin-arm64.fdbpkg",
+        "sha256": "791f9e57c150ebb003edfb446e69a1b2c6d3e2b05408f4cc6b2c20abbfb5cc6a",
+        "sizeBytes": 3859316
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-scenario-sandbox:0.11.0",
+      "digest": "sha256:e6f1d41f19a0d364bc1ec4034262634100f427904a7f8dd1b63590e547415a3d"
+    }
+  }
+}

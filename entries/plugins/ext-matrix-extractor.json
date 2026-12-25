@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-matrix-extractor",
+  "slug": "ext-matrix-extractor",
+  "version": "0.11.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "parser",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Batch Document Matrix",
+    "zh-CN": "批量合同与单据对照表"
+  },
+  "description": {
+    "en": "Batch-extract key fields from contracts, quotations, customs forms, and invoices into a verifiable comparison matrix with page-level citations, anomaly alerts, and CSV/JSON/Markdown export.",
+    "zh-CN": "一次把多份合同、报价单、报关单或发票批量抽成规范对照表，保留原页码与原文摘录，自动标出异常金额与条款红线并支持一键导出。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-matrix-extractor-0.11.0-linux-amd64.fdbpkg",
+        "sha256": "fc94ecf490d84d760842777b2a93c708b6adcba11b4e254da7d2195bc3c34932",
+        "sizeBytes": 4099303
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-matrix-extractor-0.11.0-linux-arm64.fdbpkg",
+        "sha256": "f2f1a1d7ad0295bc31083803431927c00c927217d3bcaa4d3c8d6a19c2be2a12",
+        "sizeBytes": 3701195
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-matrix-extractor-0.11.0-darwin-arm64.fdbpkg",
+        "sha256": "e2275d844c64a671069b13d2bf78414407c61053cc1e76b71ca97d3645de0e3b",
+        "sizeBytes": 3866749
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-matrix-extractor:0.11.0",
+      "digest": "sha256:4ba5dfa599711eaf71f48592569f8360f6902f00c345cb0f78523d5437e558b2"
+    }
+  }
+}

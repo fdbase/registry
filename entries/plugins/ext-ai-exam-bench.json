@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-ai-exam-bench",
+  "slug": "ext-ai-exam-bench",
+  "version": "0.11.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "tool",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "AI Pre-Launch Exam Bench",
+    "zh-CN": "AI 上岗前模拟考试台"
+  },
+  "description": {
+    "en": "Certify AI assistants, prompts, and knowledge bases before launch using deterministic five-rubric exams, non-negotiable red-line vetoes, version regression diffs, and readiness reports.",
+    "zh-CN": "在 AI 助手、提示词或知识库正式上岗前开展准确度、算账、防泄底价、超纲拒答与原文引用五维模拟考试，触发红线一票否决并生成回归体检报告。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-exam-bench-0.11.0-linux-amd64.fdbpkg",
+        "sha256": "6c9aa27f2deb08eee652db993c2252e1184d320524d8114105d122a1b1c4e45c",
+        "sizeBytes": 4072532
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-exam-bench-0.11.0-linux-arm64.fdbpkg",
+        "sha256": "b61968a2170f3211bd2f01d8ceadabdd24ec5a0538eb0e77bbf0551a83018425",
+        "sizeBytes": 3676369
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-exam-bench-0.11.0-darwin-arm64.fdbpkg",
+        "sha256": "51d765b2a3b4ce6385eb43c9d15885a1ef59a5252e2ad46e518e611906735ffa",
+        "sizeBytes": 3841781
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-ai-exam-bench:0.11.0",
+      "digest": "sha256:568869a918b2ea608719102df37eff3c131f98f0a57baacb0d7f742ca85650e2"
+    }
+  }
+}
