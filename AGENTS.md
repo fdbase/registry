@@ -6,6 +6,7 @@ Zero-source-code declarative metadata catalog (`ADR-0005`): entry JSON manifests
 - `entries/plugins/*.json`: Species 1 (`tier2` per-arch `.fdbpkg <= 50 MiB` + optional OCI; `tier3` pinned OCI `@sha256`).
 - `entries/templates/*.json`: Species 2 (`tier1 <= 16 MiB`, deps via `requiresPlugins` only).
 - `entries/themes/*.json`: Species 3 (`tier1` `.fdbpkg`/`themeJson <= 16 MiB`, zero JS/CSS injection).
+- `presets/*.json`: Declarative ADR-0014 preset pointer manifests (`mode: opc|enterprise`, `builtin_modules`, `plugins`, `templates`, `theme`; strictly zero embedded code/artifacts).
 - `scripts/`: `build_index.py` (validator, deterministic `dist/index.json`, Ed25519 sign/verify, `--verify-live-urls`), `check-registry-hygiene.py` (40-char SHA Actions, secrets/paths, MD links), `test_build_index.py` (offline stdlib + `openssl`).
 
 ## Hard Redlines (Fail-Closed)

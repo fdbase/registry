@@ -1,6 +1,6 @@
 # FDBase Official Extension Registry (`github.com/fdbase/registry`)
 
-Catalog repository for the [FDBase](https://github.com/fdbase/fdbase) extension store. It stores only JSON metadata files (`entries/{plugins,templates,themes}/*.json`) plus validation and Ed25519 signing scripts — no source code, binaries, or secrets.
+Catalog repository for the [FDBase](https://github.com/fdbase/fdbase) extension store. It stores only JSON metadata files (`entries/{plugins,templates,themes}/*.json` and declarative `presets/*.json` pointer manifests) plus validation and Ed25519 signing scripts — no source code, binaries, or secrets.
 
 - **Store Catalog JSON**: `https://fdbase.com/registry/index.json`
 - **Signature**: `https://fdbase.com/registry/index.json.sig` (Ed25519 signature over `index.json`)
@@ -16,6 +16,7 @@ entries/
   plugins/                    # Standalone plugins (channels, connectors, Office, ERP, PM & business apps)
   templates/                  # No-code business templates
   themes/                     # No-code visual themes
+presets/                      # Declarative ADR-0014 preset pointer manifests (opc / enterprise)
 scripts/
   build_index.py              # Validates entries, builds dist/index.json, signs & checks URLs
   check-registry-hygiene.py   # Security & formatting checks
