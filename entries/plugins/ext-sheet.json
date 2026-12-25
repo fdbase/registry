@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-sheet",
+  "slug": "ext-sheet",
+  "version": "0.12.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "office",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Freeform Spreadsheet",
+    "zh-CN": "自由测算表"
+  },
+  "description": {
+    "en": "Pure Apache-2.0 freeform spreadsheet and financial modeling engine built on Univer Core IWorkbookData (.fdbsheet.json), bidirectional excelize/v2 .xlsx conversion, ext-tables promotion & live =FDB_TABLE() references, headless formula evaluation, and zero-WebView mobile Tone IR.",
+    "zh-CN": "纯 Apache-2.0 自由测算表与财务建模引擎：基于 Univer 开源内核标准 IWorkbookData（.fdbsheet.json），提供 excelize/v2 .xlsx 双向专项转换、与 ext-tables 选区一键晋升多维表及 =FDB_TABLE() 活数据引用、无头公式重算与移动端零 WebView Tone IR 渲染。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-sheet-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "a27c5b4fa401daba7da0668d52f54d1de7b71d83e8114fdfff2c6e3a9c427274",
+        "sizeBytes": 6188606
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-sheet-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "39af38ec5285fae0a000425a2c238e42215db8dd205c4206c7d28e37aa933553",
+        "sizeBytes": 5609098
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-sheet-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "4e33ee3034dd7539e19f415b29c5a0983bf60bfb5d1ea34e9063269f839a19ee",
+        "sizeBytes": 5837222
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-sheet:0.12.0",
+      "digest": "sha256:dc56b144e3aec26048e629ea0025341899c9ee7726051d2abf19b5360e38a80d"
+    }
+  }
+}

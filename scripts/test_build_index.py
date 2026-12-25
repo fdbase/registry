@@ -74,11 +74,11 @@ class BuildIndexTest(unittest.TestCase):
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertEqual(doc1["counts"]["plugins"], 37)
+        self.assertEqual(doc1["counts"]["plugins"], 38)
         self.assertEqual(doc1["counts"]["templates"], 6)
         self.assertEqual(doc1["counts"]["themes"], 3)
-        self.assertEqual(doc1["counts"]["total"], 46)
-        self.assertEqual(doc1["counts"]["published"], 39)
+        self.assertEqual(doc1["counts"]["total"], 47)
+        self.assertEqual(doc1["counts"]["published"], 43)
         plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
         plugin_slugs = set(plugin_by_slug.keys())
         self.assertTrue(
@@ -105,6 +105,7 @@ class BuildIndexTest(unittest.TestCase):
                 "ext-slides",
                 "ext-doc",
                 "ext-whiteboard",
+                "ext-sheet",
             }.issubset(plugin_slugs)
         )
         self.assertEqual(plugin_by_slug["ext-local-asr"]["category"], "asr")
@@ -112,11 +113,15 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["category"], "audio_bridge")
         self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["id"], "fdbase.ext-webhook-ingest")
         self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["version"], "0.10.0")
-        self.assertEqual(plugin_by_slug["ext-office-tools"]["version"], "0.11.0")
-        self.assertEqual(plugin_by_slug["ext-office-tools"]["status"], "published")
-        for office_slug in ("ext-slides", "ext-doc", "ext-whiteboard"):
-            self.assertEqual(plugin_by_slug[office_slug]["version"], "0.1.0")
-            self.assertEqual(plugin_by_slug[office_slug]["category"], "office")
+        for v012_office in ("ext-office-tools", "ext-slides", "ext-doc", "ext-whiteboard", "ext-sheet"):
+            self.assertEqual(plugin_by_slug[v012_office]["version"], "0.12.0")
+            self.assertEqual(plugin_by_slug[v012_office]["status"], "published")
+            self.assertEqual(plugin_by_slug[v012_office]["category"], "office")
+            self.assertTrue(plugin_by_slug[v012_office]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        for v012_conn in ("ext-conn-feishu-docs", "ext-conn-notion"):
+            self.assertEqual(plugin_by_slug[v012_conn]["version"], "0.12.0")
+            self.assertEqual(plugin_by_slug[v012_conn]["status"], "published")
+            self.assertTrue(plugin_by_slug[v012_conn]["artifacts"]["oci"]["digest"].startswith("sha256:"))
         tmpl_by_slug = {t["slug"]: t for t in doc1["templates"]}
         self.assertIn("project-delivery-starter", tmpl_by_slug)
         self.assertEqual(tmpl_by_slug["project-delivery-starter"]["requiresPlugins"], ["ext-pm"])
