@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-teams",
   "slug": "channel-teams",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -32,24 +32,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-teams-0.8.1-linux-amd64.fdbpkg",
-        "sha256": "08ea0178ec4e69f890bfa02bb211dbdbbe636e7a4ff62eddd3e4b90bce10fbd9",
-        "sizeBytes": 3162526
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-teams-0.8.2-linux-amd64.fdbpkg",
+        "sha256": "a1b44cf8af0206135487fc86ab45800312179fd5db779d8dfb4e4bc99708621d",
+        "sizeBytes": 3162507
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-teams-0.8.1-linux-arm64.fdbpkg",
-        "sha256": "fdf18eaa904d8b34a18d104641dee96a933a8d8c581f6b71b3219c4fc6fd2024",
-        "sizeBytes": 2852951
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-teams-0.8.2-linux-arm64.fdbpkg",
+        "sha256": "c09e665e943b5510652b9c296be7be161685b32b7fd4109f8f9d43a7b9d37fad",
+        "sizeBytes": 2852892
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-teams-0.8.1-darwin-arm64.fdbpkg",
-        "sha256": "087f23718304e8a768b52527887ed7885f41e11381455a963860af3251322b38",
-        "sizeBytes": 2951269
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-teams-0.8.2-darwin-arm64.fdbpkg",
+        "sha256": "20891a40b86ba8487c604209156afecb96ae9331dbb26a255461267d98bb9b63",
+        "sizeBytes": 2951376
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.8.1",
-      "digest": "sha256:b7664e224f974e96882fb12040199d6db1c60fe7133544fce7774d04e7c2b730"
+      "image": "ghcr.io/fdbase/channel-plugin:0.8.2",
+      "digest": "sha256:b49b17b579f87f48b20c6ea9f3b213e309df082798f9374874bbe7236cd815ef"
     }
   }
 }
