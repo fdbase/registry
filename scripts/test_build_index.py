@@ -74,11 +74,11 @@ class BuildIndexTest(unittest.TestCase):
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertEqual(doc1["counts"]["plugins"], 31)
+        self.assertEqual(doc1["counts"]["plugins"], 32)
         self.assertEqual(doc1["counts"]["templates"], 4)
         self.assertEqual(doc1["counts"]["themes"], 3)
-        self.assertEqual(doc1["counts"]["total"], 38)
-        self.assertEqual(doc1["counts"]["published"], 38)
+        self.assertEqual(doc1["counts"]["total"], 39)
+        self.assertEqual(doc1["counts"]["published"], 39)
         plugin_slugs = {p["slug"] for p in doc1["plugins"]}
         self.assertTrue(
             {
@@ -97,6 +97,7 @@ class BuildIndexTest(unittest.TestCase):
                 "ext-ai-exam-bench",
                 "ext-ai-ledger",
                 "ext-erp-sync",
+                "ext-tencent-meeting",
             }.issubset(plugin_slugs)
         )
         tmpl_by_slug = {t["slug"]: t for t in doc1["templates"]}
