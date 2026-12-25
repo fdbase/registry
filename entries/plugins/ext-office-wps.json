@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-office-wps",
+  "slug": "ext-office-wps",
+  "version": "0.9.0",
+  "minHostVersion": "0.9.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "office",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop"
+  ],
+  "name": {
+    "en": "WPS WebOffice",
+    "zh-CN": "WPS 文档中台"
+  },
+  "description": {
+    "en": "Thin callback adapter connecting FDBase spaces to a customer-hosted WPS WebOffice server for online preview and collaborative editing of Office, PDF, and OFD files.",
+    "zh-CN": "连接企业自备 WPS 文档中台的薄回调适配器，支持 Office、PDF 与 OFD 文档的在线预览与协同编辑。"
+  },
+  "egressDomains": [
+    "wwo.wps.cn",
+    "solution.wps.cn"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wps-0.9.0-linux-amd64.fdbpkg",
+        "sha256": "81503a9d3a1a76268657d9bf6deb2a5da36005f9299ce1d49e9c4c7d6d6e1f8c",
+        "sizeBytes": 3136376
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wps-0.9.0-linux-arm64.fdbpkg",
+        "sha256": "9dba43357c7eb46438d3b7cf7f8be256a03cd81a03bccfaa7145b865e77ea649",
+        "sizeBytes": 2828462
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wps-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": "87bb8862a8409d6f4100d412b617d960e07f8e3bf828a560d033bb4fb92c7987",
+        "sizeBytes": 2924802
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-office-wps:0.9.0",
+      "digest": "sha256:ab2f8df323e699eb2b36b38ef4c35e5966c58d3902b603af3234e6bb87d524d8"
+    }
+  }
+}

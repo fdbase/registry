@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-office-preview",
+  "slug": "ext-office-preview",
+  "version": "0.9.0",
+  "minHostVersion": "0.9.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "office",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Office Preview",
+    "zh-CN": "Office 文档预览"
+  },
+  "description": {
+    "en": "Lightweight read-only Office document preview via streaming PDF conversion with Gotenberg v9 or local LibreOffice.",
+    "zh-CN": "轻量级只读 Office 文档流式 PDF 预览插件，自适应支持 Gotenberg v9 容器与零 Docker 本机 LibreOffice 双后端。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-preview-0.9.0-linux-amd64.fdbpkg",
+        "sha256": "3aa9a3c4ffc27e3b973b6b2bfc206a6d1cb4112d64c7affafa02cd8d991ef08b",
+        "sizeBytes": 3209513
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-preview-0.9.0-linux-arm64.fdbpkg",
+        "sha256": "e7c218bae661dfdfbfe0855b4d1483baa7fca49bef685802cc2d9ffa68c5e6c2",
+        "sizeBytes": 2896034
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-preview-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": "ade305112a7146d6713b60bee49d77badfefb858adee1e22ca1bd7c5d3b0514f",
+        "sizeBytes": 2988400
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-office-preview:0.9.0",
+      "digest": "sha256:2ab8574e1f04cb2fddc163350ceeffdc4c2f02eb2c1d311d2c0f4ae9be7aa707"
+    }
+  }
+}

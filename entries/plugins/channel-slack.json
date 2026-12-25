@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-slack",
   "slug": "channel-slack",
-  "version": "0.8.2",
+  "version": "0.9.0",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -34,24 +34,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-slack-0.8.2-linux-amd64.fdbpkg",
-        "sha256": "b9931c0ca5e2c041e609eb327188ff2e55bbb0f608e41e496200ee660c0ed7c7",
-        "sizeBytes": 3162293
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-slack-0.9.0-linux-amd64.fdbpkg",
+        "sha256": "cb4e0823ae5e2f03bb112afc71f9fd41e10335ff677067e11c1eced58af8dbc3",
+        "sizeBytes": 3162067
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-slack-0.8.2-linux-arm64.fdbpkg",
-        "sha256": "0b7b211924e186ff785a146c649b252c32d52ccfe28af071b77e636861c0fa07",
-        "sizeBytes": 2852330
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-slack-0.9.0-linux-arm64.fdbpkg",
+        "sha256": "ff574c31f4e5d53e4b88261178fe51716d610d8922bbada3432323ab0debf87f",
+        "sizeBytes": 2852183
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-slack-0.8.2-darwin-arm64.fdbpkg",
-        "sha256": "dc88c522dc5776ccf06a4aa8a39cdbbe2abd81f3e66cc3c5fee922081c668d1a",
-        "sizeBytes": 2951220
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-slack-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": "3cae113aeedd00fa820f6e59ae4f7daf8c74bf4e8713cc86b46f5ddc428711f2",
+        "sizeBytes": 2951039
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.8.2",
-      "digest": "sha256:b49b17b579f87f48b20c6ea9f3b213e309df082798f9374874bbe7236cd815ef"
+      "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
+      "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
     }
   }
 }

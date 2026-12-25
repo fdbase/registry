@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-telegram",
   "slug": "channel-telegram",
-  "version": "0.8.2",
+  "version": "0.9.0",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -30,24 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-telegram-0.8.2-linux-amd64.fdbpkg",
-        "sha256": "6dadcfabd5f2aab281ccba3d90df831529d87ba0ac77c8b7e40129d8bae8d4ba",
-        "sizeBytes": 3162096
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-telegram-0.9.0-linux-amd64.fdbpkg",
+        "sha256": "9fba5521cde902ce6c269a9594c831b3d3968d9edd88754395e2607743989e64",
+        "sizeBytes": 3161948
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-telegram-0.8.2-linux-arm64.fdbpkg",
-        "sha256": "e9e29fad7ae2e703802ac4d01edc745fade56ca38b1144f3fdbcf6c2b985ac15",
-        "sizeBytes": 2852187
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-telegram-0.9.0-linux-arm64.fdbpkg",
+        "sha256": "757208ca6abc874ddca01976039b6d5a4118d984e054260b358db004270c3a2c",
+        "sizeBytes": 2852069
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-telegram-0.8.2-darwin-arm64.fdbpkg",
-        "sha256": "3263e832eb8fde54c7517f92566708078efed75054f1505e2282e296bc30cd68",
-        "sizeBytes": 2951055
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-telegram-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": "2290a4d5446a0c2d85b7f36b4611c051a50d80a9896ec79dd60330b7e1a43df6",
+        "sizeBytes": 2950962
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.8.2",
-      "digest": "sha256:b49b17b579f87f48b20c6ea9f3b213e309df082798f9374874bbe7236cd815ef"
+      "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
+      "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
     }
   }
 }

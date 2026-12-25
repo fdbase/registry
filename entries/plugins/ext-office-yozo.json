@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-office-yozo",
+  "slug": "ext-office-yozo",
+  "version": "0.9.0",
+  "minHostVersion": "0.9.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "office",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Yozo DCS Office Preview",
+    "zh-CN": "永中 DCS 文档预览"
+  },
+  "description": {
+    "en": "Thin preview adapter connecting FDBase spaces to a customer-hosted Yozo DCS server for high-fidelity HTML/PDF viewing of Office, OFD, UOF, and PDF documents.",
+    "zh-CN": "连接企业自备永中 DCS 文档转换服务的薄适配器，支持 Office、OFD、UOF 与 PDF 高清在线预览与水印。"
+  },
+  "egressDomains": [
+    "dcs.yozosoft.com",
+    "fcscloud.yozosoft.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-yozo-0.9.0-linux-amd64.fdbpkg",
+        "sha256": "2d6777057c6ca85d4fc2e3b54b9725dbba8ebec442efa3358d2492e93ba59bb7",
+        "sizeBytes": 2944986
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-yozo-0.9.0-linux-arm64.fdbpkg",
+        "sha256": "c16b9e5e06cd53b7070d4582fdc83984c052b02c0bbd9f2c23fe1401f3861f27",
+        "sizeBytes": 2654018
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-yozo-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": "96a0f8fbb13be5826a09bbfcd8c90427c3ba295722a667c10123af83e5ae51c0",
+        "sizeBytes": 2740515
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-office-yozo:0.9.0",
+      "digest": "sha256:60e21fb7cbc9a81a5d9b434251c3862d15eeb63e0880f25161d8c4eba97275ad"
+    }
+  }
+}

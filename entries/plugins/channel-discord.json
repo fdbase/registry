@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-discord",
   "slug": "channel-discord",
-  "version": "0.8.2",
+  "version": "0.9.0",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -32,24 +32,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-discord-0.8.2-linux-amd64.fdbpkg",
-        "sha256": "95dc773a696eb53c5c374ee1cace6823d10f8004999dbb14644c3eebcd717f68",
-        "sizeBytes": 3162365
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-discord-0.9.0-linux-amd64.fdbpkg",
+        "sha256": "21cd49b4eccab10c3543a2351e3ef7053409d04b3810d6fc63742b2d2e2179d4",
+        "sizeBytes": 3162146
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-discord-0.8.2-linux-arm64.fdbpkg",
-        "sha256": "87a915072deef235dcdb48d006ce570c13c1ba5e679fa29438e7fb631077e492",
-        "sizeBytes": 2852440
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-discord-0.9.0-linux-arm64.fdbpkg",
+        "sha256": "6f6a3eef0f16596008d908ed449f57a121d677bd807ec7ffee1c9ca5b8031cb3",
+        "sizeBytes": 2852244
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-discord-0.8.2-darwin-arm64.fdbpkg",
-        "sha256": "8ef204a6db4f449a98774d4e19a6a62517f1d8cb3e5e595b9a60b0fb5ba0b77a",
-        "sizeBytes": 2951242
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-discord-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": "20172889f22bb5add11bcb1d551d494fb8fa19eb4280b8332fc310fa1b613e0f",
+        "sizeBytes": 2951079
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.8.2",
-      "digest": "sha256:b49b17b579f87f48b20c6ea9f3b213e309df082798f9374874bbe7236cd815ef"
+      "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
+      "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
     }
   }
 }

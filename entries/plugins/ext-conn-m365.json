@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-conn-m365",
+  "slug": "ext-conn-m365",
+  "version": "0.9.0",
+  "minHostVersion": "0.9.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "connector",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Microsoft 365 (OneDrive & SharePoint)",
+    "zh-CN": "Microsoft 365 企业云盘"
+  },
+  "description": {
+    "en": "Incrementally sync OneDrive and SharePoint document libraries into FDBase with Microsoft Graph delta cursors, streaming attachments, and mirrored ACL permissions.",
+    "zh-CN": "通过 Microsoft Graph 增量游标同步 OneDrive 与 SharePoint 企业文档库，零 Base64 流式拉取附件并镜像继承原权限。"
+  },
+  "egressDomains": [
+    "graph.microsoft.com",
+    "login.microsoftonline.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-m365-0.9.0-linux-amd64.fdbpkg",
+        "sha256": "d4c4253e836a1ac3a77cbcb8a43b9602a05cb0e7c0c78faf87a4c262fba954b7",
+        "sizeBytes": 2964681
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-m365-0.9.0-linux-arm64.fdbpkg",
+        "sha256": "77a1310a99a639f04c18879e79fa2d8028399b6430b5908878af3f4e715e91f0",
+        "sizeBytes": 2671233
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-m365-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": "91e57caca1218fe3796682cceeff4803e69d2003ba06c1b9a06498ae9d0604cd",
+        "sizeBytes": 2760477
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-conn-m365:0.9.0",
+      "digest": "sha256:42964ab425bca21a0199048837d8cb3821a06ab572981f3b6f10a8010d277183"
+    }
+  }
+}

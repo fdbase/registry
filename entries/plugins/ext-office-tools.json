@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-office-tools",
+  "slug": "ext-office-tools",
+  "version": "0.9.0",
+  "minHostVersion": "0.9.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "office",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Office Tools",
+    "zh-CN": "Office 文档工具集"
+  },
+  "description": {
+    "en": "Offline OOXML template inspection, Word template filling, Excel report rendering, and PowerPoint deck generation for AI Agents.",
+    "zh-CN": "纯离线 OOXML 模板变量提取、Word 模板套打、Excel 报表渲染与 PowerPoint 演示文稿生成工具集。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-tools-0.9.0-linux-amd64.fdbpkg",
+        "sha256": "7c86df1d67ea9b28db2b93cb21e4aef5f8897a57434015e52252132853749509",
+        "sizeBytes": 3084312
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-tools-0.9.0-linux-arm64.fdbpkg",
+        "sha256": "f5a03cbb6a1aef0f5e916ff728a2dbb32ef0c1f94fc7e56fee96b1afa7631fb9",
+        "sizeBytes": 2778156
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-tools-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": "5bfc1f1c4afacde78ac9e4712cb7162e84ff3511324b111a8e9d6a242fd66a5a",
+        "sizeBytes": 2875149
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-office-tools:0.9.0",
+      "digest": "sha256:5572dac507f2f392544c8df6ae757ef8748fd090349eae27e0155ddcdb6c809c"
+    }
+  }
+}

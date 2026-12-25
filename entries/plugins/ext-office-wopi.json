@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-office-wopi",
+  "slug": "ext-office-wopi",
+  "version": "0.9.0",
+  "minHostVersion": "0.9.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "office",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop"
+  ],
+  "name": {
+    "en": "Office WOPI Collaborative Editor",
+    "zh-CN": "Office 在线预览与协同编辑 (WOPI)"
+  },
+  "description": {
+    "en": "High-fidelity Office preview and real-time collaborative editing via WOPI (Collabora Online / ONLYOFFICE >= 10.0).",
+    "zh-CN": "基于标准 WOPI 协议的 Office 高保真预览与多人协同编辑插件，支持 Collabora Online 与 ONLYOFFICE >= 10.0。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wopi-0.9.0-linux-amd64.fdbpkg",
+        "sha256": "c20f779b3c22ac71ceac634c1313a64981947d112aa06c8dfcd8559ee3312789",
+        "sizeBytes": 3168348
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wopi-0.9.0-linux-arm64.fdbpkg",
+        "sha256": "999032fb7f23bd309fa1306266ee4655cd6f8ef1efa4ec28980deb5c0d5c1489",
+        "sizeBytes": 2859203
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wopi-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": "67646ae6ea87d2edf5b88c44fc47210685299982ff2bffde7c25c3f8f9ff7081",
+        "sizeBytes": 2956035
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-office-wopi:0.9.0",
+      "digest": "sha256:3608b810a7b4391b1edd3a54253bc598e4c36acfcd7f65f473c9bb0b63213b88"
+    }
+  }
+}

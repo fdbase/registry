@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-dingtalk",
   "slug": "channel-dingtalk",
-  "version": "0.8.2",
+  "version": "0.9.0",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-dingtalk-0.8.2-linux-amd64.fdbpkg",
-        "sha256": "ac710309a9a43e76e609f546dfac9a12a4a3522f49990a368ada4a63ac04b23b",
-        "sizeBytes": 3162169
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-dingtalk-0.9.0-linux-amd64.fdbpkg",
+        "sha256": "0b4018fc48ba5999730506c9f7615f9e77db49c9aa7ab7ebb8a623788c10d37b",
+        "sizeBytes": 3161998
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-dingtalk-0.8.2-linux-arm64.fdbpkg",
-        "sha256": "d446d28ba45ab6a8f390e33060e34b98cfbf8b71fd2f9d24af2af28acc111e85",
-        "sizeBytes": 2852251
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-dingtalk-0.9.0-linux-arm64.fdbpkg",
+        "sha256": "30eb459a31a08eb0c8e42657d4ba65bd93179da390b9536981c6b3e2261ad114",
+        "sizeBytes": 2852097
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/channel-dingtalk-0.8.2-darwin-arm64.fdbpkg",
-        "sha256": "e444ce89f3001511f90b3043fb884e80ec6703253b23c722b0e720624e1f1eb9",
-        "sizeBytes": 2951105
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-dingtalk-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": "82423fa02c298ed561b8b6f90f493b8645e08661bb7e9e7855241448aa78bf45",
+        "sizeBytes": 2950960
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.8.2",
-      "digest": "sha256:b49b17b579f87f48b20c6ea9f3b213e309df082798f9374874bbe7236cd815ef"
+      "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
+      "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
     }
   }
 }

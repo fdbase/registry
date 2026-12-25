@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-confluence",
   "slug": "ext-conn-confluence",
-  "version": "0.8.2",
+  "version": "0.9.0",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/ext-conn-confluence-0.8.2-linux-amd64.fdbpkg",
-        "sha256": "5172a132a3381194fd8cabd89f34bbed58d8bd2c5eaaaaaedd419f6d4997e777",
-        "sizeBytes": 2970790
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-confluence-0.9.0-linux-amd64.fdbpkg",
+        "sha256": "c816796c3368befab2c38a83e326d1802bd902352183c892d403b3b2f7699deb",
+        "sizeBytes": 2970566
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/ext-conn-confluence-0.8.2-linux-arm64.fdbpkg",
-        "sha256": "b43ecda0899708ba87bb330969758b979006b58fe768990d12c223bf9283007f",
-        "sizeBytes": 2679800
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-confluence-0.9.0-linux-arm64.fdbpkg",
+        "sha256": "c9ba6b078d6b6f46aa4d83c651a9484a6bff92edf975a6622701585b79a540ea",
+        "sizeBytes": 2679609
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.2/ext-conn-confluence-0.8.2-darwin-arm64.fdbpkg",
-        "sha256": "a3de0f8dd2753b9beee650231236aad38af9158c92a894d188e34b2b17a1d810",
-        "sizeBytes": 2768758
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-confluence-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": "bbffd9737a774a56ba0f374d98c5556cc8afc26785eb3ed9e2c9451dae65936e",
+        "sizeBytes": 2768599
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-confluence:0.8.2",
-      "digest": "sha256:795f77e408719b9394dd44f8834bbe185f904566c8ee056dce3f590fe2635d9d"
+      "image": "ghcr.io/fdbase/ext-conn-confluence:0.9.0",
+      "digest": "sha256:55737eff7cfb3dbd3a3e494486dc5c33773587fe2e530daad9b9f08d04f891db"
     }
   }
 }
