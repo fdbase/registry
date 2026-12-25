@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-linear",
   "slug": "ext-conn-linear",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -30,24 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-linear-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "b83ce0d488a9e591d46476e420f5cd7819060e1795854c6f945a26861bd9b6c2",
-        "sizeBytes": 2972888
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-linear-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "54ba944eaa7ccfb5e5195bd010dae713e70389b2cb2b26386f0e62d0a77ed7f9",
+        "sizeBytes": 2972893
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-linear-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "d3c5f90468e717874689d1088f2b9d7ff945dae5d07845111f1eda05db8150ed",
-        "sizeBytes": 2679810
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-linear-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "d64f02fe865464c6d6656be44eb5f36b136c06e4376d724b9582a06c9b832884",
+        "sizeBytes": 2679808
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-linear-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "cfba69af445f3d81a25d58bafb9fea981ab15943cc98d81371e198cb3aab34ca",
-        "sizeBytes": 2766267
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-linear-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "49a98362c8ab08d9c37412a88812d9e16ed6edec47f7a41773b67f9eaf5774e8",
+        "sizeBytes": 2766258
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-linear:0.10.1",
-      "digest": "sha256:6be4ad4616bc82557912274f4fa67152c4d3394df41adab50a95f17144eb1ff7"
+      "image": "ghcr.io/fdbase/ext-conn-linear:0.12.0",
+      "digest": "sha256:f7d297d1efaad8eb02d5b38bfd8c190074a0a193ae40da8f7a3dd27c38b2ad68"
     }
   }
 }

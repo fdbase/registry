@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-ai-ledger",
   "slug": "ext-ai-ledger",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-ledger-0.11.0-linux-amd64.fdbpkg",
-        "sha256": "9cab55f93fe9342e1ba5557f5c6ae36ba26284676a6d65c448c258b5d53e814a",
-        "sizeBytes": 4091642
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-ledger-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "bbf2219282bca8845f08d6349a7fcaf445a48b0f015bc4cb6ad3d82bb2ba3713",
+        "sizeBytes": 4091645
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-ledger-0.11.0-linux-arm64.fdbpkg",
-        "sha256": "f097a4420f733576017422f505ff5ec7ed5e0f5251a6dc71ac4db9459888c83f",
-        "sizeBytes": 3695458
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-ledger-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "e94db59e2d3f9ffc25c757b228484c8fb75afd48bc13318442ce7abaf1b768fe",
+        "sizeBytes": 3695459
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-ledger-0.11.0-darwin-arm64.fdbpkg",
-        "sha256": "d1cc6a9f930c77f0e14ee8e4f9b77493f0ca45cfde36214f6ac870f15ab6c83e",
-        "sizeBytes": 3861953
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-ledger-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "892bc9cb768d6022b4cef1a54a9c1f142aa36de3ef64eeb8417cc74e6db38487",
+        "sizeBytes": 3861993
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-ai-ledger:0.11.0",
-      "digest": "sha256:c42e32946b4101bfc40d2f3703469f20dd5a7108403e7defa019c9e28eb361d7"
+      "image": "ghcr.io/fdbase/ext-ai-ledger:0.12.0",
+      "digest": "sha256:32d96ebb90be147b596ffffa08bd4fa13273a8a9519723fc9956529719769769"
     }
   }
 }

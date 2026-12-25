@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-teams",
   "slug": "channel-teams",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -32,24 +32,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-teams-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "2ff5203a5ac847de4c2042b6f4a7a61721381b0b1b6684cb1353738100ebfdad",
-        "sizeBytes": 3165947
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-teams-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "2d225b645586057795813d943370d0e412a3b11f26ebaa23cfaa96354f52cf84",
+        "sizeBytes": 3165967
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-teams-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "4f080c6b279f12cece1b17508133a9bf66b1f0cdfb222d4aa29cabb0182c58ee",
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-teams-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "29a2400d3da7124660a08c59dc5ed366bd7a0915901f43e2d0516e344394dd94",
         "sizeBytes": 2857086
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-teams-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "99a4dc287ef74fbb7e27f12c69e9ab71cbe0aa1ac1d7304cb154211ace043e93",
-        "sizeBytes": 2954159
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-teams-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "091337cb457ae0d951b424327b54249c660c2d3490c79833c97ed2b1e587f129",
+        "sizeBytes": 2954160
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
-      "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
+      "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
+      "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
     }
   }
 }

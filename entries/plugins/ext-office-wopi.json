@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-office-wopi",
   "slug": "ext-office-wopi",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.9.0",
   "tier": "tier2",
   "status": "published",
@@ -27,24 +27,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wopi-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "5b61540f13e4a889f5587f52ea9029b482374ae2fa86ee9504c39d2b7827a2e6",
-        "sizeBytes": 3188543
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wopi-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "8d63f1148baba6f6f49d2c24a21ec54fd0a71ff1b1c44ca4893874117da74c3e",
+        "sizeBytes": 3188550
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wopi-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "17b29da2d0592f4024f00db0c5968ada8ee7b1dd21099d5224ac3b45d91557b6",
-        "sizeBytes": 2875708
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wopi-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "ddd77443376d929c96e2a4da94c18c6fd3314a738d82b2e35f130cc840017cb6",
+        "sizeBytes": 2875713
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wopi-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "2d5864cfaf661ba06aee3eb4db2844dcd2a845d2c56736543ae846c0be4642bb",
-        "sizeBytes": 2974800
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wopi-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "bce619ba007179f64f89df73d4d786a9c109fc6bc95c17a2e65a9a41c6bddbff",
+        "sizeBytes": 2974806
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-office-wopi:0.10.1",
-      "digest": "sha256:7d88c660b0fc4990d5ff315ff8e1cef78180e869447cbfbdf780620aa91dc6c1"
+      "image": "ghcr.io/fdbase/ext-office-wopi:0.12.0",
+      "digest": "sha256:3d9a3fc6631c1eb129035adb2578419205d55010a08039efabfddd92f0a0e76c"
     }
   }
 }

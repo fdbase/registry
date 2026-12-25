@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-matrix-extractor",
   "slug": "ext-matrix-extractor",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-matrix-extractor-0.11.0-linux-amd64.fdbpkg",
-        "sha256": "fc94ecf490d84d760842777b2a93c708b6adcba11b4e254da7d2195bc3c34932",
-        "sizeBytes": 4099303
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-matrix-extractor-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "5aa20e02ad7060a5a3d25952fcda68b642149809f01c80ead3e60290d6be28db",
+        "sizeBytes": 4099297
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-matrix-extractor-0.11.0-linux-arm64.fdbpkg",
-        "sha256": "f2f1a1d7ad0295bc31083803431927c00c927217d3bcaa4d3c8d6a19c2be2a12",
-        "sizeBytes": 3701195
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-matrix-extractor-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "ed810b160bd3752eb7dccaae4bec7e8fc9013d18bbf9e27bd1e9cf9bf02d5307",
+        "sizeBytes": 3701197
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-matrix-extractor-0.11.0-darwin-arm64.fdbpkg",
-        "sha256": "e2275d844c64a671069b13d2bf78414407c61053cc1e76b71ca97d3645de0e3b",
-        "sizeBytes": 3866749
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-matrix-extractor-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "dd9a2a9a7b35daffe20b260435499a242a06ab050d03ca43653706d73205da4a",
+        "sizeBytes": 3866755
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-matrix-extractor:0.11.0",
-      "digest": "sha256:4ba5dfa599711eaf71f48592569f8360f6902f00c345cb0f78523d5437e558b2"
+      "image": "ghcr.io/fdbase/ext-matrix-extractor:0.12.0",
+      "digest": "sha256:376ab2b80d6ef0061d7b63e0b6d50109db8580401c11eb085c20c2584452f5b8"
     }
   }
 }

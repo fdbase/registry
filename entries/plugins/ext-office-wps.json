@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-office-wps",
   "slug": "ext-office-wps",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.9.0",
   "tier": "tier2",
   "status": "published",
@@ -30,24 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wps-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "625730c13d2598e217cd0bf4ee39b469b53e11afeb51f811f9afd283177fc343",
-        "sizeBytes": 3156249
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wps-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "5e1eb3a9e0eb546f8c53182c98b99d113d2600477772b38267948a082d5e912e",
+        "sizeBytes": 3156233
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wps-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "85f822f7bd3ccf91f814553c3b772223a45fd1e5e0be882e998ab7b9de021aaf",
-        "sizeBytes": 2845391
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wps-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "eacd298a03cf306e77605a0b8c091d9bd8e1d85098c660766da10a6c37d7d9d9",
+        "sizeBytes": 2845403
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wps-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "cc037f877163cd7377e7b7e6547177a7e0e64b40e7dd8854f17dd7d24b862ceb",
-        "sizeBytes": 2940893
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wps-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "71032159cdce162b701d5d3c5e3ddf006230b702f291e2c23a57b072178a220a",
+        "sizeBytes": 2940907
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-office-wps:0.10.1",
-      "digest": "sha256:3a4087c51b9a315ab05589ccb334207252f2a1c2b567c9d1e64b1bf9eb39dbf9"
+      "image": "ghcr.io/fdbase/ext-office-wps:0.12.0",
+      "digest": "sha256:b08ae353a6278d9ce4c11388c74ac9961f30bb890e7bd8c0c89891e79fe3ae27"
     }
   }
 }

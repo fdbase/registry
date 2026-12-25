@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-ceo-cockpit",
   "slug": "ext-ceo-cockpit",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ceo-cockpit-0.11.0-linux-amd64.fdbpkg",
-        "sha256": "c829e8b2030ad8fbafea22f95db649a91e286d81568fd3adbcf460b4f015544a",
-        "sizeBytes": 4090034
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ceo-cockpit-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "65c3923d41206dafffb231c6e6dd14773814ef0a4881854ffb7fc5ab2dd0a52b",
+        "sizeBytes": 4090029
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ceo-cockpit-0.11.0-linux-arm64.fdbpkg",
-        "sha256": "16cf329c7f8e7524dad1eaaf71a0df219824affafb0ec07f419deb28f5aba9bb",
-        "sizeBytes": 3696958
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ceo-cockpit-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "778d4aaf8712861d89e60b2b8554640b30dba49db01988833a6cfe0ad3485748",
+        "sizeBytes": 3696957
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ceo-cockpit-0.11.0-darwin-arm64.fdbpkg",
-        "sha256": "3c9b42535da721dbbe4c4d9edcd327d959eca11d1842e49b44d626245823ebd3",
-        "sizeBytes": 3863491
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ceo-cockpit-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "dafe009c2fa43eafa850bb0ebaec890ec37c7159ed10af137214d76c69572b63",
+        "sizeBytes": 3863492
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-ceo-cockpit:0.11.0",
-      "digest": "sha256:d5ebbbefd4826a23431fc259d7c09413e53deb3f2ce5b6273620f9ddab119d5e"
+      "image": "ghcr.io/fdbase/ext-ceo-cockpit:0.12.0",
+      "digest": "sha256:73930a52c42fa34a71591dd934128f0a7d9a20f147f77931cb3948756a169fe3"
     }
   }
 }

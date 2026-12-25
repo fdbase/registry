@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-conn-feishu-drive",
+  "slug": "ext-conn-feishu-drive",
+  "version": "0.12.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "connector",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Feishu Drive",
+    "zh-CN": "飞书云盘"
+  },
+  "description": {
+    "en": "Incrementally sync Feishu / Lark Drive folders and files with permission metadata, streaming file downloads, and SSRF-hardened egress.",
+    "zh-CN": "增量同步飞书云空间文件夹与文件，镜像权限元数据，零 Base64 流式拉取文件，并内置 SSRF 防护。"
+  },
+  "egressDomains": [
+    "open.feishu.cn",
+    "open.larksuite.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-drive-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "7540466657fd5ae5a51fcb5fb7f8891f0ecb76905d96ef0f7eb13d88a7e13dce",
+        "sizeBytes": 2977177
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-drive-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "c4ec9476938a73659be45db1d95c3d28d481c27559a72a3f13166180d0cd5543",
+        "sizeBytes": 2683954
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-drive-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "51acd6c13635abaa093c01942c5a41220ff57a72472052e0ebed5f6ee5444d66",
+        "sizeBytes": 2770692
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-conn-feishu-drive:0.12.0",
+      "digest": "sha256:0334be0e6ed6497bb4849653fa59507bfcadf5f02730ad8f697352ce56ef22cc"
+    }
+  }
+}

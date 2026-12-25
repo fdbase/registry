@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.workspace-calendar",
+  "slug": "workspace-calendar",
+  "version": "0.9.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "tool",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/workspace-suite",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Workspace Calendar",
+    "zh-CN": "协作日历"
+  },
+  "description": {
+    "en": "Shared team calendars, recurring events, reminders, and RFC 5545 ICS export for FDBase spaces.",
+    "zh-CN": "面向 FDBase 空间的团队共享日历、日程事件、提醒派发与 RFC 5545 ICS 导出插件。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/workspace-calendar:0.9.0",
+      "digest": null
+    }
+  }
+}

@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-ai-exam-bench",
   "slug": "ext-ai-exam-bench",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-exam-bench-0.11.0-linux-amd64.fdbpkg",
-        "sha256": "6c9aa27f2deb08eee652db993c2252e1184d320524d8114105d122a1b1c4e45c",
-        "sizeBytes": 4072532
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-exam-bench-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "9859a38de3d3ecb1c113d629820c3d407a1a09fd93cff82376d2860c31f65b04",
+        "sizeBytes": 4072538
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-exam-bench-0.11.0-linux-arm64.fdbpkg",
-        "sha256": "b61968a2170f3211bd2f01d8ceadabdd24ec5a0538eb0e77bbf0551a83018425",
-        "sizeBytes": 3676369
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-exam-bench-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "c0231d65b5f6b76e78da71554f4874cdda581316b841dbc3598231f3dd817ce9",
+        "sizeBytes": 3676376
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-exam-bench-0.11.0-darwin-arm64.fdbpkg",
-        "sha256": "51d765b2a3b4ce6385eb43c9d15885a1ef59a5252e2ad46e518e611906735ffa",
-        "sizeBytes": 3841781
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-exam-bench-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "212b8fedbdb7c2682d66fbd7234d9a4cea86f09935c57a94f764a51b1c8f1117",
+        "sizeBytes": 3841774
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-ai-exam-bench:0.11.0",
-      "digest": "sha256:568869a918b2ea608719102df37eff3c131f98f0a57baacb0d7f742ca85650e2"
+      "image": "ghcr.io/fdbase/ext-ai-exam-bench:0.12.0",
+      "digest": "sha256:f14e7d88b9f911b43638dc263da755fcfed9f02643dfc64ccdae698bd776b09d"
     }
   }
 }

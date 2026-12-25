@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-conn-gdrive",
+  "slug": "ext-conn-gdrive",
+  "version": "0.12.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "connector",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Google Drive",
+    "zh-CN": "Google Drive 云盘"
+  },
+  "description": {
+    "en": "Incrementally sync Google Drive and Shared Drives via OAuth2 or Service Account with directory tree resolution, streaming file references, and mirrored ACL permissions.",
+    "zh-CN": "通过 OAuth2 或 Service Account 增量同步 Google Drive 与共享云端硬盘，支持目录树还原、零 Base64 文件流拉取与权限镜像。"
+  },
+  "egressDomains": [
+    "www.googleapis.com",
+    "oauth2.googleapis.com",
+    "drive.google.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-gdrive-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "42267d88093d453755dc3edc3e5afd56f76b6ae5bbff34a1be186ddef80e9ea1",
+        "sizeBytes": 3036573
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-gdrive-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "590dc6886c21eacfaacf7714ad47567d65319af835acac2a483a182512ab324f",
+        "sizeBytes": 2734106
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-gdrive-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "943f16d31eaf8ef123773e7c2aaae1a8f8dda1ffa79dd58762e5b20dcad136a9",
+        "sizeBytes": 2832206
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-conn-gdrive:0.12.0",
+      "digest": "sha256:80ddfee7216ed5ca5f8d0c847119d1c2e42dbbb49c66950f226ff4535d1579b6"
+    }
+  }
+}

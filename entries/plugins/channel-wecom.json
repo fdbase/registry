@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.channel-wecom",
+  "slug": "channel-wecom",
+  "version": "0.12.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "channel",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "WeCom (Enterprise WeChat)",
+    "zh-CN": "企业微信"
+  },
+  "description": {
+    "en": "Deliver app messages, interactive template cards, and AES-CBC verified approval callbacks inside Enterprise WeChat (WeCom).",
+    "zh-CN": "在企业微信中推送应用消息与模板卡片，通过 AES-CBC 回调加解密与验签处理审批回传。"
+  },
+  "egressDomains": [
+    "qyapi.weixin.qq.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wecom-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "16c047001df6ca71dc94201969209fec5d72153fce4700939ab4b0966455e150",
+        "sizeBytes": 3174984
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wecom-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "eb21ec53532cc2b6a2594146eeb8a1e897b59fa35cf878a2c94f7c8859baf5ca",
+        "sizeBytes": 2861476
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wecom-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "71ce6965f040ed50cb1cad8b5769371c38841be403427d82b9769ecc04bd9012",
+        "sizeBytes": 2959364
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-wecom:0.12.0",
+      "digest": "sha256:c007349063058f783a41acce8fac03f18ffd9a8d077e834e9c01f2a1c1d678e7"
+    }
+  }
+}

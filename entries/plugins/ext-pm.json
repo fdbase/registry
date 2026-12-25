@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-pm",
   "slug": "ext-pm",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-pm-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "d9b632dca1ee9248066ffec42d681ebce9ff3e788ae743fead466933acdbb5e0",
-        "sizeBytes": 4178930
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-pm-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "b73de396ea4cecd64fdf2d6b9317493188a54f34f730bfe255af65f496da2bb6",
+        "sizeBytes": 4196068
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-pm-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "339ae551c9c6480eef023857910cd262b1222aea57d505a7dea26a0fa8cb34b9",
-        "sizeBytes": 3771654
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-pm-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "9f703a1e1467778041d73708fc22d678e69f0e3887beadbbfa2626bf6f7647f1",
+        "sizeBytes": 3787953
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-pm-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "bc3711a763384f1e4251d653a9fc77de25a0c3e0ce04c0e3bd4d5face38ba954",
-        "sizeBytes": 3937595
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-pm-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "3170e16932e46b9bbccb997ff1e8bc22883cf2be5722d2ff1f75ed36243786d6",
+        "sizeBytes": 3957411
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-pm:0.10.1",
-      "digest": "sha256:a19a33d3cb2ae6a01599fdeedfc64b280dec349cb14eb06b966299296755e539"
+      "image": "ghcr.io/fdbase/ext-pm:0.12.0",
+      "digest": "sha256:2a3007d26d7314b8f5f934a6ac97f88d9a1ef710dc523efe6089ab52d1285f11"
     }
   }
 }

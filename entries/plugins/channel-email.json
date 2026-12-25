@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.channel-email",
+  "slug": "channel-email",
+  "version": "0.12.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "channel",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Enterprise Email (SMTP/IMAP & XOAUTH2)",
+    "zh-CN": "企业邮箱（SMTP/IMAP & XOAUTH2）"
+  },
+  "description": {
+    "en": "Poll inbound emails over IMAP, parse MIME threads and attachments, and send approval cards and replies via TLS SMTP with XOAUTH2 or password authentication.",
+    "zh-CN": "通过 IMAP 轮询解析入站邮件与附件，支持 Gmail/M365 XOAUTH2 凭据刷新，经由 TLS SMTP 发送审批通知与线程回复。"
+  },
+  "egressDomains": [
+    "oauth2.googleapis.com",
+    "login.microsoftonline.com",
+    "smtp.gmail.com",
+    "imap.gmail.com",
+    "smtp.office365.com",
+    "outlook.office365.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "436a999854e2d0d9f92acfb2df6a6ce7cf96b32fdd917e5b8b69fd2423e20bad",
+        "sizeBytes": 3042915
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "82bb011b88a3c33e30c137d1b03fc5865750ee14a0b2a478f47b3669cb0e8590",
+        "sizeBytes": 2743538
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "6f1b0ebb01b028223d456f9c2ee3287c716baee1b0297593aa12c0741ea7d0f8",
+        "sizeBytes": 2837139
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-email:0.12.0",
+      "digest": "sha256:a2998b7f0e49b3dc611eb836f67d31a9dac2ca302ba317156e6a1cfc746d093d"
+    }
+  }
+}

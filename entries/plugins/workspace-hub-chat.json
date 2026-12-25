@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.workspace-hub-chat",
+  "slug": "workspace-hub-chat",
+  "version": "0.9.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "tool",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/workspace-suite",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Workspace Hub Chat",
+    "zh-CN": "协作频道与编排室"
+  },
+  "description": {
+    "en": "Team channels, DMs, thread read cursors, and multi-agent rooms powered by FDBase Headless Agent Run API.",
+    "zh-CN": "面向 FDBase 空间的多人频道、私聊、未读游标与多 Agent 编排室插件，通过无头推理接口安全触发 AI 回复。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-hub-chat-0.9.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-hub-chat-0.9.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-hub-chat-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/workspace-hub-chat:0.9.0",
+      "digest": null
+    }
+  }
+}

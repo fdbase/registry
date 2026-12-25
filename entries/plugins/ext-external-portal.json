@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-external-portal",
   "slug": "ext-external-portal",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-external-portal-0.11.0-linux-amd64.fdbpkg",
-        "sha256": "5d549d3c59fa4933c523c1f9bdd20bebfecaabdf134cb14a75574b3fde647399",
-        "sizeBytes": 5298332
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-external-portal-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "25791988661856293215788a31a0cf337516b823a0738eeef6be75b73a0c79a2",
+        "sizeBytes": 5298314
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-external-portal-0.11.0-linux-arm64.fdbpkg",
-        "sha256": "ad3cd94f76eca4829d8022e067faee67103a118d6eb98ea27e72c841ac25bfee",
-        "sizeBytes": 4780954
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-external-portal-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "64bdc3954304cf7f65050d912bda7e4c2965e539c7fb7b6313636f9125115a6a",
+        "sizeBytes": 4780948
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-external-portal-0.11.0-darwin-arm64.fdbpkg",
-        "sha256": "76cd52d98a012985ed8e76ea9768bb295a18804b3167d5417e42a19589c5a990",
-        "sizeBytes": 4993512
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-external-portal-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "61aee604ec4df35dd0322814d8aea77ae5e5020aa094f38628a20f7c27a52047",
+        "sizeBytes": 4993513
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-external-portal:0.11.0",
-      "digest": "sha256:776b28c433bf3bbcbad76719d4eaa9ed573a730d42997db0a36761ef65400147"
+      "image": "ghcr.io/fdbase/ext-external-portal:0.12.0",
+      "digest": "sha256:1f3c6397e22e343553a2f10440b2c2982278a6aa7164c45be2f913f8eddd342e"
     }
   }
 }

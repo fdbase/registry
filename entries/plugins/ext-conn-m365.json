@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-m365",
   "slug": "ext-conn-m365",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.9.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-m365-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "e00a815281653702c539ae135014b56ccdb662b473e29367931670d841608553",
-        "sizeBytes": 2983154
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-m365-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "c58e8981dd7a4d3b97899758ced6edb691989a84d3a087d048617dc444971f29",
+        "sizeBytes": 2983148
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-m365-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "fb15199bdf3b4cd8bbddc4aa474c2804196d7cb32814bf76040a6810db61a8d7",
-        "sizeBytes": 2688680
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-m365-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "baeca86c792f3f04286eafd5d03b5aff208d8b9e2c1d8765e39083a5ff77ca2e",
+        "sizeBytes": 2688684
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-m365-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "90ec1a8397c81c907be901330cd31827b22a4ce3e58a4da9fe52d2f5a1ba3837",
-        "sizeBytes": 2776431
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-m365-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "dced58844268e0acda3cab22e7295afa833ae3aa3771e96d2680d0b06a176099",
+        "sizeBytes": 2776436
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-m365:0.10.1",
-      "digest": "sha256:5322df60258ba6350a5deb7a996c6ad53a764373abb3b752085ee8d273549d6d"
+      "image": "ghcr.io/fdbase/ext-conn-m365:0.12.0",
+      "digest": "sha256:b5dac91f064ed7d3d7152f16439e743cf708e995bd3fdb6f3b54f46b02302c29"
     }
   }
 }
