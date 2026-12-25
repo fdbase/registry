@@ -22,13 +22,8 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-
-      - name: Run repository hygiene checks
-        run: python3 scripts/check-registry-hygiene.py
-
-      - name: Validate registry entries and verify live published download URLs
-        run: python3 scripts/build_index.py --check --verify-live-urls
+      - name: Run repository hygiene checks & verify live published download URLs
+        run: |
+          set -euo pipefail
+          python3 scripts/check-registry-hygiene.py
+          python3 scripts/build_index.py --check --verify-live-urls

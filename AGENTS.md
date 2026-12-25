@@ -15,7 +15,7 @@
 2. **Published Completeness**: Every `status: "published"` entry MUST declare valid SemVer, lowercase 64-hex `sha256`, positive integer `sizeBytes` within tier cap (`<= 16 MiB` Tier 1, `<= 50 MiB` Tier 2), and pinned `sha256:<64-hex>` OCI digest when OCI is declared.
 3. **Zero Code in Tier 1 & Zero Secrets/XSS Everywhere**: Templates and themes MUST NOT declare `oci`, `binaries`, `scripts`, `js`, or `wasm`; no entry may contain `<script`, `javascript:`, secrets, or local filesystem paths.
 4. **Deterministic Output**: Repeated runs of `build_index.py` MUST produce byte-identical `index.json` so Ed25519 detached signatures (`index.json.sig`) remain reproducible.
-5. **100% SHA-Pinned CI**: Every `uses:` in `.github/workflows/*.yml` MUST pin a 40-char commit SHA with minimal `permissions: contents: read`. Never commit private signing keys or R2 credentials.
+5. **100% SHA-Pinned Deterministic CI (Org DECISIONS #23)**: Every `uses:` in `.github/workflows/*.yml` MUST pin a 40-char commit SHA with minimal `permissions: contents: read`. All CI runs strictly on GitHub-hosted `ubuntu-latest` runners with deterministic automated gates only (zero always-on AI code review gates, zero self-hosted runners). Never commit private signing keys or R2 credentials.
 
 ## Required Validation Commands
 ```bash

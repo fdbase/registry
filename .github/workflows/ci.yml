@@ -24,21 +24,18 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
+      - name: Run hygiene checks, unit tests & deterministic index build
+        run: |
+          set -euo pipefail
+          python3 scripts/check-registry-hygiene.py
+          python3 -m unittest discover -s scripts -p "test_*.py" -v
+          python3 scripts/build_index.py --check --out dist/index.json
+          python3 scripts/build_index.py --out dist/index2.json
+          cmp -s dist/index.json dist/index2.json
+          rm -f dist/index2.json
 
-      - name: Run repository hygiene checks (SHA-pinning, zero secrets, Markdown links)
-        run: python3 scripts/check-registry-hygiene.py
-
-      - name: Run registry validator & Ed25519 unit tests
-        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
-
-      - name: Validate entries and build deterministic index.json
-        run: python3 scripts/build_index.py --check --out dist/index.json
-
-      - name: Upload preview index artifact
+      - name: Upload preview index artifact (PR / dispatch)
+        if: github.event_name != 'push'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: registry-index-preview
