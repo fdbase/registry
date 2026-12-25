@@ -3,7 +3,7 @@
   "species": "template",
   "id": "fdbase.pack-trade-quote-starter",
   "slug": "trade-quote-starter",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "minHostVersion": "0.3.0",
   "tier": "tier1",
   "status": "published",
@@ -26,9 +26,9 @@
   "requiresPlugins": [],
   "artifacts": {
     "fdbpkg": {
-      "url": "https://github.com/fdbase/templates/releases/download/v0.8.0/trade-quote-starter-0.3.0.fdbpkg",
-      "sha256": "8360b4aab654b6eb8906f038bb36536360cdd108c0901722993dc78bc1a0559a",
-      "sizeBytes": 5426,
+      "url": "https://github.com/fdbase/templates/releases/download/v0.8.1/trade-quote-starter-0.3.1.fdbpkg",
+      "sha256": "a8cae635880d9244cf1013f567b9f1458573c7e86a9115c19d76f172a0217845",
+      "sizeBytes": 6686,
       "maxSizeBytes": 16777216
     }
   }

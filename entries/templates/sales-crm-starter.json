@@ -3,7 +3,7 @@
   "species": "template",
   "id": "fdbase.pack-sales-crm-starter",
   "slug": "sales-crm-starter",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "minHostVersion": "0.3.0",
   "tier": "tier1",
   "status": "published",
@@ -26,9 +26,9 @@
   "requiresPlugins": [],
   "artifacts": {
     "fdbpkg": {
-      "url": "https://github.com/fdbase/templates/releases/download/v0.8.0/sales-crm-starter-0.3.0.fdbpkg",
-      "sha256": "484f47376d2947a9fa6b3e98fc9dae17835a020264d12fc6d088695adb2ab5b7",
-      "sizeBytes": 5282,
+      "url": "https://github.com/fdbase/templates/releases/download/v0.8.1/sales-crm-starter-0.3.1.fdbpkg",
+      "sha256": "30adc3e5ef407e060392e270ee9be90e1df99add7018466b2de67a67ea5ee2e9",
+      "sizeBytes": 6582,
       "maxSizeBytes": 16777216
     }
   }

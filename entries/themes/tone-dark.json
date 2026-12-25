@@ -3,7 +3,7 @@
   "species": "theme",
   "id": "fdbase.theme-tone-dark",
   "slug": "tone-dark",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minHostVersion": "0.3.0",
   "tier": "tier1",
   "status": "published",
@@ -26,9 +26,9 @@
   },
   "artifacts": {
     "fdbpkg": {
-      "url": "https://github.com/fdbase/templates/releases/download/v0.8.0/tone-dark-1.0.0.fdbpkg",
-      "sha256": "70ecfbe2ca031795e048b13c59cf721bcb08b72da27626c715d314bdb529ecaf",
-      "sizeBytes": 1141,
+      "url": "https://github.com/fdbase/templates/releases/download/v0.8.1/tone-dark-1.0.1.fdbpkg",
+      "sha256": "75582bdf6d42cd5b2357cbc54174dffdb1ee5366e6db11a781aa9bf3b1714832",
+      "sizeBytes": 2365,
       "maxSizeBytes": 16777216
     }
   }

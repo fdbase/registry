@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-notion",
   "slug": "ext-conn-notion",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/ext-conn-notion-0.8.0-linux-amd64.fdbpkg",
-        "sha256": "6fba9ad53625f463ef301af756cb3f97e78613f01c2bef9aeab26a694e55d32f",
-        "sizeBytes": 2947658
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-notion-0.8.1-linux-amd64.fdbpkg",
+        "sha256": "7ffc05845ee9ad686e603835ca6a186a82de944ac0c53a270b6a96d2f9935e94",
+        "sizeBytes": 2950603
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/ext-conn-notion-0.8.0-linux-arm64.fdbpkg",
-        "sha256": "f40cc042268e9a04bf5372ac5e49f0b588127433083d96e9f02f03bf910f12e8",
-        "sizeBytes": 2656202
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-notion-0.8.1-linux-arm64.fdbpkg",
+        "sha256": "cd34a17a0a3492d3ad61bbc4b7c4a736719d200992038bc8bdf04f5bb067521e",
+        "sizeBytes": 2658640
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/ext-conn-notion-0.8.0-darwin-arm64.fdbpkg",
-        "sha256": "0d559d5006d599f94311a0fd46845387d182d4c0ab6d090765488892333de465",
-        "sizeBytes": 2742761
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-notion-0.8.1-darwin-arm64.fdbpkg",
+        "sha256": "99ac14448352270cdc0895b91aff1230139b3bf3d7df94ac741497e020591cde",
+        "sizeBytes": 2745874
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-notion:0.8.0",
-      "digest": "sha256:bdc04eb41082e48663b32a464e256d8570cbd3defcb32f194c7608449ec92b34"
+      "image": "ghcr.io/fdbase/ext-conn-notion:0.8.1",
+      "digest": "sha256:e727bb0f0b945a2e4ec473f90cd359d717f2360bab9b95b6b6b354c45d5fb959"
     }
   }
 }

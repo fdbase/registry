@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-whatsapp-cloud",
   "slug": "channel-whatsapp-cloud",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -30,24 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-whatsapp-cloud-0.8.0-linux-amd64.fdbpkg",
-        "sha256": "3728ef924b9aeb8de1d61992d02b843387b8203e9e12a6992db726a1446ed56d",
-        "sizeBytes": 3130883
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-whatsapp-cloud-0.8.1-linux-amd64.fdbpkg",
+        "sha256": "e17390738ebe9255699c98667b887ac51400ae318a57052a0cbb615dd810a4a6",
+        "sizeBytes": 3162392
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-whatsapp-cloud-0.8.0-linux-arm64.fdbpkg",
-        "sha256": "b47e26787365c8bf0fea6226dfb3ef0542c1eafd6f4ee4613cfe15acf5374225",
-        "sizeBytes": 2822172
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-whatsapp-cloud-0.8.1-linux-arm64.fdbpkg",
+        "sha256": "c9c59a52942c30971ca84d0be6547109af859af8c3eb14f39490641594f34a9d",
+        "sizeBytes": 2852541
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-whatsapp-cloud-0.8.0-darwin-arm64.fdbpkg",
-        "sha256": "f2c2cb326a57d88e47905c03a7a683db2cae9f04b0fdf9b90b7d5a1c649ef400",
-        "sizeBytes": 2917149
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-whatsapp-cloud-0.8.1-darwin-arm64.fdbpkg",
+        "sha256": "4e53d34cc2be546beb61362493bcd6fa60416e231cec41508e4ceeff1e5e4bf0",
+        "sizeBytes": 2951158
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.8.0",
-      "digest": "sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d"
+      "image": "ghcr.io/fdbase/channel-plugin:0.8.1",
+      "digest": "sha256:b7664e224f974e96882fb12040199d6db1c60fe7133544fce7774d04e7c2b730"
     }
   }
 }

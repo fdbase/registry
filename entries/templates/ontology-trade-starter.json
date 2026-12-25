@@ -3,7 +3,7 @@
   "species": "template",
   "id": "fdbase.ontology-trade-starter",
   "slug": "ontology-trade-starter",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minHostVersion": "0.3.0",
   "tier": "tier1",
   "status": "published",
@@ -26,9 +26,9 @@
   "requiresPlugins": [],
   "artifacts": {
     "fdbpkg": {
-      "url": "https://github.com/fdbase/templates/releases/download/v0.8.0/ontology-trade-starter-1.1.0.fdbpkg",
-      "sha256": "d0beb0928e92388f0907e7fd5d6e300f8d05a8928c1f7d82c7c5d9cdff6a0685",
-      "sizeBytes": 7530,
+      "url": "https://github.com/fdbase/templates/releases/download/v0.8.1/ontology-trade-starter-1.1.1.fdbpkg",
+      "sha256": "8c5550b14e984fe64cbe0d0029f1542659bc1fe2341f6671914cab87129e86dd",
+      "sizeBytes": 8143,
       "maxSizeBytes": 16777216
     }
   }

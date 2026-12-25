@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-teams",
   "slug": "channel-teams",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -32,24 +32,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-teams-0.8.0-linux-amd64.fdbpkg",
-        "sha256": "2d30368bfbb74455bd85fe1463dc090d3180741d202ea0e43cd54c6286f519ec",
-        "sizeBytes": 3130895
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-teams-0.8.1-linux-amd64.fdbpkg",
+        "sha256": "08ea0178ec4e69f890bfa02bb211dbdbbe636e7a4ff62eddd3e4b90bce10fbd9",
+        "sizeBytes": 3162526
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-teams-0.8.0-linux-arm64.fdbpkg",
-        "sha256": "2e2b4a978063123c9fa814370e709b70a7054aaaf0c5a14dd4ee203520fa29a3",
-        "sizeBytes": 2822188
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-teams-0.8.1-linux-arm64.fdbpkg",
+        "sha256": "fdf18eaa904d8b34a18d104641dee96a933a8d8c581f6b71b3219c4fc6fd2024",
+        "sizeBytes": 2852951
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.0/channel-teams-0.8.0-darwin-arm64.fdbpkg",
-        "sha256": "685764f65043a8ae9f8aa0e776500573befb11a5fa52babf244ba201995961ab",
-        "sizeBytes": 2917157
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-teams-0.8.1-darwin-arm64.fdbpkg",
+        "sha256": "087f23718304e8a768b52527887ed7885f41e11381455a963860af3251322b38",
+        "sizeBytes": 2951269
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.8.0",
-      "digest": "sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d"
+      "image": "ghcr.io/fdbase/channel-plugin:0.8.1",
+      "digest": "sha256:b7664e224f974e96882fb12040199d6db1c60fe7133544fce7774d04e7c2b730"
     }
   }
 }
