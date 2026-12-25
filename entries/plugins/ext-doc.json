@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-doc",
+  "slug": "ext-doc",
+  "version": "0.1.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "office",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Rich Block Document",
+    "zh-CN": "富块文档工作台"
+  },
+  "description": {
+    "en": "Feishu/Notion-grade pure Apache-2.0 rich block document plugin with flat Block Map, Base62 Fractional Indexing, lossless .fdbdoc.md sync, block-level three-way merge, and zero-WebView mobile Tone IR.",
+    "zh-CN": "纯 Apache-2.0 飞书/Notion 级富块文档插件：支持扁平 Block Map、Base62 Fractional Indexing、.fdbdoc.md 双向无损同步、块级乐观锁三方合并与移动端零 WebView Tone IR 渲染。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.1.0/ext-doc-0.1.0-linux-amd64.fdbpkg",
+        "sha256": "3ef1d99a33a58c917b15b49abcc38bb2c9e2a8536dfbe3130df1bf35814d1c1d",
+        "sizeBytes": 3553542
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.1.0/ext-doc-0.1.0-linux-arm64.fdbpkg",
+        "sha256": "af2348120dd0a939c7bf002b026a521eb6f3ea820b7fd477dbdaa1534d85de70",
+        "sizeBytes": 3192517
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.1.0/ext-doc-0.1.0-darwin-arm64.fdbpkg",
+        "sha256": "0df01a4222c8cbec8eddc21c2adfd4014787b435eb49468b3dbed61a01d302e9",
+        "sizeBytes": 3315022
+      }
+    }
+  }
+}

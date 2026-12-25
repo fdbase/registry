@@ -3,8 +3,8 @@
   "species": "plugin",
   "id": "fdbase.ext-office-tools",
   "slug": "ext-office-tools",
-  "version": "0.10.1",
-  "minHostVersion": "0.9.0",
+  "version": "0.11.0",
+  "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
   "certification": "gold",
@@ -21,31 +21,31 @@
     "zh-CN": "Office 文档工具集"
   },
   "description": {
-    "en": "Offline OOXML template inspection, Word template filling, Excel report rendering, and PowerPoint deck generation for AI Agents.",
-    "zh-CN": "纯离线 OOXML 模板变量提取、Word 模板套打、Excel 报表渲染与 PowerPoint 演示文稿生成工具集。"
+    "en": "Offline bidirectional OOXML & PDF engine for FDBase AI Agents: 90/10 fidelity triage, Word/PowerPoint corporate master injection, excelize-backed Excel rendering & fdb.docir/v2 workbook IR extraction, and safe Typst PDF publishing.",
+    "zh-CN": "纯离线双向 Office 与 PDF 转换引擎：提供 90/10 保真分诊探针、Word/PPT 企业母版注入、基于 excelize 的 Excel 模板渲染与 fdb.docir/v2 工作簿 IR 抽取，以及安全 Typst 出版级 PDF 桥接。"
   },
   "egressDomains": [],
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-tools-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "5917fdde3ba2626cc0443301827507426315039b4d666406f0c53d970b3018a2",
-        "sizeBytes": 3103325
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-office-tools-0.11.0-linux-amd64.fdbpkg",
+        "sha256": "c7a5a688cfdc65ad8b24614a62fbee78af114e866b28da8b41d7ba092b62bdd0",
+        "sizeBytes": 5989253
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-tools-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "0a59baf9fdbed5281a02ed202b0b9cbdca245f33357a9dcc240563d1c5547098",
-        "sizeBytes": 2795160
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-office-tools-0.11.0-linux-arm64.fdbpkg",
+        "sha256": "ba82d145d1cecbf53c0c97fb9310dee0f2890f1f52f20c34ffdcb961a4cd151f",
+        "sizeBytes": 5428012
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-tools-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "0b3b0c3a9b2c7a53fdccc1fdd7cec558b3f08cbe4c8a11446ba575200adb513d",
-        "sizeBytes": 2892250
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-office-tools-0.11.0-darwin-arm64.fdbpkg",
+        "sha256": "f8a8687e14e50e797f6c41111aca026abe4645189ec607176749b06fb783a358",
+        "sizeBytes": 5641343
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-office-tools:0.10.1",
-      "digest": "sha256:c6138ecd09dcd03dfd7ac1b53e77c0d93732322ca06bf88cdeb4fca15338c78f"
+      "image": "ghcr.io/fdbase/ext-office-tools:0.11.0",
+      "digest": "sha256:147853640a1e1acf3ddc1cf7ab89bc580c9fdc4af20eb86899754b03ea1c56e0"
     }
   }
 }
