@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-doc",
   "slug": "ext-doc",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-doc-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "c4085aa3b7ba05e53df3c838be6d3171f409315317cc580239893611a6b8f673",
-        "sizeBytes": 3314621
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.12.1/ext-doc-0.12.1-linux-amd64.fdbpkg",
+        "sha256": "ffe2576e30b53ede71954b928fbac3a2c6851ec24f3ac4083354f7ae68b61e52",
+        "sizeBytes": 3315233
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-doc-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "107f51f021d3ae02a44bbc955c7fd9f0199e7ef6eacba5f0b487a737abbb0054",
-        "sizeBytes": 2986390
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.12.1/ext-doc-0.12.1-linux-arm64.fdbpkg",
+        "sha256": "a1e0137731ccdb71087943c2b6248a5104286d802d5379d910828b10d414f3c0",
+        "sizeBytes": 2986823
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-doc-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "5d627e88487a1060b6217576f3ed2d98fc0d21c603f02077e397c9e4a1553bf9",
-        "sizeBytes": 3087377
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.12.1/ext-doc-0.12.1-darwin-arm64.fdbpkg",
+        "sha256": "1bca938728ccc23f87bd16a6d7bd7b91526bc0a96604a358aac900ae3bbf5844",
+        "sizeBytes": 3088076
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-doc:0.12.0",
-      "digest": "sha256:07a2d78295cb133ff57fa967fda1d9ceb61712e150916e17dde60bf546fff340"
+      "image": "ghcr.io/fdbase/ext-doc:0.12.1",
+      "digest": "sha256:504ee8da4991c63dcb3210f014f3e89d1640795a7ae8aba682f74401c8551ce3"
     }
   }
 }

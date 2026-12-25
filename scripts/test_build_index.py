@@ -147,11 +147,15 @@ class BuildIndexTest(unittest.TestCase):
             self.assertEqual(plugin_by_slug[p6_conn]["status"], "published")
             self.assertEqual(plugin_by_slug[p6_conn]["category"], "connector")
             self.assertTrue(plugin_by_slug[p6_conn]["artifacts"]["oci"]["digest"].startswith("sha256:"))
-        for v012_office in ("ext-office-tools", "ext-slides", "ext-doc", "ext-whiteboard", "ext-sheet"):
+        for v012_office in ("ext-office-tools", "ext-slides", "ext-whiteboard", "ext-sheet"):
             self.assertEqual(plugin_by_slug[v012_office]["version"], "0.12.0")
             self.assertEqual(plugin_by_slug[v012_office]["status"], "published")
             self.assertEqual(plugin_by_slug[v012_office]["category"], "office")
             self.assertTrue(plugin_by_slug[v012_office]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        self.assertEqual(plugin_by_slug["ext-doc"]["version"], "0.12.1")
+        self.assertEqual(plugin_by_slug["ext-doc"]["status"], "published")
+        self.assertEqual(plugin_by_slug["ext-doc"]["category"], "office")
+        self.assertTrue(plugin_by_slug["ext-doc"]["artifacts"]["oci"]["digest"].startswith("sha256:"))
         for v012_conn in ("ext-conn-feishu-docs", "ext-conn-notion"):
             self.assertEqual(plugin_by_slug[v012_conn]["version"], "0.12.0")
             self.assertEqual(plugin_by_slug[v012_conn]["status"], "published")
