@@ -59,34 +59,62 @@ jobs:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET: ${{ vars.R2_REGISTRY_BUCKET }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_REGISTRY_BUCKET || 'fdbase-releases' }}
         run: |
           set -euo pipefail
-          if [[ -z "${R2_ACCOUNT_ID}" || -z "${R2_ACCESS_KEY_ID}" || -z "${R2_SECRET_ACCESS_KEY}" || -z "${R2_BUCKET}" ]]; then
-            echo "DRY-RUN: Cloudflare R2 credentials/bucket not yet provisioned; skipping R2 sync."
+          HAS_S3=false
+          HAS_WRANGLER=false
+          if [[ -n "${R2_ACCOUNT_ID}" && -n "${R2_ACCESS_KEY_ID}" && -n "${R2_SECRET_ACCESS_KEY}" ]]; then
+            HAS_S3=true
+          elif [[ -n "${CLOUDFLARE_API_TOKEN}" && -n "${CLOUDFLARE_ACCOUNT_ID}" ]]; then
+            HAS_WRANGLER=true
+          fi
+          if [[ "${HAS_S3}" != "true" && "${HAS_WRANGLER}" != "true" ]]; then
+            echo "DRY-RUN: Cloudflare R2 credentials not yet provisioned; skipping R2 sync."
             exit 0
           fi
           if [[ ! -f dist/index.json.sig || ! -f dist/public.key ]]; then
             echo "ERROR: refusing to publish unsigned registry feed to R2 (missing dist/index.json.sig or dist/public.key)" >&2
             exit 1
           fi
-          export AWS_ACCESS_KEY_ID="${R2_ACCESS_KEY_ID}"
-          export AWS_SECRET_ACCESS_KEY="${R2_SECRET_ACCESS_KEY}"
-          export AWS_DEFAULT_REGION="auto"
-          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          aws s3 cp dist/public.key "s3://${R2_BUCKET}/registry/public.key" \
-            --endpoint-url "${ENDPOINT}" \
-            --content-type "text/plain; charset=utf-8" \
-            --cache-control "public, max-age=300, stale-while-revalidate=86400"
-          aws s3 cp dist/index.json "s3://${R2_BUCKET}/registry/index.json" \
-            --endpoint-url "${ENDPOINT}" \
-            --content-type "application/json; charset=utf-8" \
-            --cache-control "public, max-age=300, stale-while-revalidate=86400"
-          aws s3 cp dist/index.json.sig "s3://${R2_BUCKET}/registry/index.json.sig" \
-            --endpoint-url "${ENDPOINT}" \
-            --content-type "text/plain; charset=utf-8" \
-            --cache-control "public, max-age=300, stale-while-revalidate=86400"
-          echo "PUBLISHED: https://fdbase.com/registry/index.json (+ .sig + public.key)"
+          if [[ "${HAS_S3}" == "true" ]]; then
+            export AWS_ACCESS_KEY_ID="${R2_ACCESS_KEY_ID}"
+            export AWS_SECRET_ACCESS_KEY="${R2_SECRET_ACCESS_KEY}"
+            export AWS_DEFAULT_REGION="auto"
+            ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+            aws s3 cp dist/public.key "s3://${R2_BUCKET}/registry/public.key" \
+              --endpoint-url "${ENDPOINT}" \
+              --content-type "text/plain; charset=utf-8" \
+              --cache-control "public, max-age=300, stale-while-revalidate=86400"
+            aws s3 cp dist/index.json.sig "s3://${R2_BUCKET}/registry/index.json.sig" \
+              --endpoint-url "${ENDPOINT}" \
+              --content-type "text/plain; charset=utf-8" \
+              --cache-control "public, max-age=300, stale-while-revalidate=86400"
+            aws s3 cp dist/index.json "s3://${R2_BUCKET}/registry/index.json" \
+              --endpoint-url "${ENDPOINT}" \
+              --content-type "application/json; charset=utf-8" \
+              --cache-control "public, max-age=300, stale-while-revalidate=86400"
+            echo "PUBLISHED (S3 API): https://fdbase.com/registry/index.json (+ .sig + public.key)"
+          else
+            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/public.key" \
+              --file dist/public.key \
+              --content-type "text/plain; charset=utf-8" \
+              --cache-control "public, max-age=300, stale-while-revalidate=86400" \
+              --remote
+            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/index.json.sig" \
+              --file dist/index.json.sig \
+              --content-type "text/plain; charset=utf-8" \
+              --cache-control "public, max-age=300, stale-while-revalidate=86400" \
+              --remote
+            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/index.json" \
+              --file dist/index.json \
+              --content-type "application/json; charset=utf-8" \
+              --cache-control "public, max-age=300, stale-while-revalidate=86400" \
+              --remote
+            echo "PUBLISHED (Wrangler R2): https://fdbase.com/registry/index.json (+ .sig + public.key)"
+          fi
 
       - name: Upload built registry artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
