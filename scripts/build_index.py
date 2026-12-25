@@ -47,7 +47,7 @@ SPECIES_DIRS = {
 }
 
 ALLOWED_TIERS = {
-    "plugin": {"tier2", "tier3"},
+    "plugin": {"tier1.5", "tier2", "tier3"},
     "template": {"tier1"},
     "theme": {"tier1"},
 }
@@ -383,7 +383,32 @@ def validate_entry(
                 if not isinstance(d, str) or not DOMAIN_RE.match(d):
                     errors.append(f"{prefix}.egressDomains: invalid hostname/wildcard '{d}'")
 
-        if tier == "tier2":
+        if tier == "tier1.5":
+            for forbidden_key in ("oci", "binaries"):
+                if forbidden_key in artifacts or forbidden_key in entry:
+                    errors.append(f"{prefix}: tier1.5 trusted_esm plugin must not declare '{forbidden_key}'")
+            if isinstance(egress, list) and egress:
+                errors.append(f"{prefix}.egressDomains: tier1.5 trusted_esm plugin must declare empty egressDomains")
+            render_mode = entry.get("renderMode")
+            if render_mode is not None and render_mode != "trusted_esm":
+                errors.append(f"{prefix}.renderMode: tier1.5 plugin renderMode must be 'trusted_esm'")
+            host_sdk_range = entry.get("hostSdkRange")
+            if host_sdk_range is not None and (not isinstance(host_sdk_range, str) or not host_sdk_range.strip()):
+                errors.append(f"{prefix}.hostSdkRange: must be a non-empty SemVer range string")
+            fdbpkg = artifacts.get("fdbpkg")
+            if not isinstance(fdbpkg, dict):
+                errors.append(f"{prefix}.artifacts.fdbpkg: tier1.5 plugin must declare single cross-platform fdbpkg")
+            else:
+                _validate_tier1_artifact(
+                    fdbpkg,
+                    f"{prefix}.artifacts.fdbpkg",
+                    status,
+                    errors,
+                    strict_origins=strict_origins,
+                    cap_bytes=MAX_TIER1_BYTES,
+                    cap_label="tier1.5",
+                )
+        elif tier == "tier2":
             fdbpkg = artifacts.get("fdbpkg")
             if not isinstance(fdbpkg, dict):
                 errors.append(f"{prefix}.artifacts.fdbpkg: tier2 plugins must declare per-arch fdbpkg map")
