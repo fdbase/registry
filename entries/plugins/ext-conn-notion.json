@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-notion",
   "slug": "ext-conn-notion",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -21,8 +21,8 @@
     "zh-CN": "Notion"
   },
   "description": {
-    "en": "Sync Notion pages and databases so team knowledge stays ready for AI.",
-    "zh-CN": "同步 Notion 页面与数据库。"
+    "en": "Sync Notion pages and databases with full block-tree rendering and offline Notion export ZIP import.",
+    "zh-CN": "高保真同步 Notion 全块树页面与数据库，并支持 Notion 离线导出 ZIP 安全导入。"
   },
   "egressDomains": [
     "api.notion.com",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-notion-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "31f2af182dd5ab24c5f45ac359a24e5357b1200985738d73bc0543efff7c4db3",
-        "sizeBytes": 2971883
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-notion-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "6c1c3833f961c1d8b08b965055147270f35321afd7b82647ff72c552fb3ebdb6",
+        "sizeBytes": 3067290
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-notion-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "6541a7c1e675ecbb2b2fedd599ceee8ca462dfce98152e39ea49b03f539b4a59",
-        "sizeBytes": 2677411
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-notion-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "555b6c5903aba693b6347ebece64af098d5a94ba1c5e14d8cdb46f9816e34ff6",
+        "sizeBytes": 2760878
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-notion-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "d13b741fc5902fbfb1c40a73e3e75577607bb3c74549ff327e53afb2aeaa7484",
-        "sizeBytes": 2765022
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-notion-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "852a00cbfc9fa8a91ed4e02d96ce6917353ffcc31a7312b67866387493c6d3b9",
+        "sizeBytes": 2856088
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-notion:0.10.1",
-      "digest": "sha256:2f86d53d713ad0f6b3703580e3d64522c6335a12fe3af49ef241c57cc38b049e"
+      "image": "ghcr.io/fdbase/ext-conn-notion:0.12.0",
+      "digest": "sha256:96b17564d3127c5c6928a5c206988e30a1acfbab38af48b05d432edb91b276d4"
     }
   }
 }

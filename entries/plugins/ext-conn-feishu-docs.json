@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-feishu-docs",
   "slug": "ext-conn-feishu-docs",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-docs-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "4c6f3c70e3330b6aa98d239035a20c5104a65e600ab56f876eb0b24ea066f06f",
-        "sizeBytes": 2971604
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-docs-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "ebc42189d3ff7d03c0bdd39391721141631f902db65191194c33d658dd9dc89a",
+        "sizeBytes": 3003224
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-docs-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "f8ed4ef9ffd2c561e3d3f1585ef11ffa4be10a42129bcb13a9fba45de4c570f7",
-        "sizeBytes": 2678539
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-docs-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "728ff8105c384658f4ea4cb264229cf50376c398c85f5c8eafcc931dc3a7d0cb",
+        "sizeBytes": 2706646
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-docs-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "bf0e0cf0daac55aca3f5fc70dc12ae53531e39caf911fe9d9bad9373e118c913",
-        "sizeBytes": 2766314
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-docs-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "fc50a735d459fdad1ba943d3c8658a437a4c6729ed0c7c3b9aa4240460039bc8",
+        "sizeBytes": 2797177
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-feishu-docs:0.10.1",
-      "digest": "sha256:3d09131a8407d98766b741b997c4ce66b6cbc8b3275c9674a0dd16e2862e8adf"
+      "image": "ghcr.io/fdbase/ext-conn-feishu-docs:0.12.0",
+      "digest": "sha256:5b486a400926da39ec05cf40318e605c5dae621426235ebcf824ff9fe5f52954"
     }
   }
 }

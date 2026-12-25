@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.ext-slides",
   "slug": "ext-slides",
-  "version": "0.1.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "office",
   "license": "Apache-2.0",
@@ -28,20 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-slides/v0.1.0/ext-slides-0.1.0-linux-amd64.fdbpkg",
-        "sha256": "04d1f090e719d55eed9d56ed1cf30c79e364b70f4d09cff5d780d1465dadb469",
-        "sizeBytes": 3544041
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-slides-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "90475cb94cdef6f8485b0a721697d2e876fd6b44555b08b83f0e8c8d0e4d9a7f",
+        "sizeBytes": 3236724
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-slides/v0.1.0/ext-slides-0.1.0-linux-arm64.fdbpkg",
-        "sha256": "55caf6a07b62ec537e3a87b25ca3b06761086b56a45694a97e14a69e1ef059b0",
-        "sizeBytes": 3184739
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-slides-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "a3177a8777ce2fd9e5ee7545a203b4389e4b4c6da886b9e80194b393949d64a1",
+        "sizeBytes": 2918592
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-slides/v0.1.0/ext-slides-0.1.0-darwin-arm64.fdbpkg",
-        "sha256": "5f6e190870f4887d9949b666f15dc5bfd360af9a6c994c72971e079f2d7e9896",
-        "sizeBytes": 3307990
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-slides-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "5f2769c1af9d67b3b6e2d5a4ab6790809201cbf951ca09ffc1eb80741e69b6a9",
+        "sizeBytes": 3016305
       }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-slides:0.12.0",
+      "digest": "sha256:aea724bb71d94e82447e6a4884fee1b67d84672facdfe3931c34330f791c3fa6"
     }
   }
 }

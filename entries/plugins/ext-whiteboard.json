@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.ext-whiteboard",
   "slug": "ext-whiteboard",
-  "version": "0.1.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "office",
   "license": "Apache-2.0",
@@ -28,20 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-whiteboard/v0.1.0/ext-whiteboard-0.1.0-linux-amd64.fdbpkg",
-        "sha256": "022f27414b9e4ecedec8fbfd97c4fa1d6699ca291633f2fa97c70b3589a18e78",
-        "sizeBytes": 3590250
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-whiteboard-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "b95c45a4dd173b22720f56836763347e5dd81b5b3ac6cd64fd873a1eeed841e5",
+        "sizeBytes": 3285528
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-whiteboard/v0.1.0/ext-whiteboard-0.1.0-linux-arm64.fdbpkg",
-        "sha256": "f7c9e5f09ac06fa590c8b5d22e9629af5d74586807d82137004953599ed40f1c",
-        "sizeBytes": 3227349
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-whiteboard-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "df9ce63e3a583cf76f9781a19e13fc8bb7262089de5901432b928fd0a90640de",
+        "sizeBytes": 2958574
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-whiteboard/v0.1.0/ext-whiteboard-0.1.0-darwin-arm64.fdbpkg",
-        "sha256": "7ad68ddfced37bf73ce9d18f1cd077502fbcb71ef410eefbcc8aadefd264a0a5",
-        "sizeBytes": 3350799
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-whiteboard-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "5e6ee2f967964b9e63a1a9459b8fab6928e27ed8873bb070e9628408d6ccd418",
+        "sizeBytes": 3059352
       }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-whiteboard:0.12.0",
+      "digest": "sha256:5a1e998d8dbcd3c9e47d2cfa716a63cf5864dc0754eecf551760b85cdb9366b4"
     }
   }
 }
