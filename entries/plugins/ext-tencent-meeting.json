@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-tencent-meeting",
   "slug": "ext-tencent-meeting",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -36,24 +36,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.1.0/ext-tencent-meeting-0.1.0-linux-amd64.fdbpkg",
-        "sha256": "30e31bd5a75542c353e56f67e1292babe6f8f5728d799ae67be8a8567861a664",
-        "sizeBytes": 4540115
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.2.0/ext-tencent-meeting-0.2.0-linux-amd64.fdbpkg",
+        "sha256": "68205c6a3bfc556cd952007fa28bc23d9905fdebb2eca7880a268701f53612fb",
+        "sizeBytes": 4548306
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.1.0/ext-tencent-meeting-0.1.0-linux-arm64.fdbpkg",
-        "sha256": "57295c23366a5baff30098654e71b22cc86d93e6170c689f8d02f55df5f57b9c",
-        "sizeBytes": 4103908
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.2.0/ext-tencent-meeting-0.2.0-linux-arm64.fdbpkg",
+        "sha256": "9a415fcc13e37e72417463ea00507b07985c53bb01fdd2ae9c8a7227c7e3e20b",
+        "sizeBytes": 4112637
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.1.0/ext-tencent-meeting-0.1.0-darwin-arm64.fdbpkg",
-        "sha256": "2fe2c7bbe61c24e3b844b6bac7608a6df70fd447c0d165c7ef02b1e5846fb92e",
-        "sizeBytes": 4275897
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.2.0/ext-tencent-meeting-0.2.0-darwin-arm64.fdbpkg",
+        "sha256": "ce76ea594110148811132bdccb0210cfee13a311401632dd793aba5758b42c16",
+        "sizeBytes": 4282134
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-tencent-meeting:0.1.0",
-      "digest": "sha256:41380f183cf75022e2475beac5c0823a21886a5db950ba1f933a4d00c3cdafbe"
+      "image": "ghcr.io/fdbase/ext-tencent-meeting:0.2.0",
+      "digest": "sha256:aa85d453a53b332cdbd1db9f3ce813260486c14790d6e5bcab600529e770311e"
     }
   }
 }
