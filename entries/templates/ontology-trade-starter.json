@@ -16,12 +16,12 @@
     "mobile"
   ],
   "name": {
-    "en": "Foreign Trade Ontology Fit-Out Starter",
-    "zh-CN": "外贸企业数据本体精装样板套件"
+    "en": "Foreign Trade",
+    "zh-CN": "外贸数据模板"
   },
   "description": {
-    "en": "Gold-certified Open Enterprise Ontology reference Fit-Out pack combining ERP Customer projections, native Sales Orders, VFS Contract PDFs, typed LinkTypes, OSP/PSP policies, HITL discount Actions, Tone IR ontology bindings, and sandboxed AI evals.",
-    "zh-CN": "Gold 级认证外贸企业数据本体精装参考套件，完整示范 ERP 客户物化投影、原生销售订单多维表、VFS 合同 PDF 资产、强类型关系图谱、OSP/PSP 动态安全策略、HITL 折扣审批动作、Tone IR 本体绑定与沙箱 AI 评测。"
+    "en": "Ready-made customers, products, orders, and contracts template for export teams.",
+    "zh-CN": "客户、商品、订单与合同数据模板。"
   },
   "requiresPlugins": [],
   "artifacts": {

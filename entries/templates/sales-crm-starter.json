@@ -16,12 +16,12 @@
     "mobile"
   ],
   "name": {
-    "en": "SMB Sales Leads & Pipeline CRM Starter Pack",
-    "zh-CN": "SMB 销售线索与商机漏斗套件"
+    "en": "Sales CRM",
+    "zh-CN": "销售商机管理"
   },
   "description": {
-    "en": "Pure-declarative Tier 1 .fdbpkg starter pack for SMB sales teams featuring lead intake, Kanban deal pipeline, SVG funnel analytics, AI deal qualification, and HITL special-discount approval.",
-    "zh-CN": "纯声明式 SMB 销售线索与商机漏斗 Tier 1 .fdbpkg 套件，内置线索录入、多维表看板漏斗、SVG 转化分析、AI 商机评分与特价折扣 HITL 审批流程。"
+    "en": "Ready-to-use leads, deal pipeline board, and revenue tracking for sales teams.",
+    "zh-CN": "线索跟进、商机看板与成交统计。"
   },
   "requiresPlugins": [],
   "artifacts": {

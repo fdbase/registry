@@ -17,12 +17,12 @@
     "mobile"
   ],
   "name": {
-    "en": "Tone UI Light (Official Default)",
-    "zh-CN": "Tone UI 浅色默认主题"
+    "en": "Light Theme",
+    "zh-CN": "浅色主题"
   },
   "description": {
-    "en": "Official high-contrast light theme built strictly on Tone UI --tone-* semantic CSS tokens with zero executable JavaScript.",
-    "zh-CN": "基于 Tone UI --tone-* 语义设计令牌构建的官方高对比浅色主题，纯声明式 JSON，零可执行脚本。"
+    "en": "Clean, high-contrast light interface tuned for everyday readability.",
+    "zh-CN": "高对比纯白默认界面。"
   },
   "artifacts": {
     "fdbpkg": {

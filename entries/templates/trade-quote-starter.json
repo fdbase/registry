@@ -16,12 +16,12 @@
     "mobile"
   ],
   "name": {
-    "en": "Trade Quote & Export Docs Starter Pack",
-    "zh-CN": "外贸全链路报价与单证套件"
+    "en": "Trade Quotes",
+    "zh-CN": "外贸报价与单证"
   },
   "description": {
-    "en": "Pure-declarative Tier 1 .fdbpkg industry starter pack for export quotation, Incoterms 2020 margin guardrails, HS tariff lookup, Proforma Invoice generation, and HITL discount approval.",
-    "zh-CN": "纯声明式外贸行业 Tier 1 .fdbpkg 样板套件，涵盖询盘建档、Incoterms 2020 报价毛利测算、HS 编码台账、形式发票 (PI) 导出与低毛利 HITL 人工审批工作台。"
+    "en": "Built-in quoting, margin checks, and export paperwork templates.",
+    "zh-CN": "产品报价、利润核算与外贸单证。"
   },
   "requiresPlugins": [],
   "artifacts": {

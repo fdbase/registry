@@ -17,12 +17,12 @@
     "mobile"
   ],
   "name": {
-    "en": "Enterprise Slate (White-Label Base)",
-    "zh-CN": "企业冷灰白标基础主题"
+    "en": "Enterprise Slate",
+    "zh-CN": "企业冷灰"
   },
   "description": {
-    "en": "Neutral enterprise slate brand theme tailored for tenant white-labeling, customizable logos, and crisp tabular density with zero JS injection.",
-    "zh-CN": "面向企业租户白标定制的中性冷灰主题，支持安全 Logo 替换与紧凑数据表密度，严格零 JS 注入。"
+    "en": "Calm neutral enterprise palette crafted for white-label delivery.",
+    "zh-CN": "商务冷灰配色，适合换标交付。"
   },
   "artifacts": {
     "fdbpkg": {
