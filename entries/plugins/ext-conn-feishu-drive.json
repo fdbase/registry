@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-feishu-drive",
   "slug": "ext-conn-feishu-drive",
-  "version": "0.12.0",
+  "version": "0.14.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-drive-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "7540466657fd5ae5a51fcb5fb7f8891f0ecb76905d96ef0f7eb13d88a7e13dce",
-        "sizeBytes": 2977177
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/ext-conn-feishu-drive-0.14.0-linux-amd64.fdbpkg",
+        "sha256": "5da40c3c1fc39c4a304d4f313d29e6b6909618c6fbab3412f2b801a2d10d3dd3",
+        "sizeBytes": 2996671
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-drive-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "c4ec9476938a73659be45db1d95c3d28d481c27559a72a3f13166180d0cd5543",
-        "sizeBytes": 2683954
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/ext-conn-feishu-drive-0.14.0-linux-arm64.fdbpkg",
+        "sha256": "b09ea29be1c03de71d1a3452ca2e827279be8f151c7fc6ea5721245ad8a4028f",
+        "sizeBytes": 2703506
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-drive-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "51acd6c13635abaa093c01942c5a41220ff57a72472052e0ebed5f6ee5444d66",
-        "sizeBytes": 2770692
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/ext-conn-feishu-drive-0.14.0-darwin-arm64.fdbpkg",
+        "sha256": "b5afc48c196328dbc3d66137224eafb8f843258beec7e9af9e7f9422596b811e",
+        "sizeBytes": 2792094
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-feishu-drive:0.12.0",
-      "digest": "sha256:0334be0e6ed6497bb4849653fa59507bfcadf5f02730ad8f697352ce56ef22cc"
+      "image": "ghcr.io/fdbase/ext-conn-feishu-drive:0.14.0",
+      "digest": "sha256:d218a662975e0bf0e1f0b2a90d1e2a364a67f6b2a5338a5ffbb85fa822f496cd"
     }
   }
 }

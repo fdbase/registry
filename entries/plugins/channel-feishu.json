@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-feishu",
   "slug": "channel-feishu",
-  "version": "0.12.0",
+  "version": "0.14.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-feishu-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "91670d2b203e9a6252be2bcdae7b3f21eca0cf5d26affeb9e0b5e4762efb7cb1",
-        "sizeBytes": 3130196
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-feishu-0.14.0-linux-amd64.fdbpkg",
+        "sha256": "ea7d2a0a86d934ccc11f4c693dfaa310aa012a6152b628a81ef36eafa5344658",
+        "sizeBytes": 3155282
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-feishu-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "9d6dd3cc10e4672f96fd4792d929ed511324f0eddb0887ea9aba2d873792250f",
-        "sizeBytes": 2821440
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-feishu-0.14.0-linux-arm64.fdbpkg",
+        "sha256": "9657db24ba1d2095bb0419fd1747963a807fd9cb6fe2690b55b8c9c57dfc9abb",
+        "sizeBytes": 2844461
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-feishu-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "47e20a255fb621b88cd95b9dadfcdfb3990db73d8b26f55c5a8029d9ff8fc1d5",
-        "sizeBytes": 2914163
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-feishu-0.14.0-darwin-arm64.fdbpkg",
+        "sha256": "7ec936ec7aef8075abfb8f47183ad8a16f5eac1b332f0107b5d8ecf820c89905",
+        "sizeBytes": 2939256
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-feishu:0.12.0",
-      "digest": "sha256:5ee2eb13d5ab5f7c52e0004afcb5f233602b3d32eec6c5d1940ddda78a54047d"
+      "image": "ghcr.io/fdbase/channel-feishu:0.14.0",
+      "digest": "sha256:04de19feaf90655314e61910079ff236ec2a1cff524b8270af6055a8112e903f"
     }
   }
 }

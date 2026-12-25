@@ -139,15 +139,31 @@ class BuildIndexTest(unittest.TestCase):
             self.assertEqual(ws_entry["tier"], "tier2")
             self.assertEqual(ws_entry["status"], "upcoming")
             self.assertEqual(ws_entry["repository"], "https://github.com/fdbase/workspace-suite")
-        for p6_chan in ("channel-feishu", "channel-wecom"):
-            self.assertEqual(plugin_by_slug[p6_chan]["version"], "0.12.0")
-            self.assertEqual(plugin_by_slug[p6_chan]["status"], "published")
-            self.assertEqual(plugin_by_slug[p6_chan]["category"], "channel")
-            self.assertTrue(plugin_by_slug[p6_chan]["artifacts"]["oci"]["digest"].startswith("sha256:"))
-        self.assertEqual(plugin_by_slug["channel-email"]["version"], "0.13.0")
-        self.assertEqual(plugin_by_slug["channel-email"]["status"], "published")
-        self.assertEqual(plugin_by_slug["channel-email"]["category"], "channel")
-        self.assertTrue(plugin_by_slug["channel-email"]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        for chan_with_oci in ("channel-feishu", "channel-wecom", "channel-email"):
+            self.assertEqual(plugin_by_slug[chan_with_oci]["version"], "0.14.0")
+            self.assertEqual(plugin_by_slug[chan_with_oci]["status"], "published")
+            self.assertEqual(plugin_by_slug[chan_with_oci]["category"], "channel")
+            self.assertEqual(
+                plugin_by_slug[chan_with_oci]["artifacts"]["oci"]["image"],
+                f"ghcr.io/fdbase/{chan_with_oci}:0.14.0",
+            )
+            self.assertTrue(plugin_by_slug[chan_with_oci]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        for migrated_chan in (
+            "channel-slack",
+            "channel-telegram",
+            "channel-dingtalk",
+            "channel-wechat-clawbot",
+            "channel-discord",
+            "channel-whatsapp-cloud",
+            "channel-teams",
+        ):
+            self.assertEqual(plugin_by_slug[migrated_chan]["version"], "0.14.0")
+            self.assertEqual(plugin_by_slug[migrated_chan]["status"], "published")
+            self.assertEqual(plugin_by_slug[migrated_chan]["category"], "channel")
+            self.assertNotIn("oci", plugin_by_slug[migrated_chan]["artifacts"])
+        for plugin in doc1["plugins"]:
+            oci_img = (plugin.get("artifacts") or {}).get("oci", {}).get("image", "")
+            self.assertNotIn("channel-plugin", oci_img)
         mail_arc = plugin_by_slug["ext-mail-archive"]
         self.assertEqual(mail_arc["id"], "fdbase.ext-mail-archive")
         self.assertEqual(mail_arc["version"], "0.13.0")
@@ -160,9 +176,13 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(plugin_by_slug["ext-conn-feishu-bitable"]["category"], "connector")
         self.assertTrue(plugin_by_slug["ext-conn-feishu-bitable"]["artifacts"]["oci"]["digest"].startswith("sha256:"))
         for p6_conn in ("ext-conn-feishu-drive", "ext-conn-gdrive"):
-            self.assertEqual(plugin_by_slug[p6_conn]["version"], "0.12.0")
+            self.assertEqual(plugin_by_slug[p6_conn]["version"], "0.14.0")
             self.assertEqual(plugin_by_slug[p6_conn]["status"], "published")
             self.assertEqual(plugin_by_slug[p6_conn]["category"], "connector")
+            self.assertEqual(
+                plugin_by_slug[p6_conn]["artifacts"]["oci"]["image"],
+                f"ghcr.io/fdbase/{p6_conn}:0.14.0",
+            )
             self.assertTrue(plugin_by_slug[p6_conn]["artifacts"]["oci"]["digest"].startswith("sha256:"))
         tables_pro = plugin_by_slug["plugin-tables-pro"]
         self.assertEqual(tables_pro["id"], "fdbase.plugin-tables-pro")
@@ -383,35 +403,36 @@ class BuildIndexTest(unittest.TestCase):
                 f"expected '{expected_substr}' for {bad_url}, got {errs}",
             )
 
-        bad_oci = copy.deepcopy(plugin)
-        bad_oci["artifacts"]["oci"]["image"] = "docker.io/evil/channel-plugin:0.8.0"
-        errs_oci = build_index.validate_entry(bad_oci, "plugin", bad_oci["slug"], "entries/plugins/channel-slack.json")
+        feishu = json.loads((REPO_ROOT / "entries/plugins/channel-feishu.json").read_text("utf-8"))
+        bad_oci = copy.deepcopy(feishu)
+        bad_oci["artifacts"]["oci"]["image"] = "docker.io/evil/channel-feishu:0.14.0"
+        errs_oci = build_index.validate_entry(bad_oci, "plugin", bad_oci["slug"], "entries/plugins/channel-feishu.json")
         self.assertTrue(any("trusted OCI origin" in e for e in errs_oci))
 
     def test_13_allow_custom_origins_permits_private_https_mirror_only(self) -> None:
-        plugin = json.loads((REPO_ROOT / "entries/plugins/channel-slack.json").read_text("utf-8"))
+        plugin = json.loads((REPO_ROOT / "entries/plugins/channel-feishu.json").read_text("utf-8"))
         mirror = copy.deepcopy(plugin)
         mirror["repository"] = "https://git.corp.example/fdbase/plugins"
         for arch in build_index.REQUIRED_TIER2_ARCHES:
             mirror["artifacts"]["fdbpkg"][arch]["url"] = (
-                f"https://artifacts.corp.example/fdbase/channel-slack-0.8.0-{arch}.fdbpkg"
+                f"https://artifacts.corp.example/fdbase/channel-feishu-0.14.0-{arch}.fdbpkg"
             )
-        mirror["artifacts"]["oci"]["image"] = "registry.corp.example/fdbase/channel-plugin:0.8.0"
+        mirror["artifacts"]["oci"]["image"] = "registry.corp.example/fdbase/channel-feishu:0.14.0"
 
         errs_strict = build_index.validate_entry(
-            mirror, "plugin", mirror["slug"], "entries/plugins/channel-slack.json", strict_origins=True
+            mirror, "plugin", mirror["slug"], "entries/plugins/channel-feishu.json", strict_origins=True
         )
         self.assertTrue(errs_strict)
 
         errs_custom = build_index.validate_entry(
-            mirror, "plugin", mirror["slug"], "entries/plugins/channel-slack.json", strict_origins=False
+            mirror, "plugin", mirror["slug"], "entries/plugins/channel-feishu.json", strict_origins=False
         )
         self.assertEqual(errs_custom, [])
 
         # Custom origin mode MUST still forbid plaintext http://
         mirror["repository"] = "http://git.corp.example/fdbase/plugins"
         errs_http = build_index.validate_entry(
-            mirror, "plugin", mirror["slug"], "entries/plugins/channel-slack.json", strict_origins=False
+            mirror, "plugin", mirror["slug"], "entries/plugins/channel-feishu.json", strict_origins=False
         )
         self.assertTrue(any("must be an https:// URL" in e for e in errs_http))
 

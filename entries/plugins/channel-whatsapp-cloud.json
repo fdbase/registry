@@ -3,8 +3,8 @@
   "species": "plugin",
   "id": "fdbase.channel-whatsapp-cloud",
   "slug": "channel-whatsapp-cloud",
-  "version": "0.12.0",
-  "minHostVersion": "0.8.0",
+  "version": "0.14.0",
+  "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
   "certification": "gold",
@@ -30,24 +30,20 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-whatsapp-cloud-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "b000bbcc4d8cb16f8d86b039b62ab77207b928a562547ec59d4879196bf89165",
-        "sizeBytes": 3165525
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-whatsapp-cloud-0.14.0-linux-amd64.fdbpkg",
+        "sha256": "fb6e91ead9a4a5d94584e669fe76aae1fb267d4791841744aac40234367a674f",
+        "sizeBytes": 3085108
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-whatsapp-cloud-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "efb68fe836df9d7249b16219879bfeb9e28c846b7010cb520247cdd6bde67494",
-        "sizeBytes": 2856712
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-whatsapp-cloud-0.14.0-linux-arm64.fdbpkg",
+        "sha256": "deabf569cd15670e563dbca077371a0410ea04dee971cab2f2030af9e1bc17df",
+        "sizeBytes": 2783653
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-whatsapp-cloud-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "773a845e62cb673986b0772d6cc2c8926028ae59a5eedc9f7609e09143029a16",
-        "sizeBytes": 2953779
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-whatsapp-cloud-0.14.0-darwin-arm64.fdbpkg",
+        "sha256": "77eac912eceb4745aa65e3ef5976c1b8323cc5c1af2a5e2de39ed0c49b035b9a",
+        "sizeBytes": 2874751
       }
-    },
-    "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
-      "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
     }
   }
 }

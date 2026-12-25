@@ -3,8 +3,8 @@
   "species": "plugin",
   "id": "fdbase.channel-dingtalk",
   "slug": "channel-dingtalk",
-  "version": "0.12.0",
-  "minHostVersion": "0.8.0",
+  "version": "0.14.0",
+  "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
   "certification": "gold",
@@ -31,24 +31,20 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-dingtalk-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "310abaa668be060b1a570a6cebd665372cf66c6ed7fa51416a0a9670f1c1cc67",
-        "sizeBytes": 3165399
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-dingtalk-0.14.0-linux-amd64.fdbpkg",
+        "sha256": "367843f6cdbde2295ba62b8cf5140da94fe7f93c9c31db20b3c59aecf1da8515",
+        "sizeBytes": 3086461
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-dingtalk-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "b71f5b2c23eefc058cbffc76671a961d3b200492d8e9675a044e50e9ff189bbe",
-        "sizeBytes": 2856545
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-dingtalk-0.14.0-linux-arm64.fdbpkg",
+        "sha256": "bd780f3211589a76faafde4bcd913ab15124d238d440930757ae1b9a3c791fce",
+        "sizeBytes": 2785261
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-dingtalk-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "e11e876a340857f756bf6f1bdde33af4a8a785e64b093bd17ac858583b3ecfca",
-        "sizeBytes": 2953621
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-dingtalk-0.14.0-darwin-arm64.fdbpkg",
+        "sha256": "a90b5ea6ac77b05401f7270fa80ef88833a591b8ef4a0777edb8a1e95632720f",
+        "sizeBytes": 2878354
       }
-    },
-    "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
-      "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
     }
   }
 }

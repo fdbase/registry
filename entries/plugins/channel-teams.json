@@ -3,8 +3,8 @@
   "species": "plugin",
   "id": "fdbase.channel-teams",
   "slug": "channel-teams",
-  "version": "0.12.0",
-  "minHostVersion": "0.8.0",
+  "version": "0.14.0",
+  "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
   "certification": "gold",
@@ -32,24 +32,20 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-teams-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "2d225b645586057795813d943370d0e412a3b11f26ebaa23cfaa96354f52cf84",
-        "sizeBytes": 3165967
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-teams-0.14.0-linux-amd64.fdbpkg",
+        "sha256": "a037e607c0a3680fd68fe25a5016bdfed0a1fd5af6fd9924bdfec616e21beedf",
+        "sizeBytes": 3088327
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-teams-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "29a2400d3da7124660a08c59dc5ed366bd7a0915901f43e2d0516e344394dd94",
-        "sizeBytes": 2857086
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-teams-0.14.0-linux-arm64.fdbpkg",
+        "sha256": "a8ae328fa0a89081835bb3c51570e13364d32fafdb05c994bde2adfd5e097c71",
+        "sizeBytes": 2786943
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-teams-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "091337cb457ae0d951b424327b54249c660c2d3490c79833c97ed2b1e587f129",
-        "sizeBytes": 2954160
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-teams-0.14.0-darwin-arm64.fdbpkg",
+        "sha256": "54952f700233283fd101f6eafbd0977dfa220a25673eabc0f96c07a4a2b4517e",
+        "sizeBytes": 2881222
       }
-    },
-    "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
-      "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
     }
   }
 }
