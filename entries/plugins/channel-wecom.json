@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-wecom",
   "slug": "channel-wecom",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -30,24 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wecom-0.14.0-linux-amd64.fdbpkg",
-        "sha256": "b24560e0ebd9864e737f78211fa83971a779e965f2f667de977ce48e28dc2cd9",
-        "sizeBytes": 3199486
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-wecom-0.15.0-linux-amd64.fdbpkg",
+        "sha256": "6a533e4b8ecf9c380f24f1a6f592da14d4ecacf2ac1eee6fd2005e0091e057cb",
+        "sizeBytes": 3199492
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wecom-0.14.0-linux-arm64.fdbpkg",
-        "sha256": "7681c399ab45f7160c2a096355106b1a08bb5e0fc503296ae61870cf5d437f8e",
-        "sizeBytes": 2885185
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-wecom-0.15.0-linux-arm64.fdbpkg",
+        "sha256": "5cd886997b7aeaab22502552376c2150991672ee836bdd64243885be36ae9701",
+        "sizeBytes": 2885180
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-wecom-0.14.0-darwin-arm64.fdbpkg",
-        "sha256": "43fe772d04158d7b633ba8e9a1b48311fdc70ad17b021d802b33de90e234ffe9",
-        "sizeBytes": 2983611
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-wecom-0.15.0-darwin-arm64.fdbpkg",
+        "sha256": "57d9095d45d6fc74ffc32d0624273789a8e2f814a110aded021947ef7a201be0",
+        "sizeBytes": 2983605
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-wecom:0.14.0",
-      "digest": "sha256:c6dad07206c8cb2efedb31a8b5e66892e5b64d6be964498692742fc30cc575d0"
+      "image": "ghcr.io/fdbase/channel-wecom:0.15.0",
+      "digest": "sha256:49a5877a76debc325abd55ca23142025e58c1c15e5092b1ecaa8a05406fcef2f"
     }
   }
 }

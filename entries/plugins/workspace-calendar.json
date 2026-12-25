@@ -7,7 +7,7 @@
   "minHostVersion": "0.10.0",
   "extsdkRange": ">=0.10.0 <1.0.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "tool",
   "license": "Apache-2.0",
@@ -45,23 +45,23 @@
     "fdbpkg": {
       "linux-amd64": {
         "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "sha256": "f66cad7b9d0d65fcf214aaf42eceec3d54f544ce3651c48b4e1bf8a4260dfcf2",
+        "sizeBytes": 4508041
       },
       "linux-arm64": {
         "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "sha256": "b7342bbb0ca587b6090bdf5ec1f5f7152c139aab90d3bea183928e98d61235c4",
+        "sizeBytes": 4074113
       },
       "darwin-arm64": {
         "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "sha256": "910d9300a2d14e764826b52a463a95078c00196f291e8ce2af9eb5ee3c4a19dc",
+        "sizeBytes": 4248841
       }
     },
     "oci": {
       "image": "ghcr.io/fdbase/workspace-calendar:0.9.0",
-      "digest": null
+      "digest": "sha256:fe1e374e7ae78760041245bf7c0a670c98c2e356a9f401e3dcae6155e5a8350c"
     }
   }
 }

@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-gdrive",
   "slug": "ext-conn-gdrive",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -32,24 +32,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/ext-conn-gdrive-0.14.0-linux-amd64.fdbpkg",
-        "sha256": "161b6beb254549c9761f4260a4ac18c06c99a7a8a2d940abb35d2c70109b1f55",
-        "sizeBytes": 3055656
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/ext-conn-gdrive-0.15.0-linux-amd64.fdbpkg",
+        "sha256": "af9e3e685bb4bfeaa5f6bbe3304dadc5042058293b59ac472093c9057b723ef3",
+        "sizeBytes": 3055642
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/ext-conn-gdrive-0.14.0-linux-arm64.fdbpkg",
-        "sha256": "ab100aa1e3172393f8c7868c27bfa7f085467fd0619809a83bba965f7197fb1c",
-        "sizeBytes": 2754171
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/ext-conn-gdrive-0.15.0-linux-arm64.fdbpkg",
+        "sha256": "ad137e7c25af53eb53f75ac5d59805dab7942d2c0a2b0477f738e03a91f9979b",
+        "sizeBytes": 2754169
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/ext-conn-gdrive-0.14.0-darwin-arm64.fdbpkg",
-        "sha256": "3fcced43701d6e924152c2b3b969110b1d7aa9f84223469b02e396aadd1064b0",
-        "sizeBytes": 2852547
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/ext-conn-gdrive-0.15.0-darwin-arm64.fdbpkg",
+        "sha256": "0db01231404630506f2dc40cc01ec639d9cc568a7e457dbd230b3323ac257783",
+        "sizeBytes": 2852546
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-gdrive:0.14.0",
-      "digest": "sha256:972ff23740598606a48984721e6e07542520cafe54559dd0811f100f0f69e419"
+      "image": "ghcr.io/fdbase/ext-conn-gdrive:0.15.0",
+      "digest": "sha256:48a05dc8708b8981e49aa212278422031f56b8527c1be4bcf00a94d400ea81fc"
     }
   }
 }

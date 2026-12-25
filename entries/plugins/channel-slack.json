@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-slack",
   "slug": "channel-slack",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -34,20 +34,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-slack-0.14.0-linux-amd64.fdbpkg",
-        "sha256": "227c3c8b060f96b40c61e9c6e1fa007f49f9df3be423b4a8d6b1181ca81f6313",
-        "sizeBytes": 3105766
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-slack-0.15.0-linux-amd64.fdbpkg",
+        "sha256": "debc86cee322ab8fbbe9b1d16aa52abc1542fbd9d33948eaf583a4fba9ad45a0",
+        "sizeBytes": 3106291
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-slack-0.14.0-linux-arm64.fdbpkg",
-        "sha256": "741a58a0ba0a7d270702697826207e54a75a37189193a1259823e8d4064b06d7",
-        "sizeBytes": 2800644
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-slack-0.15.0-linux-arm64.fdbpkg",
+        "sha256": "6b624630366c43af6fd335a3c24feefca039afe856990aedb25d565275a5e1f1",
+        "sizeBytes": 2801474
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-slack-0.14.0-darwin-arm64.fdbpkg",
-        "sha256": "bf9546998c4e91a1dbbd9a9db8db835b6805930ce651fb0b4c80127ea816038b",
-        "sizeBytes": 2895069
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-slack-0.15.0-darwin-arm64.fdbpkg",
+        "sha256": "fdec0f74e2f8fd11e028b8c6bdb84185aa53c050ec3acf1ea02cc7a5d5fb6113",
+        "sizeBytes": 2895624
       }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-slack:0.15.0",
+      "digest": "sha256:de25a99e5a4bb666e4276c88803d9db171a2bf0817523683168c4ec3a62037ba"
     }
   }
 }

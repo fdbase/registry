@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-whatsapp-cloud",
   "slug": "channel-whatsapp-cloud",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -30,20 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-whatsapp-cloud-0.14.0-linux-amd64.fdbpkg",
-        "sha256": "fb6e91ead9a4a5d94584e669fe76aae1fb267d4791841744aac40234367a674f",
-        "sizeBytes": 3085108
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-whatsapp-cloud-0.15.0-linux-amd64.fdbpkg",
+        "sha256": "92c88fa06efc017877d78b19992ead282ccd6642d0a81ca79c69e8886a3d62dd",
+        "sizeBytes": 3085770
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-whatsapp-cloud-0.14.0-linux-arm64.fdbpkg",
-        "sha256": "deabf569cd15670e563dbca077371a0410ea04dee971cab2f2030af9e1bc17df",
-        "sizeBytes": 2783653
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-whatsapp-cloud-0.15.0-linux-arm64.fdbpkg",
+        "sha256": "743dd94f9eeabf6105acb7c6002a71aefb8037368288e56224b6fcde7325b13f",
+        "sizeBytes": 2784144
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.14.0/channel-whatsapp-cloud-0.14.0-darwin-arm64.fdbpkg",
-        "sha256": "77eac912eceb4745aa65e3ef5976c1b8323cc5c1af2a5e2de39ed0c49b035b9a",
-        "sizeBytes": 2874751
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.15.0/channel-whatsapp-cloud-0.15.0-darwin-arm64.fdbpkg",
+        "sha256": "93d0ee42c8568d710d909f69215b7fa0a5884b58a2c8db1a39c38e529297636d",
+        "sizeBytes": 2875851
       }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-whatsapp-cloud:0.15.0",
+      "digest": "sha256:79e3e645ab2c90a82ce5d71ecf69f8158849f56e3610739a27840288f17c84dd"
     }
   }
 }
