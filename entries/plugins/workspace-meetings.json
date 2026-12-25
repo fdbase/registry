@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.workspace-meetings",
+  "slug": "workspace-meetings",
+  "version": "0.9.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "tool",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/workspace-suite",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Workspace Meetings",
+    "zh-CN": "协作会议"
+  },
+  "description": {
+    "en": "Meeting transcripts, ASR transcription, dual-ink AI enhancement, speaker refinement, multi-format export, and DECISIONS #26 host scoped-ticket VFS audio streaming for FDBase spaces.",
+    "zh-CN": "面向 FDBase 空间的会议纪要、ASR 转写、双墨增强、发言人精修、多格式导出与 DECISIONS #26 宿主签名 scoped-ticket/vfs-stream 音频流插件。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/workspace-meetings:0.9.0",
+      "digest": null
+    }
+  }
+}

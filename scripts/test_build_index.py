@@ -74,16 +74,26 @@ class BuildIndexTest(unittest.TestCase):
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertEqual(doc1["counts"]["plugins"], 40)
-        self.assertEqual(doc1["counts"]["templates"], 6)
+        self.assertEqual(doc1["counts"]["plugins"], 50)
+        self.assertEqual(doc1["counts"]["templates"], 8)
         self.assertEqual(doc1["counts"]["themes"], 3)
         self.assertEqual(doc1["counts"]["presets"], 4)
-        self.assertEqual(doc1["counts"]["total"], 49)
-        self.assertEqual(doc1["counts"]["published"], 44)
+        self.assertEqual(doc1["counts"]["total"], 61)
+        self.assertEqual(doc1["counts"]["published"], 52)
         plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
         plugin_slugs = set(plugin_by_slug.keys())
         self.assertTrue(
             {
+                "channel-email",
+                "channel-feishu",
+                "channel-wecom",
+                "ext-conn-feishu-bitable",
+                "ext-conn-feishu-drive",
+                "ext-conn-gdrive",
+                "workspace-calendar",
+                "workspace-meetings",
+                "workspace-projects",
+                "workspace-hub-chat",
                 "ext-pm",
                 "ext-conn-github",
                 "ext-conn-linear",
@@ -113,9 +123,30 @@ class BuildIndexTest(unittest.TestCase):
         )
         self.assertEqual(plugin_by_slug["ext-local-asr"]["category"], "asr")
         self.assertEqual(plugin_by_slug["ext-local-asr"]["id"], "fdbase.ext-local-asr")
+        self.assertEqual(plugin_by_slug["ext-local-asr"]["version"], "0.12.0")
+        self.assertEqual(plugin_by_slug["ext-local-asr"]["status"], "published")
         self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["category"], "audio_bridge")
         self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["id"], "fdbase.ext-webhook-ingest")
-        self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["version"], "0.10.0")
+        self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["version"], "0.12.0")
+        self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["status"], "published")
+        self.assertTrue(plugin_by_slug["ext-webhook-ingest"]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        for ws_slug in ("workspace-calendar", "workspace-meetings", "workspace-projects", "workspace-hub-chat"):
+            ws_entry = plugin_by_slug[ws_slug]
+            self.assertEqual(ws_entry["id"], f"fdbase.{ws_slug}")
+            self.assertEqual(ws_entry["version"], "0.9.0")
+            self.assertEqual(ws_entry["tier"], "tier2")
+            self.assertEqual(ws_entry["status"], "upcoming")
+            self.assertEqual(ws_entry["repository"], "https://github.com/fdbase/workspace-suite")
+        for p6_chan in ("channel-email", "channel-feishu", "channel-wecom"):
+            self.assertEqual(plugin_by_slug[p6_chan]["version"], "0.12.0")
+            self.assertEqual(plugin_by_slug[p6_chan]["status"], "published")
+            self.assertEqual(plugin_by_slug[p6_chan]["category"], "channel")
+            self.assertTrue(plugin_by_slug[p6_chan]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        for p6_conn in ("ext-conn-feishu-bitable", "ext-conn-feishu-drive", "ext-conn-gdrive"):
+            self.assertEqual(plugin_by_slug[p6_conn]["version"], "0.12.0")
+            self.assertEqual(plugin_by_slug[p6_conn]["status"], "published")
+            self.assertEqual(plugin_by_slug[p6_conn]["category"], "connector")
+            self.assertTrue(plugin_by_slug[p6_conn]["artifacts"]["oci"]["digest"].startswith("sha256:"))
         for v012_office in ("ext-office-tools", "ext-slides", "ext-doc", "ext-whiteboard", "ext-sheet"):
             self.assertEqual(plugin_by_slug[v012_office]["version"], "0.12.0")
             self.assertEqual(plugin_by_slug[v012_office]["status"], "published")
@@ -157,6 +188,16 @@ class BuildIndexTest(unittest.TestCase):
             tmpl_by_slug["meeting-ontology-pack"]["artifacts"]["fdbpkg"]["maxSizeBytes"],
             build_index.MAX_TIER1_BYTES,
         )
+        for lkb_slug in ("trade-quote-living-kb", "engineering-wiki-living-kb"):
+            self.assertIn(lkb_slug, tmpl_by_slug)
+            lkb = tmpl_by_slug[lkb_slug]
+            self.assertEqual(lkb["id"], f"fdbase.pack-{lkb_slug}")
+            self.assertEqual(lkb["version"], "1.0.0")
+            self.assertEqual(lkb["tier"], "tier1")
+            self.assertEqual(lkb["status"], "upcoming")
+            self.assertEqual(lkb["certification"], "gold")
+            self.assertEqual(lkb["requiresPlugins"], [])
+            self.assertLessEqual(lkb["artifacts"]["fdbpkg"]["maxSizeBytes"], build_index.MAX_TIER1_BYTES)
 
     def test_02_rejects_duplicate_slug_across_species(self) -> None:
         with tempfile.TemporaryDirectory() as td:

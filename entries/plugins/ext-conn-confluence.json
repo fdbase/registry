@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-confluence",
   "slug": "ext-conn-confluence",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-confluence-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "496f7002bec537ee08f5c0f4914dde8a24cdc73d07274d1279fb91c125bb2037",
-        "sizeBytes": 2989612
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-confluence-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "33675af7f32ad896bbf7fc9a39f45bed02321272991142da9a816f357cd477c4",
+        "sizeBytes": 2989616
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-confluence-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "fde4e28291a24bcd73cd99269296b62cc68297bbcb795b98f8c03fc98e00855f",
-        "sizeBytes": 2695393
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-confluence-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "9312f9fd51b1a6a369f2862ba392ea67c5e2e65c7461c2414a5717237f0949ec",
+        "sizeBytes": 2695387
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-confluence-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "c5eb6d333133cff14ed57d0683909119bf186819a2a527e67ecbeda5d18e3763",
-        "sizeBytes": 2785711
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-confluence-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "617b1dd15d9512e8a1ebc61e5ab0c6a0faf57976f820e51a67267c281040fad9",
+        "sizeBytes": 2785708
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-confluence:0.10.1",
-      "digest": "sha256:1e5a2a7f1f872c88507ed432a4213eb6c5884bc619035256c6d3d64a915b8ccc"
+      "image": "ghcr.io/fdbase/ext-conn-confluence:0.12.0",
+      "digest": "sha256:dd5db41160f379ac4f84842a6a88a20ac0d4a3fe2e8de7ef8f2555f7c289f6ee"
     }
   }
 }

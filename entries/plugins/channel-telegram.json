@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-telegram",
   "slug": "channel-telegram",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -30,24 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-telegram-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "c954c8c400b03d2b0948c38b6c266228f7fe865486afdf2f9cf015acfe6b52d0",
-        "sizeBytes": 3165351
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-telegram-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "5aa05cb39bac169e94beb27a84dcc9f7c24ac3cb3ffbe986b68c7a5c92bdd541",
+        "sizeBytes": 3165347
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-telegram-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "8b741bd20ce79810ab268478780a7af5c7ffa149c97661e933dd8d67440a750a",
-        "sizeBytes": 2856448
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-telegram-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "78a5aa5063e616fa93380895c09f2a11bec520a73116fadc343e24f521e92027",
+        "sizeBytes": 2856451
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-telegram-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "63fa43af7d53fce9015107e74bf21f4667f1087a4e44d69fdb491158c9381f91",
-        "sizeBytes": 2953495
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-telegram-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "66156a670fde91dd564cfec43883a1e2b9867da977968d8f96f5a94baabcc450",
+        "sizeBytes": 2953526
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
-      "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
+      "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
+      "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
     }
   }
 }

@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-approval-flow",
   "slug": "ext-approval-flow",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-approval-flow-0.11.0-linux-amd64.fdbpkg",
-        "sha256": "e7793b652025e8220191ee527316b6d024ad39ab97d91a94d0c751bb8e9e4b1c",
-        "sizeBytes": 4085036
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-approval-flow-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "3e50099f5d22a6ebeb8339d30c57972dc6ec9465f90847ff06882ccf36e8b5b3",
+        "sizeBytes": 4085040
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-approval-flow-0.11.0-linux-arm64.fdbpkg",
-        "sha256": "7bad18585acdcf94408d474bea693126c9bbfb109e26f456e76a5f4a822a6f0d",
-        "sizeBytes": 3687941
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-approval-flow-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "0b7488b1a8f71dd650ecfef82ef6217c81dd06d39c040d2988f948abb8fe3c5a",
+        "sizeBytes": 3687942
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-approval-flow-0.11.0-darwin-arm64.fdbpkg",
-        "sha256": "941a2c920c4ef49348c83cc67b8ecba5409e0cf40c3d1da73b7b27f8a9578ff2",
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-approval-flow-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "2a3154bc5da668fa21caddb4e62f0ef1b9a166f78a58dc1318eccfdfe013bceb",
         "sizeBytes": 3854303
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-approval-flow:0.11.0",
-      "digest": "sha256:dff39bcdf963219973c760eeb352b45ba39581fabacb0ef326842144cf50d293"
+      "image": "ghcr.io/fdbase/ext-approval-flow:0.12.0",
+      "digest": "sha256:eaa45709d4ea3bffe23a148f3e058502a290b6f53f653c637ecf93e72757521c"
     }
   }
 }

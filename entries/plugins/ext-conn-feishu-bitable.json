@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-conn-feishu-bitable",
+  "slug": "ext-conn-feishu-bitable",
+  "version": "0.12.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "connector",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Feishu Bitable",
+    "zh-CN": "飞书多维表格"
+  },
+  "description": {
+    "en": "Zero-downtime Feishu/Lark Bitable connector with schema discovery, incremental sync, controlled media transfer, and HITL-approved batch writeback.",
+    "zh-CN": "零停机接入飞书与 Lark 多维表格，支持自动 Schema 发现、增量同步、附件受控转存与 HITL 审批写回。"
+  },
+  "egressDomains": [
+    "open.feishu.cn",
+    "open.larksuite.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-bitable-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "dcd831a1deae257f218f3c02821a1c2b7b383a6f3855169ffebd0db9ce97fed2",
+        "sizeBytes": 3105017
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-bitable-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "d03f9c9dab0eb868a0b56a52986fcc4c2741f48650933a2ae2e7a4d54bc90f61",
+        "sizeBytes": 2797895
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-bitable-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "5680018756ca20103f82af62b6ef61f9b875b5dc5d19d560a0a19e4ca3af8d5f",
+        "sizeBytes": 2889508
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-conn-feishu-bitable:0.12.0",
+      "digest": "sha256:98717563328dbeda5d8c3070192fac48ccb6dcf9e2845cb5ae06821e2a69ffef"
+    }
+  }
+}

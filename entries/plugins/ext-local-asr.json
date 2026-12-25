@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.ext-local-asr",
   "slug": "ext-local-asr",
-  "version": "0.9.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "asr",
   "license": "Apache-2.0",
@@ -28,24 +28,20 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "e6a732d5ffe01cc82bb65c1b53b9a97f66cbec2b8a5fd0ebe242797acc3658ef",
+        "sizeBytes": 39025
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "e6a732d5ffe01cc82bb65c1b53b9a97f66cbec2b8a5fd0ebe242797acc3658ef",
+        "sizeBytes": 39025
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "e6a732d5ffe01cc82bb65c1b53b9a97f66cbec2b8a5fd0ebe242797acc3658ef",
+        "sizeBytes": 39025
       }
-    },
-    "oci": {
-      "image": "ghcr.io/fdbase/ext-local-asr:0.9.0",
-      "digest": null
     }
   }
 }

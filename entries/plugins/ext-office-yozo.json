@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-office-yozo",
   "slug": "ext-office-yozo",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.9.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-yozo-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "409ac691e75d6974d5d048f06cee066ae83239260c7ca9ba4186d9178de2af06",
-        "sizeBytes": 2962685
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-yozo-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "87b2294a9c58d559f160d6f96d17d2ea6efbf11694b66f1940a8216e61875ec6",
+        "sizeBytes": 2962680
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-yozo-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "96a877bd5d2561b68c51cae032ff69d89ff47124e09007a2bf696a944b2af164",
-        "sizeBytes": 2669940
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-yozo-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "bb157bbe0f7e61644e2440849076e0a93f0bb4a87a127ff1d989f0a256c5af79",
+        "sizeBytes": 2669948
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-yozo-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "e6bcf56f3402a04570fc8e69583c1f7a59cdc396f554e9065b0e0c1f9beebcc3",
-        "sizeBytes": 2758765
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-yozo-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "744973b63844e0b33f841da09c9823c3c495f0fa7d6f201fa5e5cfe998bc4f34",
+        "sizeBytes": 2758750
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-office-yozo:0.10.1",
-      "digest": "sha256:e51b3693329dfb409f8d3f3c4d963cfcb41a133eb911821cda11fc9484124152"
+      "image": "ghcr.io/fdbase/ext-office-yozo:0.12.0",
+      "digest": "sha256:90426557006b40eb7318b7a5e176c88920f36c86c14015200b2a2bf6b49abb47"
     }
   }
 }

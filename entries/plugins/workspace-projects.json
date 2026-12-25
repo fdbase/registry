@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.workspace-projects",
+  "slug": "workspace-projects",
+  "version": "0.9.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "tool",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/workspace-suite",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Workspace Projects",
+    "zh-CN": "协作项目"
+  },
+  "description": {
+    "en": "Project spaces, private membership, polymorphic fdb:// links, governed project memory, and AI context packs.",
+    "zh-CN": "面向 FDBase 空间的项目管理、私有成员权限、多态 fdb:// 关联、受控项目记忆与 AI 上下文包插件。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-linux-amd64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-linux-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-darwin-arm64.fdbpkg",
+        "sha256": null,
+        "sizeBytes": null
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/workspace-projects:0.9.0",
+      "digest": null
+    }
+  }
+}

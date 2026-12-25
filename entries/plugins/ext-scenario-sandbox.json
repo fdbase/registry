@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-scenario-sandbox",
   "slug": "ext-scenario-sandbox",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-scenario-sandbox-0.11.0-linux-amd64.fdbpkg",
-        "sha256": "3b689b28ec96be294c8879d0d2606704ae623ab6e53a59fd3c8108f26cc82bf4",
-        "sizeBytes": 4089998
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-scenario-sandbox-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "b6a4a3769e3e3f1803595b67fc5de37023839d3fbca065244fb1f7dee3c4c746",
+        "sizeBytes": 4089987
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-scenario-sandbox-0.11.0-linux-arm64.fdbpkg",
-        "sha256": "98ea2b553438a026f9ae9e280eee524bf3ebd23a85b6b2b6e582bc300b8e7d3f",
-        "sizeBytes": 3693903
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-scenario-sandbox-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "17a17b9d93183bbc5b1d928a6a362eea6f53df17f488424cf114a32631ba14d6",
+        "sizeBytes": 3693900
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-scenario-sandbox-0.11.0-darwin-arm64.fdbpkg",
-        "sha256": "791f9e57c150ebb003edfb446e69a1b2c6d3e2b05408f4cc6b2c20abbfb5cc6a",
-        "sizeBytes": 3859316
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-scenario-sandbox-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "632233adc5600841bc39dabab2efa23d0835bdce06753547f028e5dc20ea849b",
+        "sizeBytes": 3859305
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-scenario-sandbox:0.11.0",
-      "digest": "sha256:e6f1d41f19a0d364bc1ec4034262634100f427904a7f8dd1b63590e547415a3d"
+      "image": "ghcr.io/fdbase/ext-scenario-sandbox:0.12.0",
+      "digest": "sha256:1a4419bcb4aa938897a08c492d4d87ce77f29171fcd436b35b97a119cd507000"
     }
   }
 }

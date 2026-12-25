@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-office-preview",
   "slug": "ext-office-preview",
-  "version": "0.10.1",
+  "version": "0.12.0",
   "minHostVersion": "0.9.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-preview-0.10.1-linux-amd64.fdbpkg",
-        "sha256": "34f01d5aca267c63067b4509addc2daf056c80754d76f7ef8077a46a5171d217",
-        "sizeBytes": 3228668
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-preview-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "4389b6eab5b52595c2facfc089cbb79afc92b8a122cfc4e56db39e21f639cda9",
+        "sizeBytes": 3228666
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-preview-0.10.1-linux-arm64.fdbpkg",
-        "sha256": "84259d125c2f2475e60db07304658855331a2ba9422aab2fd95245233de8d9b6",
-        "sizeBytes": 2909996
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-preview-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "0f2b7b30038917bd05dc6173722c740e8c66ba49e67423d0a8f5c7f15eebe603",
+        "sizeBytes": 2909993
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-preview-0.10.1-darwin-arm64.fdbpkg",
-        "sha256": "165940b98f26fdcedd12dfef3917bb53e004904cff406a63420745bb76646b83",
-        "sizeBytes": 3006884
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-preview-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "74190f1afd1951a2cb553971ad4d70edbc77e66c8f8cd82306bbf6754f73f2c8",
+        "sizeBytes": 3006891
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-office-preview:0.10.1",
-      "digest": "sha256:203992b8a7c0834eaba045ecc88e3b467cbfc72d609c8942c1591fcd6ca39f55"
+      "image": "ghcr.io/fdbase/ext-office-preview:0.12.0",
+      "digest": "sha256:75fea6a4584f98b68626f43176c67b5cff74c709228210f8267d1fa5a5ecf504"
     }
   }
 }

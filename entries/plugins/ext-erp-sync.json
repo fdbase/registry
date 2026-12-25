@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-erp-sync",
   "slug": "ext-erp-sync",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -32,24 +32,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-erp-sync-0.11.0-linux-amd64.fdbpkg",
-        "sha256": "ccfbc9c36c7c1c521920b651710834b4cbc528d932e3c4da02d220b8214c9b3d",
-        "sizeBytes": 4125854
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-erp-sync-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "b2376d6c2456f01cadd72c65da3e84db75551d322301818631be29486393eabb",
+        "sizeBytes": 4125875
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-erp-sync-0.11.0-linux-arm64.fdbpkg",
-        "sha256": "e7056d23e854d0f53d327b3e745a33995b2899819b9b9bde78f7b93fa4f0f123",
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-erp-sync-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "d27bb828bdb572dad033f582e777aa2c9bacc333ddf083e32c0eb0d21772d407",
         "sizeBytes": 3723843
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-erp-sync-0.11.0-darwin-arm64.fdbpkg",
-        "sha256": "db63d45ad87bc54914c8f899ce72df4b7d05273ba31099d511230315d46ea751",
-        "sizeBytes": 3892376
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-erp-sync-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "18a4aac3c2ebeefcb59eaa11eee66ce1fb4dc7b44b9fe50586ca3738ca99cc75",
+        "sizeBytes": 3892373
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-erp-sync:0.11.0",
-      "digest": "sha256:745afbe69ae637f7eb52d0dbea26b178a677bde191b6ba38255be20c27bb3162"
+      "image": "ghcr.io/fdbase/ext-erp-sync:0.12.0",
+      "digest": "sha256:f29e10b69c8f11088c28039585caddb27995d6f2cb0a3b0ea9fe21c7c29c8101"
     }
   }
 }

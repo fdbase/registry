@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.ext-webhook-ingest",
   "slug": "ext-webhook-ingest",
-  "version": "0.10.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "audio_bridge",
   "license": "Apache-2.0",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.10.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "db38309302449c55fda64f6e7c64627a19c5202cb6d3a8120c1976a9e7254d95",
+        "sizeBytes": 3231457
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.10.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "4dc8ba6f95cbfdd949502d62f65ac2e9cfc4b36effda78b57cb5cf3a61d82d42",
+        "sizeBytes": 2911127
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.10.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "bb2128aaee35ded48745da45c209608517d2b462096da6731ebb7070a549be96",
+        "sizeBytes": 3019355
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-webhook-ingest:0.10.0",
-      "digest": null
+      "image": "ghcr.io/fdbase/ext-webhook-ingest:0.12.0",
+      "digest": "sha256:3bd02c89fca0d272e0331fb0e4bdbdd3772a5bf1d18e2a8c0f143caebe614cce"
     }
   }
 }

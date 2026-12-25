@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.channel-feishu",
+  "slug": "channel-feishu",
+  "version": "0.12.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "channel",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Feishu / Lark",
+    "zh-CN": "飞书"
+  },
+  "description": {
+    "en": "Chat with FDBase AI, send interactive approval cards, and receive button callbacks inside Feishu and Lark.",
+    "zh-CN": "在飞书与 Lark 中直接向 AI 提问、发送交互审批卡片并回传审批按钮动作。"
+  },
+  "egressDomains": [
+    "open.feishu.cn",
+    "open.larksuite.com"
+  ],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-feishu-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "91670d2b203e9a6252be2bcdae7b3f21eca0cf5d26affeb9e0b5e4762efb7cb1",
+        "sizeBytes": 3130196
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-feishu-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "9d6dd3cc10e4672f96fd4792d929ed511324f0eddb0887ea9aba2d873792250f",
+        "sizeBytes": 2821440
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-feishu-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "47e20a255fb621b88cd95b9dadfcdfb3990db73d8b26f55c5a8029d9ff8fc1d5",
+        "sizeBytes": 2914163
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/channel-feishu:0.12.0",
+      "digest": "sha256:5ee2eb13d5ab5f7c52e0004afcb5f233602b3d32eec6c5d1940ddda78a54047d"
+    }
+  }
+}

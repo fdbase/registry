@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-atomic-handover",
   "slug": "ext-atomic-handover",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-atomic-handover-0.11.0-linux-amd64.fdbpkg",
-        "sha256": "fa3d4b0a71a1513873897cf70f6cb02be30f27f3af664e262ec2babe6a0d1aaa",
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-atomic-handover-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "c3eeed9a643160ada05305d19b67d7bb7f8db9d1d8b582c9c927e117d1f62829",
         "sizeBytes": 4119899
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-atomic-handover-0.11.0-linux-arm64.fdbpkg",
-        "sha256": "63fa3698e812c7d7e4c44b37afc945841b623c277b77ec26dfb47507a49a39ec",
-        "sizeBytes": 3718649
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-atomic-handover-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "70eb05c8ab0484c7a17eaffc16ea10d9df2497a37a01a88e7b4022849481ad76",
+        "sizeBytes": 3718653
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-atomic-handover-0.11.0-darwin-arm64.fdbpkg",
-        "sha256": "26679e813f6bef7ac308ac701c859b74c40454bf35bd70c2403b8899e5d2b82b",
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-atomic-handover-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "282a5e27b3365aea64505db5967a089b90612e0fb5365115bb08d86fc85e90f8",
         "sizeBytes": 3885261
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-atomic-handover:0.11.0",
-      "digest": "sha256:c31910b54d946e7f262c17a1c8e1f45a0955c7b41a86bbedce319560543fd0f7"
+      "image": "ghcr.io/fdbase/ext-atomic-handover:0.12.0",
+      "digest": "sha256:6d82109f2912565504c7ddab56fc1a03e33bb43150383b42412ffd6557d12dae"
     }
   }
 }

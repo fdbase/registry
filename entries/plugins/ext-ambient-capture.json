@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-ambient-capture",
   "slug": "ext-ambient-capture",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ambient-capture-0.11.0-linux-amd64.fdbpkg",
-        "sha256": "546e634e839de5139d89612a4119741c50ccb9357025ba44c39b3a5bee869781",
-        "sizeBytes": 4166895
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ambient-capture-0.12.0-linux-amd64.fdbpkg",
+        "sha256": "8a3030dd0e52b4643383cb7d509f6b781515e4e79e3b56b3ac7c479e866fbe79",
+        "sizeBytes": 4166899
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ambient-capture-0.11.0-linux-arm64.fdbpkg",
-        "sha256": "b7b318645366e1870a8f4d5a8089e496c1a729a0169d90a9ea2356f329b22c9d",
-        "sizeBytes": 3766525
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ambient-capture-0.12.0-linux-arm64.fdbpkg",
+        "sha256": "73f97f3239c8997454c1dce17c9f7a58a2624dbdf7aefd7009a30b7bd2907e4d",
+        "sizeBytes": 3766508
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ambient-capture-0.11.0-darwin-arm64.fdbpkg",
-        "sha256": "ddede5d49494cbf0580a48ed9446a409c6b132896a9cc3384a12599f3b7eea24",
-        "sizeBytes": 3934599
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ambient-capture-0.12.0-darwin-arm64.fdbpkg",
+        "sha256": "5a7c2917bbb9ab9cb30fdd1d449e82d27e0901a4a840b33aa59c79b67de30e2b",
+        "sizeBytes": 3934607
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-ambient-capture:0.11.0",
-      "digest": "sha256:706524525eb105b85c7c0399b31a1ca2b23a145fa37acd617c0ed6315c592b23"
+      "image": "ghcr.io/fdbase/ext-ambient-capture:0.12.0",
+      "digest": "sha256:64b947096707e1892d4065f691eeb3123f508466f271c86014d9086032e9a070"
     }
   }
 }
