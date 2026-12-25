@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-js-connectors",
+  "slug": "ext-js-connectors",
+  "version": "0.1.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier3",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "connector",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop"
+  ],
+  "name": {
+    "en": "JS Connectors Runtime (Activepieces & Community Shim)",
+    "zh-CN": "JS 连接器运行时（Activepieces 与社区垫片）"
+  },
+  "description": {
+    "en": "Isolated Tier D Node 22 runtime hosting pure-MIT Activepieces pieces and a 100% clean-room Apache-2.0 shim for MIT/Apache-2.0 community n8n-nodes-* packages over FDBase ext/wire v2 with SPDX transitive license gating, UID 10002 isolation, and netsec SSRF enforcement.",
+    "zh-CN": "隔离的 Tier D Node 22 连接器运行时，通过 FDBase ext/wire v2 同时承载纯 MIT Activepieces Pieces 与 100% 干净室自研的 MIT/Apache-2.0 社区 n8n-nodes-* 垫片，内置全依赖树 SPDX 许可门禁、UID 10002 隔离与 netsec SSRF 出站防护。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-js-connectors:0.1.0",
+      "digest": null
+    }
+  }
+}

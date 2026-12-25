@@ -74,12 +74,12 @@ class BuildIndexTest(unittest.TestCase):
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertEqual(doc1["counts"]["plugins"], 38)
+        self.assertEqual(doc1["counts"]["plugins"], 40)
         self.assertEqual(doc1["counts"]["templates"], 6)
         self.assertEqual(doc1["counts"]["themes"], 3)
         self.assertEqual(doc1["counts"]["presets"], 4)
-        self.assertEqual(doc1["counts"]["total"], 47)
-        self.assertEqual(doc1["counts"]["published"], 43)
+        self.assertEqual(doc1["counts"]["total"], 49)
+        self.assertEqual(doc1["counts"]["published"], 44)
         plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
         plugin_slugs = set(plugin_by_slug.keys())
         self.assertTrue(
@@ -107,8 +107,18 @@ class BuildIndexTest(unittest.TestCase):
                 "ext-doc",
                 "ext-whiteboard",
                 "ext-sheet",
+                "ext-dify-runtime",
+                "ext-js-connectors",
             }.issubset(plugin_slugs)
         )
+        self.assertEqual(plugin_by_slug["ext-dify-runtime"]["tier"], "tier3")
+        self.assertEqual(plugin_by_slug["ext-dify-runtime"]["version"], "0.12.0")
+        self.assertEqual(plugin_by_slug["ext-dify-runtime"]["status"], "published")
+        self.assertEqual(plugin_by_slug["ext-dify-runtime"]["category"], "tool")
+        self.assertTrue(plugin_by_slug["ext-dify-runtime"]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        self.assertEqual(plugin_by_slug["ext-js-connectors"]["tier"], "tier3")
+        self.assertEqual(plugin_by_slug["ext-js-connectors"]["status"], "upcoming")
+        self.assertEqual(plugin_by_slug["ext-js-connectors"]["category"], "connector")
         self.assertEqual(plugin_by_slug["ext-local-asr"]["category"], "asr")
         self.assertEqual(plugin_by_slug["ext-local-asr"]["id"], "fdbase.ext-local-asr")
         self.assertEqual(plugin_by_slug["ext-webhook-ingest"]["category"], "audio_bridge")

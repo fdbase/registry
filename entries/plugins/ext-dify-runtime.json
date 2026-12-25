@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-dify-runtime",
+  "slug": "ext-dify-runtime",
+  "version": "0.12.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier3",
+  "status": "published",
+  "certification": "gold",
+  "category": "tool",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop"
+  ],
+  "name": {
+    "en": "Dify Plugin Runtime",
+    "zh-CN": "Dify 插件运行时"
+  },
+  "description": {
+    "en": "Isolated Tier D Python 3.12 runtime for executing .difypkg tool, trigger, and datasource packages over FDBase ext/wire v2 with UID 10002 isolation, LRU idle hibernation, and netsec egress enforcement.",
+    "zh-CN": "隔离的 Tier D Python 3.12 运行时，通过 FDBase ext/wire v2 执行 .difypkg 工具、触发器与数据源插件，支持 UID 10002 隔离、LRU 空闲休眠与 netsec 出站代理管控。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-dify-runtime:0.12.0",
+      "digest": "sha256:f9a250b1ee4f315c0cb740237f7802d283d8549a26567d58be6018ff60fb2bcc"
+    }
+  }
+}
