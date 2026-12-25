@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-slides",
+  "slug": "ext-slides",
+  "version": "0.1.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "upcoming",
+  "certification": "gold",
+  "category": "office",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "AI Slides Deck",
+    "zh-CN": "AI 声明式演示文稿"
+  },
+  "description": {
+    "en": "AI-native declarative card-flow presentation engine with bidirectional Markdown sync, fullscreen Presenter mode, pure-Go editable .pptx export, and zero-WebView mobile Tone IR.",
+    "zh-CN": "AI 原生声明式卡片流演示文稿引擎：支持 9 种语义版式、Markdown 双向同步、全屏放映模式、纯 Go 可编辑 .pptx 导出与移动端零 WebView Tone IR 渲染。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-slides/v0.1.0/ext-slides-0.1.0-linux-amd64.fdbpkg",
+        "sha256": "04d1f090e719d55eed9d56ed1cf30c79e364b70f4d09cff5d780d1465dadb469",
+        "sizeBytes": 3544041
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-slides/v0.1.0/ext-slides-0.1.0-linux-arm64.fdbpkg",
+        "sha256": "55caf6a07b62ec537e3a87b25ca3b06761086b56a45694a97e14a69e1ef059b0",
+        "sizeBytes": 3184739
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/ext-slides/v0.1.0/ext-slides-0.1.0-darwin-arm64.fdbpkg",
+        "sha256": "5f6e190870f4887d9949b666f15dc5bfd360af9a6c994c72971e079f2d7e9896",
+        "sizeBytes": 3307990
+      }
+    }
+  }
+}
