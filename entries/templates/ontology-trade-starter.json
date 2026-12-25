@@ -26,7 +26,7 @@
   "requiresPlugins": [],
   "artifacts": {
     "fdbpkg": {
-      "url": "https://github.com/fdbase/templates/releases/download/v0.8.1/ontology-trade-starter-1.1.1.fdbpkg",
+      "url": "https://github.com/fdbase/templates/releases/download/v0.9.0/ontology-trade-starter-1.1.1.fdbpkg",
       "sha256": "8c5550b14e984fe64cbe0d0029f1542659bc1fe2341f6671914cab87129e86dd",
       "sizeBytes": 8143,
       "maxSizeBytes": 16777216

@@ -3,10 +3,10 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-feishu-project",
   "slug": "ext-conn-feishu-project",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
-  "status": "upcoming",
+  "status": "published",
   "certification": "gold",
   "category": "connector",
   "license": "Apache-2.0",
@@ -32,24 +32,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-feishu-project-0.10.0-linux-amd64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-project-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "ef337349275f594fbc8080aafd26e2c227d3b0f283801f03e87ef3f53a22d1c0",
+        "sizeBytes": 2996731
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-feishu-project-0.10.0-linux-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-project-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "2d6f328b5ea4912a9d8e43b58b5129d4ba5e56b8af03798849ebe1c20a70cac9",
+        "sizeBytes": 2700626
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.0/ext-conn-feishu-project-0.10.0-darwin-arm64.fdbpkg",
-        "sha256": null,
-        "sizeBytes": null
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-project-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "9ea6e447d20e7d27e0b911dd1c5fb2560d2f2e4e6b3f7cf067ca39a011e2c566",
+        "sizeBytes": 2790427
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-feishu-project:0.10.0",
-      "digest": null
+      "image": "ghcr.io/fdbase/ext-conn-feishu-project:0.10.1",
+      "digest": "sha256:d1c26025723989f15d05f95548c66521bf45874505b83b0319bd673b7bc81f00"
     }
   }
 }

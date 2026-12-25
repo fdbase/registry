@@ -26,7 +26,7 @@
   "requiresPlugins": [],
   "artifacts": {
     "fdbpkg": {
-      "url": "https://github.com/fdbase/templates/releases/download/v0.8.1/trade-quote-starter-0.3.1.fdbpkg",
+      "url": "https://github.com/fdbase/templates/releases/download/v0.9.0/trade-quote-starter-0.3.1.fdbpkg",
       "sha256": "a8cae635880d9244cf1013f567b9f1458573c7e86a9115c19d76f172a0217845",
       "sizeBytes": 6686,
       "maxSizeBytes": 16777216

@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-slack",
   "slug": "channel-slack",
-  "version": "0.9.0",
+  "version": "0.10.1",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -34,24 +34,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-slack-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "cb4e0823ae5e2f03bb112afc71f9fd41e10335ff677067e11c1eced58af8dbc3",
-        "sizeBytes": 3162067
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-slack-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "aaa29bd7fcf7256dffbe3e5363298e94a7050d90ec37871e6ea4ba96909116d0",
+        "sizeBytes": 3165481
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-slack-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "ff574c31f4e5d53e4b88261178fe51716d610d8922bbada3432323ab0debf87f",
-        "sizeBytes": 2852183
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-slack-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "071b5291eb9d5e03c0552de6293677ee9571c8a8543d487d56db7a1b96aa743e",
+        "sizeBytes": 2856620
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-slack-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "3cae113aeedd00fa820f6e59ae4f7daf8c74bf4e8713cc86b46f5ddc428711f2",
-        "sizeBytes": 2951039
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-slack-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "dc92330ff74b55ddbd40679fbb1885ed1f371eeb0ee9202e6a124577164e10cb",
+        "sizeBytes": 2953716
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
-      "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
+      "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
+      "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
     }
   }
 }

@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-confluence",
   "slug": "ext-conn-confluence",
-  "version": "0.9.0",
+  "version": "0.10.1",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-confluence-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "c816796c3368befab2c38a83e326d1802bd902352183c892d403b3b2f7699deb",
-        "sizeBytes": 2970566
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-confluence-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "496f7002bec537ee08f5c0f4914dde8a24cdc73d07274d1279fb91c125bb2037",
+        "sizeBytes": 2989612
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-confluence-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "c9ba6b078d6b6f46aa4d83c651a9484a6bff92edf975a6622701585b79a540ea",
-        "sizeBytes": 2679609
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-confluence-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "fde4e28291a24bcd73cd99269296b62cc68297bbcb795b98f8c03fc98e00855f",
+        "sizeBytes": 2695393
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-confluence-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "bbffd9737a774a56ba0f374d98c5556cc8afc26785eb3ed9e2c9451dae65936e",
-        "sizeBytes": 2768599
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-confluence-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "c5eb6d333133cff14ed57d0683909119bf186819a2a527e67ecbeda5d18e3763",
+        "sizeBytes": 2785711
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-confluence:0.9.0",
-      "digest": "sha256:55737eff7cfb3dbd3a3e494486dc5c33773587fe2e530daad9b9f08d04f891db"
+      "image": "ghcr.io/fdbase/ext-conn-confluence:0.10.1",
+      "digest": "sha256:1e5a2a7f1f872c88507ed432a4213eb6c5884bc619035256c6d3d64a915b8ccc"
     }
   }
 }

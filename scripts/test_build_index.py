@@ -78,7 +78,7 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(doc1["counts"]["templates"], 4)
         self.assertEqual(doc1["counts"]["themes"], 3)
         self.assertEqual(doc1["counts"]["total"], 28)
-        self.assertEqual(doc1["counts"]["published"], 22)
+        self.assertEqual(doc1["counts"]["published"], 28)
         plugin_slugs = {p["slug"] for p in doc1["plugins"]}
         self.assertTrue(
             {

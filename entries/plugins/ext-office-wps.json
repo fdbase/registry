@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-office-wps",
   "slug": "ext-office-wps",
-  "version": "0.9.0",
+  "version": "0.10.1",
   "minHostVersion": "0.9.0",
   "tier": "tier2",
   "status": "published",
@@ -30,24 +30,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wps-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "81503a9d3a1a76268657d9bf6deb2a5da36005f9299ce1d49e9c4c7d6d6e1f8c",
-        "sizeBytes": 3136376
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wps-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "625730c13d2598e217cd0bf4ee39b469b53e11afeb51f811f9afd283177fc343",
+        "sizeBytes": 3156249
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wps-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "9dba43357c7eb46438d3b7cf7f8be256a03cd81a03bccfaa7145b865e77ea649",
-        "sizeBytes": 2828462
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wps-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "85f822f7bd3ccf91f814553c3b772223a45fd1e5e0be882e998ab7b9de021aaf",
+        "sizeBytes": 2845391
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wps-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "87bb8862a8409d6f4100d412b617d960e07f8e3bf828a560d033bb4fb92c7987",
-        "sizeBytes": 2924802
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wps-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "cc037f877163cd7377e7b7e6547177a7e0e64b40e7dd8854f17dd7d24b862ceb",
+        "sizeBytes": 2940893
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-office-wps:0.9.0",
-      "digest": "sha256:ab2f8df323e699eb2b36b38ef4c35e5966c58d3902b603af3234e6bb87d524d8"
+      "image": "ghcr.io/fdbase/ext-office-wps:0.10.1",
+      "digest": "sha256:3a4087c51b9a315ab05589ccb334207252f2a1c2b567c9d1e64b1bf9eb39dbf9"
     }
   }
 }

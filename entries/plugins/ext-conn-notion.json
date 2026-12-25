@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-conn-notion",
   "slug": "ext-conn-notion",
-  "version": "0.9.0",
+  "version": "0.10.1",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -31,24 +31,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-notion-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "0970bab080a2bce7b2387601fddc166aef1d50e02ba2a550d6be42eebaab8eaa",
-        "sizeBytes": 2954614
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-notion-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "31f2af182dd5ab24c5f45ac359a24e5357b1200985738d73bc0543efff7c4db3",
+        "sizeBytes": 2971883
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-notion-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "d28b751936fc3430eb9b9073cb42e837b7ad97147335dda8a9b0f90109b798c5",
-        "sizeBytes": 2660853
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-notion-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "6541a7c1e675ecbb2b2fedd599ceee8ca462dfce98152e39ea49b03f539b4a59",
+        "sizeBytes": 2677411
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-notion-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "3ba062049053d73ab3f630857e9366cfd2fb3f224aa5e3e718008bab218d728f",
-        "sizeBytes": 2748056
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-notion-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "d13b741fc5902fbfb1c40a73e3e75577607bb3c74549ff327e53afb2aeaa7484",
+        "sizeBytes": 2765022
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-conn-notion:0.9.0",
-      "digest": "sha256:3d873c5fc9564724ee32f4ad18d5f61a8cb446838c0c37cf5b7bfd6f31e15128"
+      "image": "ghcr.io/fdbase/ext-conn-notion:0.10.1",
+      "digest": "sha256:2f86d53d713ad0f6b3703580e3d64522c6335a12fe3af49ef241c57cc38b049e"
     }
   }
 }

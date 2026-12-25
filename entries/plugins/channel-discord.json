@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.channel-discord",
   "slug": "channel-discord",
-  "version": "0.9.0",
+  "version": "0.10.1",
   "minHostVersion": "0.8.0",
   "tier": "tier2",
   "status": "published",
@@ -32,24 +32,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-discord-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "21cd49b4eccab10c3543a2351e3ef7053409d04b3810d6fc63742b2d2e2179d4",
-        "sizeBytes": 3162146
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-discord-0.10.1-linux-amd64.fdbpkg",
+        "sha256": "2b04f61f76c77b3ecd9235404fb32e80f614a28b6405b0da635fb7cf75602a75",
+        "sizeBytes": 3165540
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-discord-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "6f6a3eef0f16596008d908ed449f57a121d677bd807ec7ffee1c9ca5b8031cb3",
-        "sizeBytes": 2852244
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-discord-0.10.1-linux-arm64.fdbpkg",
+        "sha256": "d6ad03912696af488ed1f736b4567b0b824f14e2fbd2c172e155e1c55a231098",
+        "sizeBytes": 2856765
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-discord-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "20172889f22bb5add11bcb1d551d494fb8fa19eb4280b8332fc310fa1b613e0f",
-        "sizeBytes": 2951079
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-discord-0.10.1-darwin-arm64.fdbpkg",
+        "sha256": "6fb35b18908932d4b538ee077443a2b9b8eeaccfdece6bad40f8749c28444623",
+        "sizeBytes": 2953814
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
-      "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
+      "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
+      "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
     }
   }
 }
