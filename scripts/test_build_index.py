@@ -75,9 +75,9 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
         self.assertEqual(doc1["counts"]["plugins"], 34)
-        self.assertEqual(doc1["counts"]["templates"], 5)
+        self.assertEqual(doc1["counts"]["templates"], 6)
         self.assertEqual(doc1["counts"]["themes"], 3)
-        self.assertEqual(doc1["counts"]["total"], 42)
+        self.assertEqual(doc1["counts"]["total"], 43)
         self.assertEqual(doc1["counts"]["published"], 39)
         plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
         plugin_slugs = set(plugin_by_slug.keys())
@@ -116,6 +116,16 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(tmpl_by_slug["card-omi-ble-opus"]["tier"], "tier1")
         self.assertEqual(tmpl_by_slug["card-omi-ble-opus"]["requiresPlugins"], [])
         self.assertLessEqual(tmpl_by_slug["card-omi-ble-opus"]["artifacts"]["fdbpkg"]["maxSizeBytes"], 16 * 1024)
+        self.assertIn("meeting-ontology-pack", tmpl_by_slug)
+        self.assertEqual(tmpl_by_slug["meeting-ontology-pack"]["id"], "fdbase.meeting-ontology-pack")
+        self.assertEqual(tmpl_by_slug["meeting-ontology-pack"]["version"], "1.0.0")
+        self.assertEqual(tmpl_by_slug["meeting-ontology-pack"]["tier"], "tier1")
+        self.assertEqual(tmpl_by_slug["meeting-ontology-pack"]["certification"], "gold")
+        self.assertEqual(tmpl_by_slug["meeting-ontology-pack"]["requiresPlugins"], [])
+        self.assertLessEqual(
+            tmpl_by_slug["meeting-ontology-pack"]["artifacts"]["fdbpkg"]["maxSizeBytes"],
+            build_index.MAX_TIER1_BYTES,
+        )
 
     def test_02_rejects_duplicate_slug_across_species(self) -> None:
         with tempfile.TemporaryDirectory() as td:
