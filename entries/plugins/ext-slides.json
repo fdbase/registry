@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-slides",
   "slug": "ext-slides",
-  "version": "0.12.0",
+  "version": "0.16.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-slides-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "90475cb94cdef6f8485b0a721697d2e876fd6b44555b08b83f0e8c8d0e4d9a7f",
-        "sizeBytes": 3236724
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-slides-0.16.0-linux-amd64.fdbpkg",
+        "sha256": "4b33e9326bc5c92f4effd360da78b12f8b2385262e782f4e455eec99b7ff881f",
+        "sizeBytes": 3257968
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-slides-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "a3177a8777ce2fd9e5ee7545a203b4389e4b4c6da886b9e80194b393949d64a1",
-        "sizeBytes": 2918592
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-slides-0.16.0-linux-arm64.fdbpkg",
+        "sha256": "fe3692fce18738ed7151325c68d9b639dde76f4e8af55dca6e11f85b2c0c99d0",
+        "sizeBytes": 2938217
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-slides-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "5f2769c1af9d67b3b6e2d5a4ab6790809201cbf951ca09ffc1eb80741e69b6a9",
-        "sizeBytes": 3016305
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-slides-0.16.0-darwin-arm64.fdbpkg",
+        "sha256": "6be97495bbdf3706c200909066a4290612954dd4e772bf001bc3ff5b364dabe3",
+        "sizeBytes": 3036161
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-slides:0.12.0",
-      "digest": "sha256:aea724bb71d94e82447e6a4884fee1b67d84672facdfe3931c34330f791c3fa6"
+      "image": "ghcr.io/fdbase/ext-slides:0.16.0",
+      "digest": "sha256:89c1b4ec706a2657ca17da5ee9af5d4061e64a70181648c69efd7c25058a1019"
     }
   }
 }

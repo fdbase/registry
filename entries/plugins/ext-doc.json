@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-doc",
   "slug": "ext-doc",
-  "version": "0.12.1",
+  "version": "0.16.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.12.1/ext-doc-0.12.1-linux-amd64.fdbpkg",
-        "sha256": "ffe2576e30b53ede71954b928fbac3a2c6851ec24f3ac4083354f7ae68b61e52",
-        "sizeBytes": 3315233
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-doc-0.16.0-linux-amd64.fdbpkg",
+        "sha256": "8da3de1e5bbba456121c82635588fa895151788b4fbb3d57475836629a2401b2",
+        "sizeBytes": 3348619
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.12.1/ext-doc-0.12.1-linux-arm64.fdbpkg",
-        "sha256": "a1e0137731ccdb71087943c2b6248a5104286d802d5379d910828b10d414f3c0",
-        "sizeBytes": 2986823
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-doc-0.16.0-linux-arm64.fdbpkg",
+        "sha256": "cd631ca27bba26bc7cbe8300d3caf52cb1ea9ef04793de6836d59508c59a6276",
+        "sizeBytes": 3021990
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.12.1/ext-doc-0.12.1-darwin-arm64.fdbpkg",
-        "sha256": "1bca938728ccc23f87bd16a6d7bd7b91526bc0a96604a358aac900ae3bbf5844",
-        "sizeBytes": 3088076
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-doc-0.16.0-darwin-arm64.fdbpkg",
+        "sha256": "b3c149f2ac2d183ba932090130935a945c7994f8b10b648f13e0c423d8f68e67",
+        "sizeBytes": 3120991
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-doc:0.12.1",
-      "digest": "sha256:504ee8da4991c63dcb3210f014f3e89d1640795a7ae8aba682f74401c8551ce3"
+      "image": "ghcr.io/fdbase/ext-doc:0.16.0",
+      "digest": "sha256:9ccebb97be45550e9596e5379431ecf59fa444a06b6abc0a76b60f3cd75f5dd6"
     }
   }
 }
