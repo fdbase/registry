@@ -27,25 +27,127 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Run hygiene checks, unit tests & build deterministic dist/index.json
+      - name: Run hygiene checks & unit tests
         run: |
           set -euo pipefail
           python3 scripts/check-registry-hygiene.py
           python3 -m unittest discover -s scripts -p "test_*.py" -v
-          mkdir -p dist
-          PREV_ARGS=()
-          if curl -fsSL --max-time 15 "https://fdbase.com/registry/index.json" -o dist/prev-index.json; then
-            if python3 -c "import json; json.load(open('dist/prev-index.json', encoding='utf-8'))" 2>/dev/null; then
-              PREV_ARGS=(--prev-index dist/prev-index.json)
-            else
-              rm -f dist/prev-index.json
-            fi
-          else
-            rm -f dist/prev-index.json
+
+      - name: Fetch previous registry state from R2 (fail-closed) & build dist/index.json
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_REGISTRY_BUCKET || 'fdbase-releases' }}
+        run: |
+          set -euo pipefail
+          IS_DRY_RUN="false"
+          if [[ "${EVENT_NAME}" == "workflow_dispatch" && "${INPUT_DRY_RUN}" == "true" ]]; then
+            IS_DRY_RUN="true"
           fi
+
+          mkdir -p dist
+          rm -f dist/prev-index.json
+          PREV_ARGS=()
+
+          if [[ "${IS_DRY_RUN}" == "true" ]]; then
+            echo "DRY-RUN: skipping R2 previous-index fetch under explicit dry_run=true."
+          else
+            HAS_S3=false
+            HAS_WRANGLER=false
+            if [[ -n "${R2_ACCOUNT_ID}" && -n "${R2_ACCESS_KEY_ID}" && -n "${R2_SECRET_ACCESS_KEY}" ]]; then
+              HAS_S3=true
+            elif [[ -n "${CLOUDFLARE_API_TOKEN}" && -n "${CLOUDFLARE_ACCOUNT_ID}" ]]; then
+              HAS_WRANGLER=true
+            fi
+            if [[ "${HAS_S3}" != "true" && "${HAS_WRANGLER}" != "true" ]]; then
+              echo "ERROR: Cloudflare R2 credentials are required for non-dry-run publish (fail-closed)." >&2
+              exit 1
+            fi
+
+            FETCHED_KEY=""
+            for CANDIDATE_KEY in "registry/latest.json" "registry/index.json"; do
+              ERR_FILE="$(mktemp)"
+              rm -f dist/prev-index.json
+              if [[ "${HAS_S3}" == "true" ]]; then
+                export AWS_ACCESS_KEY_ID="${R2_ACCESS_KEY_ID}"
+                export AWS_SECRET_ACCESS_KEY="${R2_SECRET_ACCESS_KEY}"
+                export AWS_DEFAULT_REGION="auto"
+                ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+                if aws s3api get-object \
+                  --bucket "${R2_BUCKET}" \
+                  --key "${CANDIDATE_KEY}" \
+                  --endpoint-url "${ENDPOINT}" \
+                  dist/prev-index.json >/dev/null 2>"${ERR_FILE}"; then
+                  FETCHED_KEY="${CANDIDATE_KEY}"
+                  rm -f "${ERR_FILE}"
+                  break
+                fi
+                ERR_TEXT="$(cat "${ERR_FILE}")"
+                rm -f "${ERR_FILE}" dist/prev-index.json
+                if grep -Eiq '(NoSuchKey|\(404\)|404 Not Found|Not Found)' <<<"${ERR_TEXT}"; then
+                  echo "INFO: s3://${R2_BUCKET}/${CANDIDATE_KEY} returned explicit 404/NoSuchKey."
+                  continue
+                fi
+                echo "ERROR: fail-closed abort fetching s3://${R2_BUCKET}/${CANDIDATE_KEY} from R2:" >&2
+                echo "${ERR_TEXT}" >&2
+                exit 1
+              else
+                if npx --yes wrangler@4.120.0 r2 object get "${R2_BUCKET}/${CANDIDATE_KEY}" \
+                  --file dist/prev-index.json \
+                  --remote >/dev/null 2>"${ERR_FILE}"; then
+                  FETCHED_KEY="${CANDIDATE_KEY}"
+                  rm -f "${ERR_FILE}"
+                  break
+                fi
+                ERR_TEXT="$(cat "${ERR_FILE}")"
+                rm -f "${ERR_FILE}" dist/prev-index.json
+                if grep -Eiq '(The specified key does not exist|NoSuchKey|404|Not Found|object .* not found)' <<<"${ERR_TEXT}"; then
+                  echo "INFO: R2 object ${R2_BUCKET}/${CANDIDATE_KEY} returned explicit 404/NoSuchKey."
+                  continue
+                fi
+                echo "ERROR: fail-closed abort fetching ${R2_BUCKET}/${CANDIDATE_KEY} via Wrangler R2:" >&2
+                echo "${ERR_TEXT}" >&2
+                exit 1
+              fi
+            done
+
+            if [[ -n "${FETCHED_KEY}" ]]; then
+              python3 - "${FETCHED_KEY}" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          key = sys.argv[1]
+          path = Path("dist/prev-index.json")
+          try:
+              data = json.loads(path.read_text(encoding="utf-8"))
+          except Exception as exc:
+              print(f"ERROR: fetched {key} is not valid JSON (fail-closed): {exc}", file=sys.stderr)
+              raise SystemExit(1)
+          if not isinstance(data, dict):
+              print(f"ERROR: fetched {key} top-level JSON must be an object (fail-closed)", file=sys.stderr)
+              raise SystemExit(1)
+          if "seq" in data:
+              seq = data["seq"]
+              if not isinstance(seq, int) or isinstance(seq, bool) or seq < 1:
+                  print(f"ERROR: fetched {key} has invalid seq={seq!r} (fail-closed)", file=sys.stderr)
+                  raise SystemExit(1)
+          print(f"PREV_INDEX_OK: fetched {key} (seq={data.get('seq', 0)})")
+          PY
+              PREV_ARGS=(--prev-index dist/prev-index.json --bump-seq)
+            else
+              echo "INFO: neither registry/latest.json nor registry/index.json exists in R2 (explicit 404/NoSuchKey); bootstrapping seq=1."
+            fi
+          fi
+
           python3 scripts/build_index.py --check --out dist/index.json "${PREV_ARGS[@]}"
 
-      - name: Sign dist/index.json, build atomic pointer & stage immutable snapshot (fail-closed unless explicit dry_run)
+      - name: Sign dist/index.json, build atomic pointer & stage byte-addressed immutable snapshot (fail-closed unless explicit dry_run)
         env:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
@@ -69,7 +171,7 @@ jobs:
 
           PREV_ARGS=()
           if [[ -f dist/prev-index.json ]]; then
-            PREV_ARGS=(--prev-index dist/prev-index.json)
+            PREV_ARGS=(--prev-index dist/prev-index.json --bump-seq)
           fi
 
           python3 scripts/build_index.py \
@@ -89,34 +191,52 @@ jobs:
             }
           fi
 
-          CONTENT_SHA256="$(python3 -c "import json; d=json.load(open('dist/index.json', encoding='utf-8')); print(d['contentSha256'])")"
-          if [[ ! "${CONTENT_SHA256}" =~ ^[0-9a-f]{64}$ ]]; then
-            echo "ERROR: invalid contentSha256 '${CONTENT_SHA256}' in dist/index.json" >&2
+          SNAPSHOT_SHA256="$(python3 -c "import hashlib, pathlib; print(hashlib.sha256(pathlib.Path('dist/index.json').read_bytes()).hexdigest())")"
+          if [[ ! "${SNAPSHOT_SHA256}" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "ERROR: invalid snapshotSha256 '${SNAPSHOT_SHA256}' for dist/index.json" >&2
             exit 1
           fi
-          mkdir -p "dist/snapshots/${CONTENT_SHA256}"
-          cp dist/index.json "dist/snapshots/${CONTENT_SHA256}/index.json"
-          cp dist/index.json.sig "dist/snapshots/${CONTENT_SHA256}/index.json.sig"
+          mkdir -p "dist/snapshots/${SNAPSHOT_SHA256}"
+          cp dist/index.json "dist/snapshots/${SNAPSHOT_SHA256}/index.json"
+          cp dist/index.json.sig "dist/snapshots/${SNAPSHOT_SHA256}/index.json.sig"
 
-          python3 - <<'PY'
+          python3 - "${SNAPSHOT_SHA256}" <<'PY'
           import json
-          from pathlib import Path
           import sys
+          from pathlib import Path
 
           sys.path.insert(0, "scripts")
           import build_index
 
+          expected_snapshot_sha = sys.argv[1]
           index_bytes = Path("dist/index.json").read_bytes()
           index_doc = json.loads(index_bytes.decode("utf-8"))
           pointer_doc = json.loads(Path("dist/latest.json").read_text(encoding="utf-8"))
           pub_pem = Path("dist/public.key").read_text(encoding="utf-8")
 
+          assert "snapshotUrl" not in index_doc, "index.json must not contain self-referential snapshotUrl"
           assert pointer_doc["contentSha256"] == index_doc["contentSha256"], "pointer contentSha256 mismatch"
-          assert pointer_doc["snapshotUrl"] == index_doc["snapshotUrl"], "pointer snapshotUrl mismatch"
+          assert pointer_doc["snapshotSha256"] == expected_snapshot_sha, "pointer snapshotSha256 mismatch"
+          assert pointer_doc["snapshotUrl"].endswith(f"/snapshots/{expected_snapshot_sha}/index.json"), (
+              "pointer snapshotUrl does not match byte-addressed snapshotSha256"
+          )
+          assert build_index.validate_pointer_document(pointer_doc, index_bytes) == [], (
+              "pointer validation failed"
+          )
           assert build_index.verify_bytes_ed25519(index_bytes, pointer_doc["signature"], pub_pem), (
               "inline pointer signature failed Ed25519 verification"
           )
-          print(f"POINTER_SIG_OK: seq={pointer_doc['seq']} snapshot={pointer_doc['snapshotUrl']}")
+          prev_path = Path("dist/prev-index.json")
+          if prev_path.is_file():
+              prev_doc = json.loads(prev_path.read_text(encoding="utf-8"))
+              prev_seq = prev_doc.get("seq", 0)
+              assert pointer_doc["seq"] == prev_seq + 1, (
+                  f"strict monotonic seq violation: expected {prev_seq + 1}, got {pointer_doc['seq']}"
+              )
+          print(
+              f"POINTER_SIG_OK: seq={pointer_doc['seq']} "
+              f"snapshotSha256={expected_snapshot_sha} snapshot={pointer_doc['snapshotUrl']}"
+          )
           PY
 
       - name: Sync immutable snapshot, atomic pointer & legacy feed to Cloudflare R2 (fail-closed unless explicit dry_run)
@@ -152,17 +272,22 @@ jobs:
             exit 1
           fi
 
-          CONTENT_SHA256="$(python3 -c "import json; d=json.load(open('dist/index.json', encoding='utf-8')); print(d['contentSha256'])")"
-          SNAP_INDEX="dist/snapshots/${CONTENT_SHA256}/index.json"
-          SNAP_SIG="dist/snapshots/${CONTENT_SHA256}/index.json.sig"
+          SNAPSHOT_SHA256="$(python3 -c "import hashlib, pathlib; print(hashlib.sha256(pathlib.Path('dist/index.json').read_bytes()).hexdigest())")"
+          POINTER_SHA256="$(python3 -c "import json; print(json.load(open('dist/latest.json', encoding='utf-8'))['snapshotSha256'])")"
+          if [[ "${SNAPSHOT_SHA256}" != "${POINTER_SHA256}" ]]; then
+            echo "ERROR: dist/index.json sha256 (${SNAPSHOT_SHA256}) != dist/latest.json snapshotSha256 (${POINTER_SHA256})" >&2
+            exit 1
+          fi
+          SNAP_INDEX="dist/snapshots/${SNAPSHOT_SHA256}/index.json"
+          SNAP_SIG="dist/snapshots/${SNAPSHOT_SHA256}/index.json.sig"
           if [[ ! -f dist/index.json.sig || ! -f dist/latest.json || ! -f dist/public.key || ! -f "${SNAP_INDEX}" || ! -f "${SNAP_SIG}" ]]; then
             echo "ERROR: refusing to publish incomplete or unsigned registry feed to R2" >&2
             exit 1
           fi
 
           # Publish order eliminates the index.json / index.json.sig cache-skew race:
-          # 1. Immutable content-addressed snapshot + signature (Cache-Control: immutable)
-          # 2. Atomic pointer registry/latest.json (snapshotUrl + inline Ed25519 signature)
+          # 1. Immutable byte-addressed snapshot + signature (Cache-Control: immutable)
+          # 2. Atomic pointer registry/latest.json (snapshotSha256 + snapshotUrl + inline Ed25519 signature)
           # 3. Backward-compatible legacy registry/index.json + registry/index.json.sig
           if [[ "${HAS_S3}" == "true" ]]; then
             export AWS_ACCESS_KEY_ID="${R2_ACCESS_KEY_ID}"
@@ -173,11 +298,11 @@ jobs:
               --endpoint-url "${ENDPOINT}" \
               --content-type "text/plain; charset=utf-8" \
               --cache-control "public, max-age=300, stale-while-revalidate=86400"
-            aws s3 cp "${SNAP_INDEX}" "s3://${R2_BUCKET}/registry/snapshots/${CONTENT_SHA256}/index.json" \
+            aws s3 cp "${SNAP_INDEX}" "s3://${R2_BUCKET}/registry/snapshots/${SNAPSHOT_SHA256}/index.json" \
               --endpoint-url "${ENDPOINT}" \
               --content-type "application/json; charset=utf-8" \
               --cache-control "public, max-age=31536000, immutable"
-            aws s3 cp "${SNAP_SIG}" "s3://${R2_BUCKET}/registry/snapshots/${CONTENT_SHA256}/index.json.sig" \
+            aws s3 cp "${SNAP_SIG}" "s3://${R2_BUCKET}/registry/snapshots/${SNAPSHOT_SHA256}/index.json.sig" \
               --endpoint-url "${ENDPOINT}" \
               --content-type "text/plain; charset=utf-8" \
               --cache-control "public, max-age=31536000, immutable"
@@ -193,19 +318,19 @@ jobs:
               --endpoint-url "${ENDPOINT}" \
               --content-type "text/plain; charset=utf-8" \
               --cache-control "public, max-age=60, stale-while-revalidate=300"
-            echo "PUBLISHED (S3 API): snapshot=${CONTENT_SHA256} + latest.json + legacy index.json/.sig + public.key"
+            echo "PUBLISHED (S3 API): snapshot=${SNAPSHOT_SHA256} + latest.json + legacy index.json/.sig + public.key"
           else
             npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/public.key" \
               --file dist/public.key \
               --content-type "text/plain; charset=utf-8" \
               --cache-control "public, max-age=300, stale-while-revalidate=86400" \
               --remote
-            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/snapshots/${CONTENT_SHA256}/index.json" \
+            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/snapshots/${SNAPSHOT_SHA256}/index.json" \
               --file "${SNAP_INDEX}" \
               --content-type "application/json; charset=utf-8" \
               --cache-control "public, max-age=31536000, immutable" \
               --remote
-            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/snapshots/${CONTENT_SHA256}/index.json.sig" \
+            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/snapshots/${SNAPSHOT_SHA256}/index.json.sig" \
               --file "${SNAP_SIG}" \
               --content-type "text/plain; charset=utf-8" \
               --cache-control "public, max-age=31536000, immutable" \
@@ -225,7 +350,7 @@ jobs:
               --content-type "text/plain; charset=utf-8" \
               --cache-control "public, max-age=60, stale-while-revalidate=300" \
               --remote
-            echo "PUBLISHED (Wrangler R2): snapshot=${CONTENT_SHA256} + latest.json + legacy index.json/.sig + public.key"
+            echo "PUBLISHED (Wrangler R2): snapshot=${SNAPSHOT_SHA256} + latest.json + legacy index.json/.sig + public.key"
           fi
 
       - name: Upload built registry artifacts

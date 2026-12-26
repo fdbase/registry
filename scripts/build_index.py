@@ -1192,17 +1192,60 @@ def _normalize_yanked_packages(yanked_packages: dict[str, str] | None) -> dict[s
     return dict(sorted(out.items()))
 
 
+def _load_prev_seq_doc(repo_root: Path, prev_index_path: Path | None) -> tuple[dict[str, Any] | None, int]:
+    """Load previous index/pointer document and return (doc, prev_seq). Fail-closed when prev_index_path is explicit."""
+    if prev_index_path is not None:
+        if not prev_index_path.is_file():
+            raise ValidationError([f"prevIndex ({prev_index_path}): file does not exist"])
+        candidate = prev_index_path
+    else:
+        candidate = repo_root / "dist" / "index.json"
+        if not candidate.is_file():
+            return None, 0
+
+    try:
+        prev_doc = json.loads(candidate.read_text(encoding="utf-8"))
+    except Exception as exc:
+        if prev_index_path is not None:
+            raise ValidationError([f"prevIndex ({candidate}): invalid JSON: {exc}"]) from exc
+        return None, 0
+
+    if not isinstance(prev_doc, dict):
+        if prev_index_path is not None:
+            raise ValidationError([f"prevIndex ({candidate}): top-level JSON must be an object"])
+        return None, 0
+
+    if "seq" not in prev_doc:
+        return prev_doc, 0
+
+    raw_prev_seq = prev_doc.get("seq")
+    if not _is_strict_int(raw_prev_seq) or raw_prev_seq < 1:
+        if prev_index_path is not None:
+            raise ValidationError([f"prevIndex ({candidate}): invalid seq {raw_prev_seq!r} (must be integer >= 1)"])
+        return prev_doc, 0
+    return prev_doc, raw_prev_seq
+
+
 def _resolve_seq(
     repo_root: Path,
     content_sha256: str,
     *,
+    generated_at: str = "",
+    expires_at: str = "",
+    source_revision: str = "",
     explicit_seq: int | None = None,
     prev_index_path: Path | None = None,
     bump_seq: bool = False,
 ) -> int:
+    prev_doc, prev_seq = _load_prev_seq_doc(repo_root, prev_index_path)
+
     if explicit_seq is not None:
         if not _is_strict_int(explicit_seq) or explicit_seq < 1:
             raise ValidationError([f"seq: must be a positive integer >= 1, got {explicit_seq!r}"])
+        if prev_index_path is not None and prev_seq >= 1 and explicit_seq <= prev_seq:
+            raise ValidationError(
+                [f"seq: explicit seq {explicit_seq} must be strictly greater than previous seq {prev_seq}"]
+            )
         return explicit_seq
 
     env_seq = os.environ.get("REGISTRY_INDEX_SEQ", "").strip()
@@ -1213,26 +1256,36 @@ def _resolve_seq(
             raise ValidationError([f"REGISTRY_INDEX_SEQ: must be a positive integer, got '{env_seq}'"]) from exc
         if parsed < 1:
             raise ValidationError([f"REGISTRY_INDEX_SEQ: must be >= 1, got {parsed}"])
+        if prev_index_path is not None and prev_seq >= 1 and parsed <= prev_seq:
+            raise ValidationError(
+                [f"REGISTRY_INDEX_SEQ: {parsed} must be strictly greater than previous seq {prev_seq}"]
+            )
         return parsed
 
-    candidate = prev_index_path if prev_index_path is not None else (repo_root / "dist" / "index.json")
-    if candidate.is_file():
-        try:
-            prev_doc = json.loads(candidate.read_text(encoding="utf-8"))
-        except Exception as exc:
-            if prev_index_path is not None:
-                raise ValidationError([f"prevIndex ({candidate}): invalid JSON: {exc}"]) from exc
-            return 1
-        if isinstance(prev_doc, dict):
-            raw_prev_seq = prev_doc.get("seq")
-            prev_seq = raw_prev_seq if _is_strict_int(raw_prev_seq) and raw_prev_seq >= 1 else 0
-            prev_sha = prev_doc.get("contentSha256")
-            if bump_seq:
-                return prev_seq + 1
-            if prev_sha == content_sha256 and prev_seq >= 1:
-                return prev_seq
+    if prev_doc is not None:
+        if bump_seq:
             return prev_seq + 1
+        prev_sha = prev_doc.get("contentSha256")
+        if prev_sha != content_sha256 or prev_seq < 1:
+            return prev_seq + 1
+        # Any change to signed payload metadata (generatedAt / expiresAt / sourceRevision)
+        # produces distinct signed bytes and MUST strictly increment seq.
+        prev_gen = prev_doc.get("generatedAt")
+        if isinstance(prev_gen, str) and generated_at and prev_gen != generated_at:
+            return prev_seq + 1
+        prev_exp = prev_doc.get("expiresAt")
+        if isinstance(prev_exp, str) and expires_at and prev_exp != expires_at:
+            return prev_seq + 1
+        prev_rev = prev_doc.get("sourceRevision")
+        if isinstance(prev_rev, str) and source_revision and prev_rev != source_revision:
+            return prev_seq + 1
+        return prev_seq
     return 1
+
+
+def compute_snapshot_sha256(payload: bytes) -> str:
+    """Compute the immutable snapshot address digest directly over serialized dist/index.json bytes."""
+    return hashlib.sha256(payload).hexdigest()
 
 
 def validate_index_document(doc: dict[str, Any]) -> list[str]:
@@ -1285,37 +1338,82 @@ def validate_index_document(doc: dict[str, Any]) -> list[str]:
             if not isinstance(reason, str) or not reason.strip():
                 errors.append(f"index.yankedPackages[{sha}]: reason must be a non-empty string")
 
-    snap_url = doc.get("snapshotUrl")
-    content_sha = doc.get("contentSha256")
-    if snap_url is not None:
-        _check_https_url(snap_url, "index.snapshotUrl", errors, strict_origins=False)
-        if isinstance(snap_url, str) and isinstance(content_sha, str):
-            expected_suffix = f"/snapshots/{content_sha}/index.json"
-            if not snap_url.endswith(expected_suffix):
-                errors.append(f"index.snapshotUrl: must end with '{expected_suffix}'")
+    if "snapshotUrl" in doc and doc["snapshotUrl"] is not None:
+        errors.append(
+            "index.snapshotUrl: self-referential snapshotUrl must live only in latest.json pointer, not index.json"
+        )
 
     return errors
 
 
-def build_pointer_document(doc: dict[str, Any], signature_b64: str) -> dict[str, Any]:
-    """Build atomic TUF-Lite pointer manifest referencing the immutable snapshot + inline Ed25519 signature."""
-    snapshot_url = str(doc.get("snapshotUrl") or "").strip()
-    if not snapshot_url:
-        raise ValidationError(["pointer: index document is missing snapshotUrl"])
+def validate_pointer_document(pointer: dict[str, Any], index_bytes: bytes | None = None) -> list[str]:
+    """Validate atomic TUF-Lite pointer manifest and optional byte bijection against index.json."""
+    errors: list[str] = []
+    if not isinstance(pointer, dict):
+        return ["pointer: top-level JSON must be an object"]
+    if pointer.get("schemaVersion") != POINTER_SCHEMA_VERSION:
+        errors.append(f"pointer.schemaVersion: must be '{POINTER_SCHEMA_VERSION}'")
+    seq = pointer.get("seq")
+    if not _is_strict_int(seq) or seq < 1:
+        errors.append(f"pointer.seq: must be a positive integer >= 1, got {seq!r}")
+    content_sha = pointer.get("contentSha256")
+    if not isinstance(content_sha, str) or not SHA256_RE.match(content_sha):
+        errors.append("pointer.contentSha256: must be a lowercase 64-hex sha256")
+    snapshot_sha = pointer.get("snapshotSha256")
+    if not isinstance(snapshot_sha, str) or not SHA256_RE.match(snapshot_sha):
+        errors.append("pointer.snapshotSha256: must be a lowercase 64-hex sha256")
+    snap_url = pointer.get("snapshotUrl")
+    _check_https_url(snap_url, "pointer.snapshotUrl", errors, strict_origins=False)
+    if isinstance(snap_url, str) and isinstance(snapshot_sha, str) and SHA256_RE.match(snapshot_sha):
+        expected_suffix = f"/snapshots/{snapshot_sha}/index.json"
+        if not snap_url.endswith(expected_suffix):
+            errors.append(f"pointer.snapshotUrl: must end with '{expected_suffix}'")
+    sig_url = pointer.get("snapshotSignatureUrl")
+    if isinstance(snap_url, str) and sig_url != f"{snap_url}.sig":
+        errors.append("pointer.snapshotSignatureUrl: must equal '<snapshotUrl>.sig'")
+    sig = pointer.get("signature")
+    if not isinstance(sig, str) or not sig.strip():
+        errors.append("pointer.signature: must be a non-empty base64 Ed25519 signature")
+    if index_bytes is not None and isinstance(snapshot_sha, str):
+        actual_sha = compute_snapshot_sha256(index_bytes)
+        if actual_sha != snapshot_sha:
+            errors.append(
+                f"pointer.snapshotSha256: mismatch (pointer={snapshot_sha} vs index_bytes={actual_sha})"
+            )
+    return errors
+
+
+def build_pointer_document(
+    doc: dict[str, Any],
+    signature_b64: str,
+    *,
+    payload: bytes | None = None,
+) -> dict[str, Any]:
+    """Build atomic TUF-Lite pointer manifest referencing the byte-addressed immutable snapshot + inline Ed25519 signature."""
     if not isinstance(signature_b64, str) or not signature_b64.strip():
         raise ValidationError(["pointer: signature_b64 must be a non-empty base64 Ed25519 signature"])
-    return {
+    index_bytes = payload if payload is not None else serialize_index(doc)
+    snapshot_sha256 = compute_snapshot_sha256(index_bytes)
+    registry_url = str(doc.get("registry") or "https://fdbase.com/registry/index.json").strip()
+    registry_base = registry_url.rsplit("/", 1)[0]
+    snapshot_url = f"{registry_base}/snapshots/{snapshot_sha256}/index.json"
+    pointer = {
         "schemaVersion": POINTER_SCHEMA_VERSION,
         "seq": doc["seq"],
         "generatedAt": doc["generatedAt"],
         "expiresAt": doc["expiresAt"],
         "contentSha256": doc["contentSha256"],
+        "snapshotSha256": snapshot_sha256,
         "snapshotUrl": snapshot_url,
         "snapshotSignatureUrl": f"{snapshot_url}.sig",
         "signature": signature_b64.strip(),
         "revokedKeyIds": doc["revokedKeyIds"],
         "yankedPackages": doc["yankedPackages"],
     }
+    pointer_errors = validate_pointer_document(pointer, index_bytes)
+    if pointer_errors:
+        raise ValidationError(pointer_errors)
+    return pointer
 
 
 def build_index_document(
@@ -1366,6 +1464,7 @@ def build_index_document(
     content_sha256 = hashlib.sha256(canonical_entries).hexdigest()
 
     published_count = sum(1 for e in all_entries if e.get("status") == "published")
+    source_revision = _detect_git_revision(repo_root)
     generated_at = _detect_deterministic_timestamp(repo_root)
     computed_expires_at = _compute_expires_at(
         generated_at,
@@ -1375,23 +1474,24 @@ def build_index_document(
     resolved_seq = _resolve_seq(
         repo_root,
         content_sha256,
+        generated_at=generated_at,
+        expires_at=computed_expires_at,
+        source_revision=source_revision,
         explicit_seq=seq,
         prev_index_path=prev_index_path,
         bump_seq=bump_seq,
     )
     registry_url = "https://fdbase.com/registry/index.json"
-    snapshot_url = f"{registry_url.rsplit('/', 1)[0]}/snapshots/{content_sha256}/index.json"
 
     doc = {
         "schemaVersion": INDEX_SCHEMA_VERSION,
         "registry": registry_url,
         "repository": "https://github.com/fdbase/registry",
-        "sourceRevision": _detect_git_revision(repo_root),
+        "sourceRevision": source_revision,
         "seq": resolved_seq,
         "generatedAt": generated_at,
         "expiresAt": computed_expires_at,
         "contentSha256": content_sha256,
-        "snapshotUrl": snapshot_url,
         "revokedKeyIds": normalized_revoked,
         "yankedPackages": merged_yanked,
         "counts": {
@@ -1653,11 +1753,15 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         yanked_map = loaded_yanked
 
+    # Whenever generating a new signed payload (--sign-out / --pointer-out), strictly
+    # increment seq over any previous index so re-signed payloads never reuse an old seq.
+    effective_bump_seq = bool(args.bump_seq or args.sign_out or args.pointer_out)
+
     build_kwargs: dict[str, Any] = {
         "strict_origins": strict_origins,
         "seq": args.seq,
         "prev_index_path": args.prev_index,
-        "bump_seq": args.bump_seq,
+        "bump_seq": effective_bump_seq,
         "expires_days": args.expires_days,
         "expires_at": args.expires_at,
         "revoked_key_ids": revoked_list,
@@ -1673,6 +1777,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     payload = serialize_index(doc)
+    snapshot_sha256 = compute_snapshot_sha256(payload)
 
     if args.check:
         payload2 = serialize_index(build_index_document(args.repo_root, **build_kwargs))
@@ -1686,7 +1791,7 @@ def main(argv: list[str] | None = None) -> int:
             f"{c.get('presets', 0)} presets; "
             f"{c['published']}/{c['total']} published), "
             f"seq={doc['seq']}, expiresAt={doc['expiresAt']}, "
-            f"sha256={doc['contentSha256'][:16]}"
+            f"sha256={doc['contentSha256'][:16]}, snapshotSha256={snapshot_sha256[:16]}"
         )
 
     if args.source_repos.strip():
@@ -1741,7 +1846,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"WROTE_SIGNATURE: {args.sign_out}")
 
     if args.pointer_out and sig_b64 is not None:
-        pointer_doc = build_pointer_document(doc, sig_b64)
+        pointer_doc = build_pointer_document(doc, sig_b64, payload=payload)
         pointer_payload = serialize_index(pointer_doc)
         args.pointer_out.parent.mkdir(parents=True, exist_ok=True)
         args.pointer_out.write_bytes(pointer_payload)

@@ -35,7 +35,7 @@ SECRET_PATTERNS = [
 ]
 
 TEXT_EXTENSIONS = {".json", ".py", ".md", ".yml", ".yaml", ".txt", ".sh", ".key", ".pem"}
-SKIP_DIRS = {".git", "dist", "__pycache__", ".venv", "node_modules"}
+SKIP_DIRS = {".git", "dist", "__pycache__", ".venv", "node_modules", ".gemini-task"}
 
 
 def check_workflows(repo_root: Path) -> list[str]:

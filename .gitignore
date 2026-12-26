@@ -8,3 +8,4 @@ __pycache__/
 !/public.key
 *.pem
 .env
+.gemini-task/

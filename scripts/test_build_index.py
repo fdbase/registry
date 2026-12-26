@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import base64
 import copy
+import hashlib
 import importlib.util
 import io
 import json
@@ -1130,7 +1131,8 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual((exp_dt - gen_dt).days, build_index.DEFAULT_EXPIRES_DAYS)
         self.assertEqual(doc["revokedKeyIds"], [])
         self.assertEqual(doc["yankedPackages"], {})
-        self.assertTrue(doc["snapshotUrl"].endswith(f"/snapshots/{doc['contentSha256']}/index.json"))
+        # Self-referential snapshotUrl MUST NOT appear in index.json (only in latest.json pointer).
+        self.assertNotIn("snapshotUrl", doc)
         self.assertEqual(build_index.validate_index_document(doc), [])
 
         with tempfile.TemporaryDirectory() as td:
@@ -1143,9 +1145,17 @@ class BuildIndexTest(unittest.TestCase):
             doc_inc = build_index.build_index_document(REPO_ROOT, prev_index_path=prev_path)
             self.assertEqual(doc_inc["seq"], 8)
 
-            # 2. Identical contentSha256 preserves seq deterministically unless bump_seq=True.
+            # 2. Identical contentSha256 + identical timestamps preserves seq unless bump_seq=True.
             prev_path.write_text(
-                json.dumps({"seq": 8, "contentSha256": doc["contentSha256"]}),
+                json.dumps(
+                    {
+                        "seq": 8,
+                        "contentSha256": doc["contentSha256"],
+                        "generatedAt": doc["generatedAt"],
+                        "expiresAt": doc["expiresAt"],
+                        "sourceRevision": doc["sourceRevision"],
+                    }
+                ),
                 encoding="utf-8",
             )
             doc_same = build_index.build_index_document(REPO_ROOT, prev_index_path=prev_path)
@@ -1154,17 +1164,18 @@ class BuildIndexTest(unittest.TestCase):
             doc_bumped = build_index.build_index_document(REPO_ROOT, prev_index_path=prev_path, bump_seq=True)
             self.assertEqual(doc_bumped["seq"], 9)
 
-            # 3. Explicit seq override wins.
+            # 3. Explicit seq override strictly greater than prev_seq wins.
             doc_explicit = build_index.build_index_document(REPO_ROOT, seq=42, prev_index_path=prev_path)
             self.assertEqual(doc_explicit["seq"], 42)
 
-        # 4. Invalid TUF-Lite metadata must be rejected by validate_index_document.
+        # 4. Invalid TUF-Lite metadata (including self-referential snapshotUrl in index.json) must be rejected.
         bad = copy.deepcopy(doc)
         bad["seq"] = 0
         bad["expiresAt"] = "2020-01-01T00:00:00+08:00"
         bad["revokedKeyIds"] = ["bad key id!"]
         bad["yankedPackages"] = {"not-a-sha": ""}
-        bad["snapshotUrl"] = doc["snapshotUrl"].replace(doc["contentSha256"], "f" * 64)
+        reg_base = doc["registry"].rsplit("/", 1)[0]
+        bad["snapshotUrl"] = f"{reg_base}/snapshots/{doc['contentSha256']}/index.json"
         errs = build_index.validate_index_document(bad)
         self.assertTrue(any("index.seq" in e for e in errs))
         self.assertTrue(any("index.expiresAt" in e for e in errs))
@@ -1211,7 +1222,7 @@ class BuildIndexTest(unittest.TestCase):
                 arch_sha = ok_yanked["artifacts"]["fdbpkg"][arch]["sha256"]
                 self.assertEqual(doc["yankedPackages"][arch_sha], "CVE-2026-9999: critical parser bug")
 
-            # Verify --pointer-out writes atomic pointer with snapshotUrl + verifiable inline signature.
+            # Verify --pointer-out writes atomic pointer with byte-addressed snapshotSha256 + verifiable inline signature.
             priv_path = root / "priv.pem"
             pub_path = root / "pub.pem"
             out_index = root / "dist/index.json"
@@ -1240,19 +1251,197 @@ class BuildIndexTest(unittest.TestCase):
                 ]
             )
             self.assertEqual(rc, 0)
+            index_bytes = out_index.read_bytes()
+            expected_snap_sha = hashlib.sha256(index_bytes).hexdigest()
             pointer = json.loads(out_pointer.read_text(encoding="utf-8"))
             self.assertEqual(pointer["schemaVersion"], build_index.POINTER_SCHEMA_VERSION)
             self.assertEqual(pointer["seq"], 12)
             self.assertEqual(pointer["revokedKeyIds"], ["key-2025-compromised"])
-            self.assertTrue(pointer["snapshotUrl"].endswith(f"/snapshots/{pointer['contentSha256']}/index.json"))
+            self.assertEqual(pointer["snapshotSha256"], expected_snap_sha)
+            self.assertNotEqual(pointer["snapshotSha256"], pointer["contentSha256"])
+            self.assertTrue(pointer["snapshotUrl"].endswith(f"/snapshots/{expected_snap_sha}/index.json"))
             self.assertEqual(pointer["snapshotSignatureUrl"], f"{pointer['snapshotUrl']}.sig")
+            self.assertEqual(build_index.validate_pointer_document(pointer, index_bytes), [])
             self.assertTrue(
                 build_index.verify_bytes_ed25519(
-                    out_index.read_bytes(),
+                    index_bytes,
                     pointer["signature"],
                     pub_path.read_text(encoding="utf-8"),
                 )
             )
+
+    def test_29_snapshot_sha256_byte_bijection_prevents_immutable_url_overwrite(self) -> None:
+        """Re-signing unchanged entries (e.g. expiresAt renewal or seq bump) MUST produce a new snapshotSha256/snapshotUrl."""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            priv_path = root / "priv.pem"
+            pub_path = root / "pub.pem"
+            subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(priv_path)], check=True)
+            subprocess.run(["openssl", "pkey", "-in", str(priv_path), "-pubout", "-out", str(pub_path)], check=True)
+            pub_pem = pub_path.read_text(encoding="utf-8")
+
+            idx1 = root / "v1/index.json"
+            sig1 = root / "v1/index.json.sig"
+            ptr1_path = root / "v1/latest.json"
+            rc1 = build_index.main(
+                [
+                    "--repo-root",
+                    str(REPO_ROOT),
+                    "--seq",
+                    "5",
+                    "--expires-days",
+                    "30",
+                    "--out",
+                    str(idx1),
+                    "--sign-out",
+                    str(sig1),
+                    "--pointer-out",
+                    str(ptr1_path),
+                    "--private-key",
+                    str(priv_path),
+                ]
+            )
+            self.assertEqual(rc1, 0)
+            bytes1 = idx1.read_bytes()
+            ptr1 = json.loads(ptr1_path.read_text(encoding="utf-8"))
+
+            # Re-sign identical entries with renewed expiresAt (+60d) referencing ptr1 as --prev-index.
+            idx2 = root / "v2/index.json"
+            sig2 = root / "v2/index.json.sig"
+            ptr2_path = root / "v2/latest.json"
+            rc2 = build_index.main(
+                [
+                    "--repo-root",
+                    str(REPO_ROOT),
+                    "--prev-index",
+                    str(ptr1_path),
+                    "--expires-days",
+                    "60",
+                    "--out",
+                    str(idx2),
+                    "--sign-out",
+                    str(sig2),
+                    "--pointer-out",
+                    str(ptr2_path),
+                    "--private-key",
+                    str(priv_path),
+                ]
+            )
+            self.assertEqual(rc2, 0)
+            bytes2 = idx2.read_bytes()
+            ptr2 = json.loads(ptr2_path.read_text(encoding="utf-8"))
+
+            # Entries contentSha256 is identical, but signed payload bytes, seq, snapshotSha256, and snapshotUrl MUST differ.
+            self.assertEqual(ptr1["contentSha256"], ptr2["contentSha256"])
+            self.assertEqual(ptr2["seq"], 6)
+            self.assertNotEqual(bytes1, bytes2)
+            self.assertEqual(ptr1["snapshotSha256"], hashlib.sha256(bytes1).hexdigest())
+            self.assertEqual(ptr2["snapshotSha256"], hashlib.sha256(bytes2).hexdigest())
+            self.assertNotEqual(ptr1["snapshotSha256"], ptr2["snapshotSha256"])
+            self.assertNotEqual(ptr1["snapshotUrl"], ptr2["snapshotUrl"])
+
+            # Each pointer's inline signature verifies ONLY its own byte-addressed snapshot.
+            self.assertTrue(build_index.verify_bytes_ed25519(bytes1, ptr1["signature"], pub_pem))
+            self.assertTrue(build_index.verify_bytes_ed25519(bytes2, ptr2["signature"], pub_pem))
+            self.assertFalse(build_index.verify_bytes_ed25519(bytes1, ptr2["signature"], pub_pem))
+            self.assertFalse(build_index.verify_bytes_ed25519(bytes2, ptr1["signature"], pub_pem))
+
+            # Negative checks: validate_pointer_document rejects byte mismatch or forged snapshotUrl.
+            self.assertTrue(any("snapshotSha256: mismatch" in e for e in build_index.validate_pointer_document(ptr2, bytes1)))
+            forged_ptr = copy.deepcopy(ptr2)
+            forged_ptr["snapshotUrl"] = ptr1["snapshotUrl"]
+            self.assertTrue(any("pointer.snapshotUrl" in e for e in build_index.validate_pointer_document(forged_ptr, bytes2)))
+
+    def test_30_strict_monotonic_seq_and_fail_closed_prev_index(self) -> None:
+        """Verify strict monotonic seq (+1) on any re-sign or metadata change and fail-closed prev-index errors."""
+        doc = build_index.build_index_document(REPO_ROOT)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            priv_path = root / "priv.pem"
+            subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(priv_path)], check=True)
+
+            # 1. Same contentSha256 but changed expiresAt/generatedAt/sourceRevision strictly bumps seq (+1).
+            prev_meta_changed = root / "prev-meta.json"
+            prev_meta_changed.write_text(
+                json.dumps(
+                    {
+                        "seq": 10,
+                        "contentSha256": doc["contentSha256"],
+                        "generatedAt": "2026-01-01T00:00:00Z",
+                        "expiresAt": "2026-01-31T00:00:00Z",
+                        "sourceRevision": "deadbeef0000",
+                    }
+                ),
+                encoding="utf-8",
+            )
+            doc_next = build_index.build_index_document(REPO_ROOT, prev_index_path=prev_meta_changed)
+            self.assertEqual(doc_next["seq"], 11)
+
+            # 2. Re-signing identical content & identical timestamps via CLI (--sign-out / --pointer-out) MUST strictly bump seq (+1).
+            prev_exact = root / "prev-exact.json"
+            prev_exact.write_text(
+                json.dumps(
+                    {
+                        "seq": 15,
+                        "contentSha256": doc["contentSha256"],
+                        "generatedAt": doc["generatedAt"],
+                        "expiresAt": doc["expiresAt"],
+                        "sourceRevision": doc["sourceRevision"],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            out_index = root / "resigned/index.json"
+            out_sig = root / "resigned/index.json.sig"
+            out_ptr = root / "resigned/latest.json"
+            rc = build_index.main(
+                [
+                    "--repo-root",
+                    str(REPO_ROOT),
+                    "--prev-index",
+                    str(prev_exact),
+                    "--out",
+                    str(out_index),
+                    "--sign-out",
+                    str(out_sig),
+                    "--pointer-out",
+                    str(out_ptr),
+                    "--private-key",
+                    str(priv_path),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            self.assertEqual(json.loads(out_index.read_text(encoding="utf-8"))["seq"], 16)
+            self.assertEqual(json.loads(out_ptr.read_text(encoding="utf-8"))["seq"], 16)
+
+            # 3. Explicit --seq <= prev_seq MUST fail closed (anti-rollback).
+            with self.assertRaises(build_index.ValidationError) as ctx_rollback:
+                build_index.build_index_document(REPO_ROOT, seq=15, prev_index_path=prev_exact)
+            self.assertTrue(any("strictly greater than previous seq 15" in e for e in ctx_rollback.exception.errors))
+
+            # 4. Missing, corrupted, non-object, or invalid-seq prev_index_path MUST fail closed.
+            missing_path = root / "does-not-exist.json"
+            with self.assertRaises(build_index.ValidationError) as ctx_missing:
+                build_index.build_index_document(REPO_ROOT, prev_index_path=missing_path)
+            self.assertTrue(any("file does not exist" in e for e in ctx_missing.exception.errors))
+
+            bad_json = root / "bad.json"
+            bad_json.write_text("{not valid json", encoding="utf-8")
+            with self.assertRaises(build_index.ValidationError) as ctx_bad_json:
+                build_index.build_index_document(REPO_ROOT, prev_index_path=bad_json)
+            self.assertTrue(any("invalid JSON" in e for e in ctx_bad_json.exception.errors))
+
+            bad_seq = root / "bad-seq.json"
+            bad_seq.write_text(json.dumps({"seq": 0, "contentSha256": doc["contentSha256"]}), encoding="utf-8")
+            with self.assertRaises(build_index.ValidationError) as ctx_bad_seq:
+                build_index.build_index_document(REPO_ROOT, prev_index_path=bad_seq)
+            self.assertTrue(any("invalid seq" in e for e in ctx_bad_seq.exception.errors))
+
+            # 5. Pre-TUF-Lite legacy index (valid JSON object without 'seq') cleanly bootstraps seq=1.
+            legacy_prev = root / "legacy.json"
+            legacy_prev.write_text(json.dumps({"contentSha256": doc["contentSha256"]}), encoding="utf-8")
+            doc_boot = build_index.build_index_document(REPO_ROOT, prev_index_path=legacy_prev)
+            self.assertEqual(doc_boot["seq"], 1)
 
 
 if __name__ == "__main__":
