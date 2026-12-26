@@ -79,7 +79,8 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(doc1["counts"]["themes"], 3)
         self.assertEqual(doc1["counts"]["presets"], 4)
         self.assertEqual(doc1["counts"]["total"], 68)
-        self.assertEqual(doc1["counts"]["published"], 63)
+        self.assertEqual(doc1["counts"]["published"], 64)
+        self.assertEqual(sum(1 for p in doc1["plugins"] if p["status"] == "published"), 53)
         plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
         plugin_slugs = set(plugin_by_slug.keys())
         self.assertTrue(
@@ -245,7 +246,7 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(js_conn["id"], "fdbase.ext-js-connectors")
         self.assertEqual(js_conn["tier"], "tier3")
         self.assertEqual(js_conn["version"], "0.1.0")
-        self.assertEqual(js_conn["status"], "upcoming")
+        self.assertEqual(js_conn["status"], "published")
         self.assertEqual(js_conn["category"], "connector")
         self.assertEqual(js_conn["extsdkRange"], ">=0.10.0 <1.0.0")
         self.assertEqual(
@@ -256,7 +257,7 @@ class BuildIndexTest(unittest.TestCase):
             js_conn["mobileSupport"],
             {"renderTier": "headless", "mobileFallback": "hidden"},
         )
-        self.assertIsNone(js_conn["artifacts"]["oci"]["digest"])
+        self.assertTrue(js_conn["artifacts"]["oci"]["digest"].startswith("sha256:"))
         tmpl_by_slug = {t["slug"]: t for t in doc1["templates"]}
         self.assertIn("project-delivery-starter", tmpl_by_slug)
         self.assertEqual(tmpl_by_slug["project-delivery-starter"]["requiresPlugins"], ["ext-pm"])
@@ -967,7 +968,7 @@ class BuildIndexTest(unittest.TestCase):
             [],
         )
         bad_js_pub = copy.deepcopy(js_conn)
-        bad_js_pub["status"] = "published"
+        bad_js_pub["artifacts"]["oci"]["digest"] = None
         errs_js_pub = build_index.validate_entry(
             bad_js_pub, "plugin", bad_js_pub["slug"], "entries/plugins/ext-js-connectors.json"
         )
