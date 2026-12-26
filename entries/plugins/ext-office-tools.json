@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-office-tools",
   "slug": "ext-office-tools",
-  "version": "0.12.0",
+  "version": "0.16.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -21,31 +21,31 @@
     "zh-CN": "Office 文档工具集"
   },
   "description": {
-    "en": "Offline bidirectional OOXML & PDF engine for FDBase AI Agents: 90/10 fidelity triage, Word/PowerPoint corporate master injection, excelize-backed Excel rendering & fdb.docir/v2 workbook IR extraction, and safe Typst PDF publishing.",
-    "zh-CN": "纯离线双向 Office 与 PDF 转换引擎：提供 90/10 保真分诊探针、Word/PPT 企业母版注入、基于 excelize 的 Excel 模板渲染与 fdb.docir/v2 工作簿 IR 抽取，以及安全 Typst 出版级 PDF 桥接。"
+    "en": "Offline bidirectional OOXML & PDF engine for FDBase AI Agents: 90/10 fidelity triage, corporate master presets (SOP, red-header notice, bid proposal, financial brief), Word/PowerPoint master injection, excelize-backed Excel rendering & fdb.docir/v2 workbook IR extraction, safe Typst PDF publishing, ISO 32000 PDF visible/blind watermarking, and Ed25519 tamper-evident document sealing.",
+    "zh-CN": "纯离线双向 Office 与 PDF 转换引擎：提供 90/10 保真分诊探针、企业公文/标书/财报母版预设库、Word/PPT 企业母版注入、基于 excelize 的 Excel 模板渲染与 fdb.docir/v2 工作簿 IR 抽取、安全 Typst 出版级 PDF 桥接、ISO 32000 PDF 可见与盲水印指纹，以及 Ed25519 防篡改签章验真。"
   },
   "egressDomains": [],
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-tools-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "24466f6e7ad9e2dacf04990c165cec41764a57fce998c634756bc7ace9a59c54",
-        "sizeBytes": 5989250
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-office-tools-0.16.0-linux-amd64.fdbpkg",
+        "sha256": "5fc0dec33b1e37584630be76e52501ef9680dc7b9ddcb6fdfaed95b1f4798c0a",
+        "sizeBytes": 6105330
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-tools-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "ebb252e1b7e9fd72ab462c9ae3d224ecabd842607d100f4a25302a5da3b0d0b1",
-        "sizeBytes": 5427991
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-office-tools-0.16.0-linux-arm64.fdbpkg",
+        "sha256": "c08aee6f8de0aa19ca09210849bd5968b9c9100286636ab005a6ed2789f66058",
+        "sizeBytes": 5529299
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-tools-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "43c11131478edefc07af7f20b64424640614378da636e04c42b2021a3497ddb6",
-        "sizeBytes": 5641352
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-office-tools-0.16.0-darwin-arm64.fdbpkg",
+        "sha256": "516e507bac5c11fa9882f7e16d2648d7793a21f976a4108469c52af865d77560",
+        "sizeBytes": 5744679
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-office-tools:0.12.0",
-      "digest": "sha256:4a2cf19b2a8d112ea45bece6a06ca2d4d1265d8464550d731b5c6a83ade1b252"
+      "image": "ghcr.io/fdbase/ext-office-tools:0.16.0",
+      "digest": "sha256:225a040058e7efe3e6458725e983e7af3b9d9d17ed0b2555f96c32c8a9d46b98"
     }
   }
 }

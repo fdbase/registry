@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "fdbase.registry.entry/v1",
+  "species": "plugin",
+  "id": "fdbase.ext-office-refinery-pro",
+  "slug": "ext-office-refinery-pro",
+  "version": "0.16.0",
+  "minHostVersion": "0.10.0",
+  "tier": "tier2",
+  "status": "published",
+  "certification": "gold",
+  "category": "office",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/fdbase/plugins",
+  "platforms": [
+    "web",
+    "desktop",
+    "mobile"
+  ],
+  "name": {
+    "en": "Office Refinery Pro (Tier-3 Sidecars)",
+    "zh-CN": "高精文档解析边车（Refinery Pro）"
+  },
+  "description": {
+    "en": "Tier-3 isolated high-precision document parsing adapter for FDBase: orchestrates local/intranet Kreuzberg/Xberg (MIT) and IBM Docling (MIT) containers into normalized fdb.docir/v2 + .fdbdoc.md with ADR-0007 deterministic zero-tampering numeric integrity verification and zero outbound internet egress.",
+    "zh-CN": "FDBase 3 档容器隔离高精文档解析适配器：编排本地/内网 Kreuzberg/Xberg（MIT 扫描件与 PDF 高吞吐引擎）与 IBM Docling（MIT TableFormer 复杂表格精洗引擎），统一输出 fdb.docir/v2 与 .fdbdoc.md，内置 ADR-0007 确定性数字零篡改校对器，默认零外网出站。"
+  },
+  "egressDomains": [],
+  "artifacts": {
+    "fdbpkg": {
+      "linux-amd64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-office-refinery-pro-0.16.0-linux-amd64.fdbpkg",
+        "sha256": "90e87acc5d4a432560e67ff3d1d499ef2eadf05942a8ee5ceb8cb00c9c0e5603",
+        "sizeBytes": 3199194
+      },
+      "linux-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-office-refinery-pro-0.16.0-linux-arm64.fdbpkg",
+        "sha256": "93b74d140fec236d374d1d511f2cbed10e98fd036d65a05af8fb3c6180481d6f",
+        "sizeBytes": 2886100
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-office-refinery-pro-0.16.0-darwin-arm64.fdbpkg",
+        "sha256": "95b6f6a89baaaa75a78d6f103202e3833f11e2338faa22ddfbcd2be3f1e39ce7",
+        "sizeBytes": 2985203
+      }
+    },
+    "oci": {
+      "image": "ghcr.io/fdbase/ext-office-refinery-pro:0.16.0",
+      "digest": "sha256:550e5a9f574588acfd8b2f8218dd01202e4aa74cedd43cfc7a62afd7e0a277db"
+    }
+  }
+}

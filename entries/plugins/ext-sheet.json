@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.ext-sheet",
   "slug": "ext-sheet",
-  "version": "0.12.0",
+  "version": "0.16.0",
   "minHostVersion": "0.10.0",
   "tier": "tier2",
   "status": "published",
@@ -28,24 +28,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-sheet-0.12.0-linux-amd64.fdbpkg",
-        "sha256": "a27c5b4fa401daba7da0668d52f54d1de7b71d83e8114fdfff2c6e3a9c427274",
-        "sizeBytes": 6188606
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-sheet-0.16.0-linux-amd64.fdbpkg",
+        "sha256": "74134785889f1187cd4037ede9b100f99807b4f92e40f509d76dade54fb6d516",
+        "sizeBytes": 6217870
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-sheet-0.12.0-linux-arm64.fdbpkg",
-        "sha256": "39af38ec5285fae0a000425a2c238e42215db8dd205c4206c7d28e37aa933553",
-        "sizeBytes": 5609098
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-sheet-0.16.0-linux-arm64.fdbpkg",
+        "sha256": "7ec41e2b6c5d443703c66093a3d3369f3660e9ed02e851538b382ad8c6d70a5e",
+        "sizeBytes": 5638939
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-sheet-0.12.0-darwin-arm64.fdbpkg",
-        "sha256": "4e33ee3034dd7539e19f415b29c5a0983bf60bfb5d1ea34e9063269f839a19ee",
-        "sizeBytes": 5837222
+        "url": "https://github.com/fdbase/plugins/releases/download/v0.16.0/ext-sheet-0.16.0-darwin-arm64.fdbpkg",
+        "sha256": "497187b7e1af11a73e59a7c1ad5410b8a398dcce743033f8abb410774394bc9d",
+        "sizeBytes": 5868043
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/ext-sheet:0.12.0",
-      "digest": "sha256:dc56b144e3aec26048e629ea0025341899c9ee7726051d2abf19b5360e38a80d"
+      "image": "ghcr.io/fdbase/ext-sheet:0.16.0",
+      "digest": "sha256:f5c6908eabeeaff2aeef5ba2aff9bd0162ac9b1895df100696be540136a05383"
     }
   }
 }

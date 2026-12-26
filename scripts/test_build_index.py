@@ -74,12 +74,12 @@ class BuildIndexTest(unittest.TestCase):
         b2 = build_index.serialize_index(doc2)
         self.assertEqual(b1, b2)
         self.assertEqual(doc1["schemaVersion"], build_index.INDEX_SCHEMA_VERSION)
-        self.assertEqual(doc1["counts"]["plugins"], 52)
+        self.assertEqual(doc1["counts"]["plugins"], 53)
         self.assertEqual(doc1["counts"]["templates"], 12)
         self.assertEqual(doc1["counts"]["themes"], 3)
         self.assertEqual(doc1["counts"]["presets"], 4)
-        self.assertEqual(doc1["counts"]["total"], 67)
-        self.assertEqual(doc1["counts"]["published"], 62)
+        self.assertEqual(doc1["counts"]["total"], 68)
+        self.assertEqual(doc1["counts"]["published"], 63)
         plugin_by_slug = {p["slug"]: p for p in doc1["plugins"]}
         plugin_slugs = set(plugin_by_slug.keys())
         self.assertTrue(
@@ -114,6 +114,7 @@ class BuildIndexTest(unittest.TestCase):
                 "ext-local-asr",
                 "ext-webhook-ingest",
                 "ext-office-tools",
+                "ext-office-refinery-pro",
                 "ext-slides",
                 "ext-doc",
                 "ext-whiteboard",
@@ -216,15 +217,18 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(tables_pro["category"], "office")
         self.assertEqual(tables_pro["egressDomains"], [])
         self.assertLessEqual(tables_pro["artifacts"]["fdbpkg"]["sizeBytes"], build_index.MAX_TIER1_BYTES)
-        for v012_office in ("ext-office-tools", "ext-slides", "ext-whiteboard", "ext-sheet"):
-            self.assertEqual(plugin_by_slug[v012_office]["version"], "0.12.0")
-            self.assertEqual(plugin_by_slug[v012_office]["status"], "published")
-            self.assertEqual(plugin_by_slug[v012_office]["category"], "office")
-            self.assertTrue(plugin_by_slug[v012_office]["artifacts"]["oci"]["digest"].startswith("sha256:"))
-        self.assertEqual(plugin_by_slug["ext-doc"]["version"], "0.12.1")
-        self.assertEqual(plugin_by_slug["ext-doc"]["status"], "published")
-        self.assertEqual(plugin_by_slug["ext-doc"]["category"], "office")
-        self.assertTrue(plugin_by_slug["ext-doc"]["artifacts"]["oci"]["digest"].startswith("sha256:"))
+        for v016_office in (
+            "ext-office-tools",
+            "ext-office-refinery-pro",
+            "ext-slides",
+            "ext-whiteboard",
+            "ext-sheet",
+            "ext-doc",
+        ):
+            self.assertEqual(plugin_by_slug[v016_office]["version"], "0.16.0")
+            self.assertEqual(plugin_by_slug[v016_office]["status"], "published")
+            self.assertEqual(plugin_by_slug[v016_office]["category"], "office")
+            self.assertTrue(plugin_by_slug[v016_office]["artifacts"]["oci"]["digest"].startswith("sha256:"))
         for v012_conn in ("ext-conn-feishu-docs", "ext-conn-notion"):
             self.assertEqual(plugin_by_slug[v012_conn]["version"], "0.12.0")
             self.assertEqual(plugin_by_slug[v012_conn]["status"], "published")
