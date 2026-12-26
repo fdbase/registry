@@ -113,6 +113,7 @@ class BuildIndexTest(unittest.TestCase):
                 "ext-tencent-meeting",
                 "ext-local-asr",
                 "ext-webhook-ingest",
+                "ext-office-refinery-pro",
                 "ext-office-tools",
                 "ext-office-refinery-pro",
                 "ext-slides",
@@ -1031,6 +1032,92 @@ class BuildIndexTest(unittest.TestCase):
         self.assertTrue(any("toneIrEndpoints[1]" in e and "same-plugin relative path" in e for e in errs))
         self.assertTrue(any("toneIrEndpoints[2]" in e and "'.'/'..'" in e for e in errs))
         self.assertTrue(any("toneIrEndpoints[3]" in e for e in errs))
+
+    def test_25_blocks_metadata_and_localhost_egress_and_allows_app_runtime_categories(self) -> None:
+        base = json.loads((REPO_ROOT / "entries/plugins/ext-office-refinery-pro.json").read_text("utf-8"))
+        self.assertEqual(
+            build_index.validate_entry(base, "plugin", base["slug"], "entries/plugins/ext-office-refinery-pro.json"),
+            [],
+        )
+
+        # 'app' and 'runtime' categories must be accepted.
+        for cat in ("app", "runtime"):
+            ok_cat = copy.deepcopy(base)
+            ok_cat["category"] = cat
+            self.assertEqual(
+                build_index.validate_entry(ok_cat, "plugin", ok_cat["slug"], "entries/plugins/ext-office-refinery-pro.json"),
+                [],
+            )
+
+        # Forbidden SSRF/local/metadata egress domains must be rejected.
+        for bad_dom in ("metadata.google.internal", "metadata.goog", "foo.localhost", "*.localhost", "169.254.169.254", "*.com"):
+            bad = copy.deepcopy(base)
+            bad["egressDomains"] = [bad_dom]
+            errs = build_index.validate_entry(bad, "plugin", bad["slug"], "entries/plugins/ext-office-refinery-pro.json")
+            self.assertTrue(errs, f"expected egress domain {bad_dom!r} to be rejected")
+
+    def test_26_source_to_registry_consistency_detects_missing_id_and_egress_drift(self) -> None:
+        doc = build_index.build_index_document(REPO_ROOT)
+        refinery = next(p for p in doc["plugins"] if p["slug"] == "ext-office-refinery-pro")
+        with tempfile.TemporaryDirectory() as td:
+            src_repo = Path(td) / "plugins"
+            # 1. Matching plugin passes cleanly.
+            p_ok = src_repo / "ext-office-refinery-pro"
+            p_ok.mkdir(parents=True)
+            (p_ok / "fdbase-extension.json").write_text(
+                json.dumps(
+                    {
+                        "slug": "ext-office-refinery-pro",
+                        "id": "fdbase.ext-office-refinery-pro",
+                        "version": refinery["version"],
+                        "license": "Apache-2.0",
+                        "runtime": {"tier": "sidecar"},
+                        "permissions": {"egressDomains": []},
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                build_index.validate_source_consistency(doc["plugins"], [src_repo], strict_versions=True),
+                [],
+            )
+
+            # 2. Missing plugin, id mismatch, and egress drift are caught.
+            p_drift = src_repo / "ext-pm"
+            p_drift.mkdir(parents=True)
+            (p_drift / "fdbase-extension.json").write_text(
+                json.dumps(
+                    {
+                        "slug": "ext-pm",
+                        "id": "ext-pm",
+                        "version": "1.0.0",
+                        "license": "Apache-2.0",
+                        "runtime": {"tier": "sidecar"},
+                        "permissions": {"egressDomains": ["api.example.com"]},
+                    }
+                ),
+                encoding="utf-8",
+            )
+            p_missing = src_repo / "ext-brand-new"
+            p_missing.mkdir(parents=True)
+            (p_missing / "fdbase-extension.json").write_text(
+                json.dumps(
+                    {
+                        "slug": "ext-brand-new",
+                        "id": "fdbase.ext-brand-new",
+                        "version": "0.1.0",
+                        "license": "Apache-2.0",
+                        "runtime": {"tier": "sidecar"},
+                        "permissions": {"egressDomains": []},
+                    }
+                ),
+                encoding="utf-8",
+            )
+            errs = build_index.validate_source_consistency(doc["plugins"], [src_repo])
+            joined = "\n".join(errs)
+            self.assertIn("source plugin 'ext-brand-new' missing", joined)
+            self.assertIn("plugin 'ext-pm' id mismatch", joined)
+            self.assertIn("plugin 'ext-pm' egressDomains drift", joined)
 
 
 if __name__ == "__main__":

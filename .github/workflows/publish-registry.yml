@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate & build index.json without requiring signing/R2 secrets or publishing"
+        type: boolean
+        default: true
 
 concurrency:
   group: publish-registry-main
@@ -29,15 +34,26 @@ jobs:
           python3 -m unittest discover -s scripts -p "test_*.py" -v
           python3 scripts/build_index.py --check --out dist/index.json
 
-      - name: Sign dist/index.json & export dist/public.key with Ed25519 (if REGISTRY_SIGNING_PRIVATE_KEY configured)
+      - name: Sign dist/index.json & export dist/public.key with Ed25519 (fail-closed unless explicit dry_run)
         env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
           REGISTRY_SIGNING_PRIVATE_KEY: ${{ secrets.REGISTRY_SIGNING_PRIVATE_KEY }}
           REGISTRY_SIGNING_PUBLIC_KEY: ${{ vars.REGISTRY_SIGNING_PUBLIC_KEY }}
         run: |
           set -euo pipefail
+          IS_DRY_RUN="false"
+          if [[ "${EVENT_NAME}" == "workflow_dispatch" && "${INPUT_DRY_RUN}" == "true" ]]; then
+            IS_DRY_RUN="true"
+          fi
+
           if [[ -z "${REGISTRY_SIGNING_PRIVATE_KEY}" ]]; then
-            echo "DRY-RUN: REGISTRY_SIGNING_PRIVATE_KEY secret not yet provisioned; skipping Ed25519 signing."
-            exit 0
+            if [[ "${IS_DRY_RUN}" == "true" ]]; then
+              echo "DRY-RUN: REGISTRY_SIGNING_PRIVATE_KEY not set under explicit dry_run=true; skipping Ed25519 signing."
+              exit 0
+            fi
+            echo "ERROR: REGISTRY_SIGNING_PRIVATE_KEY secret is required (fail-closed; pass workflow_dispatch dry_run=true for unsigned validation)." >&2
+            exit 1
           fi
           python3 scripts/build_index.py \
             --out dist/index.json \
@@ -54,8 +70,10 @@ jobs:
             }
           fi
 
-      - name: Sync to Cloudflare R2 (https://fdbase.com/registry/) if R2 secrets configured
+      - name: Sync to Cloudflare R2 (https://fdbase.com/registry/) (fail-closed unless explicit dry_run)
         env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -64,6 +82,15 @@ jobs:
           R2_BUCKET: ${{ vars.R2_REGISTRY_BUCKET || 'fdbase-releases' }}
         run: |
           set -euo pipefail
+          IS_DRY_RUN="false"
+          if [[ "${EVENT_NAME}" == "workflow_dispatch" && "${INPUT_DRY_RUN}" == "true" ]]; then
+            IS_DRY_RUN="true"
+          fi
+          if [[ "${IS_DRY_RUN}" == "true" ]]; then
+            echo "DRY-RUN: skipping Cloudflare R2 publish because dry_run=true."
+            exit 0
+          fi
+
           HAS_S3=false
           HAS_WRANGLER=false
           if [[ -n "${R2_ACCOUNT_ID}" && -n "${R2_ACCESS_KEY_ID}" && -n "${R2_SECRET_ACCESS_KEY}" ]]; then
@@ -72,8 +99,8 @@ jobs:
             HAS_WRANGLER=true
           fi
           if [[ "${HAS_S3}" != "true" && "${HAS_WRANGLER}" != "true" ]]; then
-            echo "DRY-RUN: Cloudflare R2 credentials not yet provisioned; skipping R2 sync."
-            exit 0
+            echo "ERROR: Cloudflare R2 credentials are required for non-dry-run publish (fail-closed)." >&2
+            exit 1
           fi
           if [[ ! -f dist/index.json.sig || ! -f dist/public.key ]]; then
             echo "ERROR: refusing to publish unsigned registry feed to R2 (missing dist/index.json.sig or dist/public.key)" >&2

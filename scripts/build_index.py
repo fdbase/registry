@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import ipaddress
 import json
 import os
 import re
@@ -94,7 +95,7 @@ ALLOWED_TIERS = {
 ALLOWED_CERTIFICATIONS = {"gold", "silver", "community"}
 ALLOWED_PLATFORMS = {"web", "desktop", "mobile"}
 ALLOWED_STATUSES = {"published", "upcoming"}
-ALLOWED_PLUGIN_CATEGORIES = {"channel", "connector", "parser", "office", "tool", "asr", "audio_bridge"}
+ALLOWED_PLUGIN_CATEGORIES = {"channel", "connector", "parser", "office", "tool", "asr", "audio_bridge", "app", "runtime"}
 ALLOWED_TEMPLATE_KINDS = {"workspace", "device_card"}
 ALLOWED_THEME_SCOPES = {"brand", "user", "both"}
 REQUIRED_TIER2_ARCHES = ("linux-amd64", "linux-arm64", "darwin-arm64")
@@ -127,6 +128,37 @@ GENERIC_OCI_IMAGE_RE = re.compile(
     r"^[a-z0-9][a-z0-9.-]*(?::[0-9]{1,5})?/[a-z0-9][a-z0-9._/-]*:[A-Za-z0-9][A-Za-z0-9._-]*$"
 )
 DOMAIN_RE = re.compile(r"^(\*\.)?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
+FORBIDDEN_EGRESS_HOSTS = frozenset(
+    {
+        "localhost",
+        "metadata.google.internal",
+        "metadata.goog",
+        "instance-data",
+    }
+)
+
+
+def _validate_egress_domain(value: Any, field: str, errors: list[str]) -> None:
+    if not isinstance(value, str) or not DOMAIN_RE.match(value):
+        errors.append(f"{field}: invalid hostname/wildcard '{value}'")
+        return
+    lower = value.strip().lower().rstrip(".")
+    host = lower[2:] if lower.startswith("*.") else lower
+    if lower.startswith("*.") and "." not in host:
+        errors.append(f"{field}: overly broad wildcard domain '{value}'")
+        return
+    try:
+        ipaddress.ip_address(host)
+        errors.append(f"{field}: raw IP literal '{value}' is forbidden")
+        return
+    except ValueError:
+        pass
+    if (
+        host in FORBIDDEN_EGRESS_HOSTS
+        or host.endswith(".localhost")
+        or (host.startswith("metadata.") and host.endswith(".internal"))
+    ):
+        errors.append(f"{field}: forbidden local/cloud-metadata egress domain '{value}'")
 
 FORBIDDEN_SECRET_PATTERNS = [
     re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----"),
@@ -502,8 +534,7 @@ def validate_entry(
             errors.append(f"{prefix}.egressDomains: must be a list of domain patterns")
         else:
             for d in egress:
-                if not isinstance(d, str) or not DOMAIN_RE.match(d):
-                    errors.append(f"{prefix}.egressDomains: invalid hostname/wildcard '{d}'")
+                _validate_egress_domain(d, f"{prefix}.egressDomains", errors)
 
         if tier == "tier1.5":
             for forbidden_key in ("oci", "binaries"):
@@ -858,6 +889,82 @@ def load_and_validate_presets(
     return presets
 
 
+def validate_source_consistency(
+    plugins: list[dict[str, Any]],
+    source_roots: list[Path],
+    *,
+    strict_versions: bool = False,
+) -> list[str]:
+    """Cross-check registry plugin entries against on-disk source repo fdbase-extension.json manifests."""
+    errors: list[str] = []
+    reg_by_slug = {str(p.get("slug", "")): p for p in plugins if isinstance(p, dict) and p.get("slug")}
+    tier_map = {
+        "sidecar": "tier2",
+        "container": "tier3",
+        "declarative": "tier1.5",
+    }
+
+    discovered_slugs: set[str] = set()
+    for root in source_roots:
+        if not root.is_dir():
+            errors.append(f"source-consistency: source repo root does not exist: {root}")
+            continue
+        for mpath in sorted(root.glob("*/fdbase-extension.json")):
+            try:
+                manifest = json.loads(mpath.read_text(encoding="utf-8"))
+            except Exception as exc:
+                errors.append(f"source-consistency: failed to parse {mpath}: {exc}")
+                continue
+            slug = str(manifest.get("slug", "")).strip()
+            if not slug:
+                continue
+            discovered_slugs.add(slug)
+            entry = reg_by_slug.get(slug)
+            if entry is None:
+                errors.append(f"source-consistency: source plugin '{slug}' missing from entries/plugins/{slug}.json")
+                continue
+
+            src_id = str(manifest.get("id", "")).strip()
+            reg_id = str(entry.get("id", "")).strip()
+            if src_id and reg_id != src_id:
+                errors.append(
+                    f"source-consistency: plugin '{slug}' id mismatch (registry={reg_id!r} vs source={src_id!r})"
+                )
+
+            src_lic = str(manifest.get("license", "")).strip()
+            if src_lic and entry.get("license") != src_lic:
+                errors.append(
+                    f"source-consistency: plugin '{slug}' license mismatch "
+                    f"(registry={entry.get('license')!r} vs source={src_lic!r})"
+                )
+
+            src_rt_tier = str((manifest.get("runtime") or {}).get("tier", "")).strip()
+            expected_reg_tier = tier_map.get(src_rt_tier)
+            if expected_reg_tier and entry.get("tier") != expected_reg_tier:
+                errors.append(
+                    f"source-consistency: plugin '{slug}' tier mismatch "
+                    f"(registry={entry.get('tier')!r} vs expected {expected_reg_tier!r} for runtime.tier={src_rt_tier!r})"
+                )
+
+            src_egress = sorted(set((manifest.get("permissions") or {}).get("egressDomains") or []))
+            reg_egress = sorted(set(entry.get("egressDomains") or []))
+            if src_egress != reg_egress:
+                errors.append(
+                    f"source-consistency: plugin '{slug}' egressDomains drift "
+                    f"(registry={reg_egress} vs source={src_egress})"
+                )
+
+            if strict_versions:
+                src_ver = str(manifest.get("version", "")).strip()
+                reg_ver = str(entry.get("version", "")).strip()
+                if src_ver and reg_ver != src_ver:
+                    errors.append(
+                        f"source-consistency: plugin '{slug}' version drift "
+                        f"(registry={reg_ver!r} vs source={src_ver!r})"
+                    )
+    return errors
+
+
 def collect_published_download_urls(doc: dict[str, Any]) -> list[tuple[str, str]]:
     """Return sorted list of (label, url) pairs for all published artifact download URLs."""
     urls: list[tuple[str, str]] = []
@@ -1169,6 +1276,17 @@ def main(argv: list[str] | None = None) -> int:
         help="Perform HTTP HEAD checks confirming published artifact download URLs return 200 or 302",
     )
     parser.add_argument(
+        "--source-repos",
+        type=str,
+        default="",
+        help="Optional comma-separated paths to source plugin repos (e.g. fdbase-plugins,fdbase-workspace-suite) for source-to-registry consistency checks",
+    )
+    parser.add_argument(
+        "--strict-source-versions",
+        action="store_true",
+        help="When combined with --source-repos, also fail if registry entry version differs from source manifest version",
+    )
+    parser.add_argument(
         "--allow-custom-origins",
         action="store_true",
         help="Allow non-official HTTPS/OCI origins (intended only for self-hosted enterprise mirror forks)",
@@ -1233,6 +1351,20 @@ def main(argv: list[str] | None = None) -> int:
             f"{c['published']}/{c['total']} published), "
             f"sha256={doc['contentSha256'][:16]}"
         )
+
+    if args.source_repos.strip():
+        roots = [Path(p.strip()) for p in args.source_repos.split(",") if p.strip()]
+        consistency_errors = validate_source_consistency(
+            doc.get("plugins", []),
+            roots,
+            strict_versions=args.strict_source_versions,
+        )
+        if consistency_errors:
+            print("REGISTRY_SOURCE_CONSISTENCY_FAILED:", file=sys.stderr)
+            for err in consistency_errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+        print(f"REGISTRY_SOURCE_CONSISTENCY_PASS: verified against {len(roots)} source repo(s)")
 
     if args.verify_live_urls:
         url_errors = verify_live_urls(doc)
