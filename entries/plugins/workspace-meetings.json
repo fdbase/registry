@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.workspace-meetings",
   "slug": "workspace-meetings",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "minHostVersion": "0.10.0",
   "extsdkRange": ">=0.10.0 <1.0.0",
   "tier": "tier2",
@@ -44,24 +44,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "742cdcc6c26ead0b0c8ecbb0dcd2f8db2832baff59ad2efa10ded920799c554a",
-        "sizeBytes": 4787165
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-meetings-0.9.1-linux-amd64.fdbpkg",
+        "sha256": "c5c3faf46e976446cc4ed55536d63318dfa4b51dc7ad66e9a5eecd1aee79ee57",
+        "sizeBytes": 4824616
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "0ec5f962d7638a6f710d44f6f439ccd6f5b70328032368919fb41734045e3514",
-        "sizeBytes": 4305545
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-meetings-0.9.1-linux-arm64.fdbpkg",
+        "sha256": "36d21d77e57c55e5635783dae0a29ccae104e9ed0bfbe0c18961d779d56752b5",
+        "sizeBytes": 4340856
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "bea70351bb6cc581e77f685c33140098a6478c8a7495efc569e3a230de22c810",
-        "sizeBytes": 4488621
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-meetings-0.9.1-darwin-arm64.fdbpkg",
+        "sha256": "964b8268843451dd10443f86d129c4725e6d6b77b0d64055ace9e2c6393467c8",
+        "sizeBytes": 4527324
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/workspace-meetings:0.9.0",
-      "digest": "sha256:276e73f042f3fb378af614e2cf6aa6d7c6fc081c14ea52e36fccbe9f31998064"
+      "image": "ghcr.io/fdbase/workspace-meetings:0.9.1",
+      "digest": "sha256:e1268a7bd219acbe7e7e4cb391b26d4057a1409f7d5a066bc42c2b079b2637e5"
     }
   }
 }

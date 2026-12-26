@@ -138,7 +138,7 @@ class BuildIndexTest(unittest.TestCase):
         for ws_slug in ("workspace-calendar", "workspace-meetings", "workspace-projects", "workspace-hub-chat"):
             ws_entry = plugin_by_slug[ws_slug]
             self.assertEqual(ws_entry["id"], f"fdbase.{ws_slug}")
-            self.assertEqual(ws_entry["version"], "0.9.0")
+            self.assertEqual(ws_entry["version"], "0.9.1")
             self.assertEqual(ws_entry["tier"], "tier2")
             self.assertEqual(ws_entry["status"], "published")
             self.assertEqual(ws_entry["repository"], "https://github.com/fdbase/workspace-suite")
@@ -154,7 +154,7 @@ class BuildIndexTest(unittest.TestCase):
             for arch in build_index.REQUIRED_TIER2_ARCHES:
                 self.assertRegex(ws_entry["artifacts"]["fdbpkg"][arch]["sha256"], build_index.SHA256_RE)
                 self.assertGreater(ws_entry["artifacts"]["fdbpkg"][arch]["sizeBytes"], 0)
-            self.assertEqual(ws_entry["artifacts"]["oci"]["image"], f"ghcr.io/fdbase/{ws_slug}:0.9.0")
+            self.assertEqual(ws_entry["artifacts"]["oci"]["image"], f"ghcr.io/fdbase/{ws_slug}:0.9.1")
             self.assertTrue(ws_entry["artifacts"]["oci"]["digest"].startswith("sha256:"))
         ext_pm = plugin_by_slug["ext-pm"]
         self.assertEqual(ext_pm["version"], "0.14.0")

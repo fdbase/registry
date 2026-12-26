@@ -3,7 +3,7 @@
   "species": "plugin",
   "id": "fdbase.workspace-projects",
   "slug": "workspace-projects",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "minHostVersion": "0.10.0",
   "extsdkRange": ">=0.10.0 <1.0.0",
   "tier": "tier2",
@@ -45,24 +45,24 @@
   "artifacts": {
     "fdbpkg": {
       "linux-amd64": {
-        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-linux-amd64.fdbpkg",
-        "sha256": "e517e3151169e88d1f66cf694bfa6b998630f95558697407274cf34f21f5e4fe",
-        "sizeBytes": 4349402
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-projects-0.9.1-linux-amd64.fdbpkg",
+        "sha256": "e56de32a22f4c038603c80b01cdeb54cdcfe516925b8286bbdf6589cb97f40e2",
+        "sizeBytes": 4389947
       },
       "linux-arm64": {
-        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-linux-arm64.fdbpkg",
-        "sha256": "70885f477e3cda91a283fc48c03cf6dd3407b58c24a74d1404d55e12ff25791a",
-        "sizeBytes": 3917593
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-projects-0.9.1-linux-arm64.fdbpkg",
+        "sha256": "04a401c810e120f86d521a70e41e73463ac3aca1799a51e7d5dd37738a70458b",
+        "sizeBytes": 3958843
       },
       "darwin-arm64": {
-        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-darwin-arm64.fdbpkg",
-        "sha256": "29364230a358b592c20cb5796ef0ba8b3526e8a71fffe99be2c2ecf58bee08f1",
-        "sizeBytes": 4091066
+        "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-projects-0.9.1-darwin-arm64.fdbpkg",
+        "sha256": "5481af22770447c499445c14874a1a54f25e3adc315a4eec7c698c82ac91c602",
+        "sizeBytes": 4129739
       }
     },
     "oci": {
-      "image": "ghcr.io/fdbase/workspace-projects:0.9.0",
-      "digest": "sha256:8f7c629b0a87f0c4e1884aebf41fbe4b90942415349ca0563c023a0a9d81bc83"
+      "image": "ghcr.io/fdbase/workspace-projects:0.9.1",
+      "digest": "sha256:350b23494d11d0b38062c493979bbbddde1744214cbe46e5f9f20c96ff8ed3ea"
     }
   }
 }
