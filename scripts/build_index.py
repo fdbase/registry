@@ -1659,7 +1659,7 @@ def main(argv: list[str] | None = None) -> int:
         "--source-repos",
         type=str,
         default="",
-        help="Optional comma-separated paths to source plugin repos (e.g. fdbase-plugins,fdbase-workspace-suite) for source-to-registry consistency checks",
+        help="Optional comma-separated paths to source plugin repos (e.g. fdbase-plugins) for source-to-registry consistency checks",
     )
     parser.add_argument(
         "--strict-source-versions",

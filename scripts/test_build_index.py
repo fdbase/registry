@@ -142,7 +142,7 @@ class BuildIndexTest(unittest.TestCase):
             self.assertEqual(ws_entry["version"], "0.9.1")
             self.assertEqual(ws_entry["tier"], "tier2")
             self.assertEqual(ws_entry["status"], "published")
-            self.assertEqual(ws_entry["repository"], "https://github.com/fdbase/workspace-suite")
+            self.assertEqual(ws_entry["repository"], "https://github.com/fdbase/plugins")
             self.assertEqual(ws_entry["extsdkRange"], ">=0.10.0 <1.0.0")
             self.assertIn("http.assets", ws_entry["capabilities"])
             self.assertEqual(ws_entry["mobileSupport"]["renderTier"], "l2_iframe")
