@@ -1120,6 +1120,140 @@ class BuildIndexTest(unittest.TestCase):
             self.assertIn("plugin 'ext-pm' id mismatch", joined)
             self.assertIn("plugin 'ext-pm' egressDomains drift", joined)
 
+    def test_27_tuf_lite_fields_defaults_monotonic_seq_and_expires_at(self) -> None:
+        doc = build_index.build_index_document(REPO_ROOT)
+        self.assertIsInstance(doc["seq"], int)
+        self.assertGreaterEqual(doc["seq"], 1)
+        self.assertRegex(doc["expiresAt"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+        gen_dt = build_index._parse_iso8601_utc(doc["generatedAt"], "generatedAt")
+        exp_dt = build_index._parse_iso8601_utc(doc["expiresAt"], "expiresAt")
+        self.assertEqual((exp_dt - gen_dt).days, build_index.DEFAULT_EXPIRES_DAYS)
+        self.assertEqual(doc["revokedKeyIds"], [])
+        self.assertEqual(doc["yankedPackages"], {})
+        self.assertTrue(doc["snapshotUrl"].endswith(f"/snapshots/{doc['contentSha256']}/index.json"))
+        self.assertEqual(build_index.validate_index_document(doc), [])
+
+        with tempfile.TemporaryDirectory() as td:
+            prev_path = Path(td) / "prev-index.json"
+            # 1. Changed contentSha256 increments seq monotonically from previous index.
+            prev_path.write_text(
+                json.dumps({"seq": 7, "contentSha256": "0" * 64}),
+                encoding="utf-8",
+            )
+            doc_inc = build_index.build_index_document(REPO_ROOT, prev_index_path=prev_path)
+            self.assertEqual(doc_inc["seq"], 8)
+
+            # 2. Identical contentSha256 preserves seq deterministically unless bump_seq=True.
+            prev_path.write_text(
+                json.dumps({"seq": 8, "contentSha256": doc["contentSha256"]}),
+                encoding="utf-8",
+            )
+            doc_same = build_index.build_index_document(REPO_ROOT, prev_index_path=prev_path)
+            self.assertEqual(doc_same["seq"], 8)
+
+            doc_bumped = build_index.build_index_document(REPO_ROOT, prev_index_path=prev_path, bump_seq=True)
+            self.assertEqual(doc_bumped["seq"], 9)
+
+            # 3. Explicit seq override wins.
+            doc_explicit = build_index.build_index_document(REPO_ROOT, seq=42, prev_index_path=prev_path)
+            self.assertEqual(doc_explicit["seq"], 42)
+
+        # 4. Invalid TUF-Lite metadata must be rejected by validate_index_document.
+        bad = copy.deepcopy(doc)
+        bad["seq"] = 0
+        bad["expiresAt"] = "2020-01-01T00:00:00+08:00"
+        bad["revokedKeyIds"] = ["bad key id!"]
+        bad["yankedPackages"] = {"not-a-sha": ""}
+        bad["snapshotUrl"] = doc["snapshotUrl"].replace(doc["contentSha256"], "f" * 64)
+        errs = build_index.validate_index_document(bad)
+        self.assertTrue(any("index.seq" in e for e in errs))
+        self.assertTrue(any("index.expiresAt" in e for e in errs))
+        self.assertTrue(any("index.revokedKeyIds" in e for e in errs))
+        self.assertTrue(any("index.yankedPackages" in e for e in errs))
+        self.assertTrue(any("index.snapshotUrl" in e for e in errs))
+
+    def test_28_tuf_lite_entry_yanked_revocation_and_atomic_pointer_roundtrip(self) -> None:
+        plugin = json.loads((REPO_ROOT / "entries/plugins/channel-slack.json").read_text("utf-8"))
+
+        # Entry-level optional yanked / revokedReason validation.
+        ok_yanked = copy.deepcopy(plugin)
+        ok_yanked["yanked"] = True
+        ok_yanked["revokedReason"] = "CVE-2026-9999: critical parser bug"
+        self.assertEqual(
+            build_index.validate_entry(ok_yanked, "plugin", ok_yanked["slug"], "entries/plugins/channel-slack.json"),
+            [],
+        )
+
+        bad_yanked = copy.deepcopy(plugin)
+        bad_yanked["yanked"] = "yes"
+        bad_yanked["revokedReason"] = "   "
+        errs = build_index.validate_entry(bad_yanked, "plugin", bad_yanked["slug"], "entries/plugins/channel-slack.json")
+        self.assertTrue(any(".yanked: must be a boolean" in e for e in errs))
+        self.assertTrue(any(".revokedReason: must be a non-empty string" in e for e in errs))
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for d in ("plugins", "templates", "themes"):
+                (root / "entries" / d).mkdir(parents=True)
+            (root / "entries/plugins/channel-slack.json").write_text(json.dumps(ok_yanked), encoding="utf-8")
+
+            extra_sha = "a" * 64
+            doc = build_index.build_index_document(
+                root,
+                revoked_key_ids=["key-2025-compromised"],
+                yanked_packages={extra_sha: "manual security yank"},
+            )
+            self.assertEqual(doc["revokedKeyIds"], ["key-2025-compromised"])
+            self.assertIn(extra_sha, doc["yankedPackages"])
+            self.assertEqual(doc["yankedPackages"][extra_sha], "manual security yank")
+            # All published artifact digests of the yanked plugin must be auto-aggregated into yankedPackages.
+            for arch in build_index.REQUIRED_TIER2_ARCHES:
+                arch_sha = ok_yanked["artifacts"]["fdbpkg"][arch]["sha256"]
+                self.assertEqual(doc["yankedPackages"][arch_sha], "CVE-2026-9999: critical parser bug")
+
+            # Verify --pointer-out writes atomic pointer with snapshotUrl + verifiable inline signature.
+            priv_path = root / "priv.pem"
+            pub_path = root / "pub.pem"
+            out_index = root / "dist/index.json"
+            out_sig = root / "dist/index.json.sig"
+            out_pointer = root / "dist/latest.json"
+            subprocess.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(priv_path)], check=True)
+            subprocess.run(["openssl", "pkey", "-in", str(priv_path), "-pubout", "-out", str(pub_path)], check=True)
+
+            rc = build_index.main(
+                [
+                    "--repo-root",
+                    str(root),
+                    "--check",
+                    "--seq",
+                    "12",
+                    "--revoked-key-ids",
+                    "key-2025-compromised",
+                    "--out",
+                    str(out_index),
+                    "--sign-out",
+                    str(out_sig),
+                    "--pointer-out",
+                    str(out_pointer),
+                    "--private-key",
+                    str(priv_path),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            pointer = json.loads(out_pointer.read_text(encoding="utf-8"))
+            self.assertEqual(pointer["schemaVersion"], build_index.POINTER_SCHEMA_VERSION)
+            self.assertEqual(pointer["seq"], 12)
+            self.assertEqual(pointer["revokedKeyIds"], ["key-2025-compromised"])
+            self.assertTrue(pointer["snapshotUrl"].endswith(f"/snapshots/{pointer['contentSha256']}/index.json"))
+            self.assertEqual(pointer["snapshotSignatureUrl"], f"{pointer['snapshotUrl']}.sig")
+            self.assertTrue(
+                build_index.verify_bytes_ed25519(
+                    out_index.read_bytes(),
+                    pointer["signature"],
+                    pub_path.read_text(encoding="utf-8"),
+                )
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

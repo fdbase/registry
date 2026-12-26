@@ -15,6 +15,10 @@ permissions:
   contents: read
 
 jobs:
+  hygiene:
+    name: Organization Hygiene Gate
+    uses: fdbase/.github/.github/workflows/reusable-hygiene.yml@main
+
   validate:
     name: Validate Registry Entries & Build Index
     runs-on: ubuntu-latest
@@ -41,3 +45,31 @@ jobs:
           name: registry-index-preview
           path: dist/index.json
           retention-days: 7
+
+  ci-gate:
+    name: CI Gate
+    needs:
+      - hygiene
+      - validate
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Aggregate required CI job outcomes
+        env:
+          RES_HYGIENE: ${{ needs.hygiene.result }}
+          RES_VALIDATE: ${{ needs.validate.result }}
+        run: |
+          set -euo pipefail
+          echo "hygiene=${RES_HYGIENE} validate=${RES_VALIDATE}"
+          for pair in \
+            "hygiene:${RES_HYGIENE}" \
+            "validate:${RES_VALIDATE}"; do
+            name="${pair%%:*}"
+            res="${pair#*:}"
+            if [[ "${res}" != "success" && "${res}" != "skipped" ]]; then
+              echo "ERROR: required CI job '${name}' finished with status '${res}'" >&2
+              exit 1
+            fi
+          done
+          echo "PASS: all applicable CI gates succeeded."

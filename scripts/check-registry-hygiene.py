@@ -17,6 +17,9 @@ from pathlib import Path
 
 USES_RE = re.compile(r"^\s*(?:-\s*)?uses:\s*['\"]?([^'\"#\s]+)['\"]?(?:\s+#.*)?$")
 SHA_PINNED_USES_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?@[0-9a-f]{40}$")
+ORG_REUSABLE_RE = re.compile(
+    r"^fdbase/\.github/\.github/workflows/[A-Za-z0-9._-]+\.ya?ml@(?:main|[0-9a-f]{40})$"
+)
 MD_LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 
 SECRET_PATTERNS = [
@@ -63,7 +66,7 @@ def check_workflows(repo_root: Path) -> list[str]:
             if not m:
                 continue
             ref = m.group(1)
-            if ref.startswith("./") or ref.startswith("docker://"):
+            if ref.startswith("./") or ref.startswith("docker://") or ORG_REUSABLE_RE.match(ref):
                 continue
             if not SHA_PINNED_USES_RE.match(ref):
                 errors.append(

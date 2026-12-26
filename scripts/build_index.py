@@ -20,12 +20,15 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 ENTRY_SCHEMA_VERSION = "fdbase.registry.entry/v1"
 PRESET_SCHEMA_VERSION = "fdbase.registry.preset/v1"
 INDEX_SCHEMA_VERSION = "fdbase.registry.index/v1"
+POINTER_SCHEMA_VERSION = "fdbase.registry.pointer/v1"
+DEFAULT_EXPIRES_DAYS = 30
 
 ALLOWED_PRESET_MODES = {"opc", "enterprise"}
 # Canonical post-Stage-3A (#230) & post-Stage-3B (#268) compiled-in L3 built-in modules in fdbase.
@@ -121,6 +124,7 @@ SEMVER_RANGE_TOKEN_RE = re.compile(
 CAPABILITY_RE = re.compile(r"^[a-z0-9][a-z0-9._:/-]{1,126}[a-z0-9]$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 OCI_DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+KEY_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{1,127}$")
 TRUSTED_OCI_IMAGE_RE = re.compile(
     r"^ghcr\.io/fdbase/[a-z0-9][a-z0-9._/-]*:[A-Za-z0-9][A-Za-z0-9._-]*$"
 )
@@ -501,6 +505,12 @@ def validate_entry(
     lic = entry.get("license")
     if not isinstance(lic, str) or not lic.strip():
         errors.append(f"{prefix}: license must be a non-empty SPDX identifier")
+
+    if "yanked" in entry and not isinstance(entry["yanked"], bool):
+        errors.append(f"{prefix}.yanked: must be a boolean")
+    if "revokedReason" in entry and entry["revokedReason"] is not None:
+        if not isinstance(entry["revokedReason"], str) or not entry["revokedReason"].strip():
+            errors.append(f"{prefix}.revokedReason: must be a non-empty string")
 
     _check_bilingual(entry.get("name"), f"{prefix}.name", errors)
     _check_bilingual(entry.get("description"), f"{prefix}.description", errors)
@@ -1087,7 +1097,239 @@ def _detect_deterministic_timestamp(repo_root: Path) -> str:
     return "1970-01-01T00:00:00Z"
 
 
-def build_index_document(repo_root: Path, *, strict_origins: bool = True) -> dict[str, Any]:
+def _parse_iso8601_utc(value: str, field: str) -> datetime:
+    if not isinstance(value, str) or not value.strip():
+        raise ValidationError([f"{field}: must be a non-empty ISO-8601 timestamp string"])
+    raw = value.strip()
+    normalized = raw[:-1] + "+00:00" if raw.endswith("Z") else raw
+    try:
+        dt = datetime.fromisoformat(normalized)
+    except ValueError as exc:
+        raise ValidationError([f"{field}: invalid ISO-8601 timestamp '{value}': {exc}"]) from exc
+    if dt.tzinfo is None:
+        raise ValidationError([f"{field}: timestamp '{value}' must include timezone (UTC 'Z' or offset)"])
+    return dt.astimezone(timezone.utc)
+
+
+def _compute_expires_at(
+    generated_at: str,
+    *,
+    expires_days: int = DEFAULT_EXPIRES_DAYS,
+    explicit_expires_at: str | None = None,
+) -> str:
+    gen_dt = _parse_iso8601_utc(generated_at, "generatedAt")
+    env_override = os.environ.get("REGISTRY_EXPIRES_AT", "").strip()
+    chosen_explicit = explicit_expires_at.strip() if isinstance(explicit_expires_at, str) and explicit_expires_at.strip() else env_override
+    if chosen_explicit:
+        exp_dt = _parse_iso8601_utc(chosen_explicit, "expiresAt")
+        if exp_dt <= gen_dt:
+            raise ValidationError(
+                [f"expiresAt: '{chosen_explicit}' must be strictly after generatedAt '{generated_at}'"]
+            )
+        return exp_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    if not _is_strict_int(expires_days) or expires_days <= 0:
+        raise ValidationError([f"expiresDays: must be a positive integer, got {expires_days!r}"])
+    return (gen_dt + timedelta(days=expires_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _extract_entry_sha256s(entry: dict[str, Any]) -> list[str]:
+    digests: list[str] = []
+    artifacts = entry.get("artifacts")
+    if not isinstance(artifacts, dict):
+        return digests
+    fdbpkg = artifacts.get("fdbpkg")
+    if isinstance(fdbpkg, dict):
+        if isinstance(fdbpkg.get("sha256"), str) and SHA256_RE.match(fdbpkg["sha256"]):
+            digests.append(fdbpkg["sha256"])
+        else:
+            for arch in sorted(fdbpkg.keys()):
+                asset = fdbpkg[arch]
+                if isinstance(asset, dict) and isinstance(asset.get("sha256"), str) and SHA256_RE.match(asset["sha256"]):
+                    digests.append(asset["sha256"])
+    theme_json = artifacts.get("themeJson")
+    if isinstance(theme_json, dict) and isinstance(theme_json.get("sha256"), str) and SHA256_RE.match(theme_json["sha256"]):
+        digests.append(theme_json["sha256"])
+    oci = artifacts.get("oci")
+    if isinstance(oci, dict) and isinstance(oci.get("digest"), str) and OCI_DIGEST_RE.match(oci["digest"]):
+        digests.append(oci["digest"].split(":", 1)[1])
+    return sorted(set(digests))
+
+
+def _normalize_revoked_key_ids(revoked_key_ids: list[str] | None) -> list[str]:
+    if revoked_key_ids is None:
+        return []
+    if not isinstance(revoked_key_ids, list):
+        raise ValidationError(["revokedKeyIds: must be a list of key ID strings"])
+    errors: list[str] = []
+    cleaned: set[str] = set()
+    for idx, kid in enumerate(revoked_key_ids):
+        if not isinstance(kid, str) or not KEY_ID_RE.match(kid.strip()):
+            errors.append(f"revokedKeyIds[{idx}]: invalid key ID '{kid}'")
+            continue
+        cleaned.add(kid.strip())
+    if errors:
+        raise ValidationError(errors)
+    return sorted(cleaned)
+
+
+def _normalize_yanked_packages(yanked_packages: dict[str, str] | None) -> dict[str, str]:
+    if yanked_packages is None:
+        return {}
+    if not isinstance(yanked_packages, dict):
+        raise ValidationError(["yankedPackages: must be an object mapping 64-hex sha256 to reason string"])
+    errors: list[str] = []
+    out: dict[str, str] = {}
+    for sha, reason in yanked_packages.items():
+        if not isinstance(sha, str) or not SHA256_RE.match(sha):
+            errors.append(f"yankedPackages: key '{sha}' must be a lowercase 64-hex sha256")
+            continue
+        if not isinstance(reason, str) or not reason.strip():
+            errors.append(f"yankedPackages[{sha}]: reason must be a non-empty string")
+            continue
+        out[sha] = reason.strip()
+    if errors:
+        raise ValidationError(errors)
+    return dict(sorted(out.items()))
+
+
+def _resolve_seq(
+    repo_root: Path,
+    content_sha256: str,
+    *,
+    explicit_seq: int | None = None,
+    prev_index_path: Path | None = None,
+    bump_seq: bool = False,
+) -> int:
+    if explicit_seq is not None:
+        if not _is_strict_int(explicit_seq) or explicit_seq < 1:
+            raise ValidationError([f"seq: must be a positive integer >= 1, got {explicit_seq!r}"])
+        return explicit_seq
+
+    env_seq = os.environ.get("REGISTRY_INDEX_SEQ", "").strip()
+    if env_seq:
+        try:
+            parsed = int(env_seq)
+        except ValueError as exc:
+            raise ValidationError([f"REGISTRY_INDEX_SEQ: must be a positive integer, got '{env_seq}'"]) from exc
+        if parsed < 1:
+            raise ValidationError([f"REGISTRY_INDEX_SEQ: must be >= 1, got {parsed}"])
+        return parsed
+
+    candidate = prev_index_path if prev_index_path is not None else (repo_root / "dist" / "index.json")
+    if candidate.is_file():
+        try:
+            prev_doc = json.loads(candidate.read_text(encoding="utf-8"))
+        except Exception as exc:
+            if prev_index_path is not None:
+                raise ValidationError([f"prevIndex ({candidate}): invalid JSON: {exc}"]) from exc
+            return 1
+        if isinstance(prev_doc, dict):
+            raw_prev_seq = prev_doc.get("seq")
+            prev_seq = raw_prev_seq if _is_strict_int(raw_prev_seq) and raw_prev_seq >= 1 else 0
+            prev_sha = prev_doc.get("contentSha256")
+            if bump_seq:
+                return prev_seq + 1
+            if prev_sha == content_sha256 and prev_seq >= 1:
+                return prev_seq
+            return prev_seq + 1
+    return 1
+
+
+def validate_index_document(doc: dict[str, Any]) -> list[str]:
+    """Validate top-level TUF-Lite freeze-protection & revocation fields on an index document."""
+    errors: list[str] = []
+    if not isinstance(doc, dict):
+        return ["index: top-level JSON must be an object"]
+
+    seq = doc.get("seq")
+    if not _is_strict_int(seq) or seq < 1:
+        errors.append(f"index.seq: must be a monotonically increasing integer >= 1, got {seq!r}")
+
+    gen_dt: datetime | None = None
+    try:
+        gen_dt = _parse_iso8601_utc(doc.get("generatedAt", ""), "index.generatedAt")
+    except ValidationError as exc:
+        errors.extend(exc.errors)
+
+    expires_raw = doc.get("expiresAt")
+    if not isinstance(expires_raw, str) or not expires_raw.endswith("Z"):
+        errors.append(f"index.expiresAt: must be a UTC ISO-8601 string ending with 'Z', got {expires_raw!r}")
+    else:
+        try:
+            exp_dt = _parse_iso8601_utc(expires_raw, "index.expiresAt")
+            if gen_dt is not None and exp_dt <= gen_dt:
+                errors.append("index.expiresAt: must be strictly after index.generatedAt")
+        except ValidationError as exc:
+            errors.extend(exc.errors)
+
+    revoked_keys = doc.get("revokedKeyIds")
+    if not isinstance(revoked_keys, list):
+        errors.append("index.revokedKeyIds: must be a list of key ID strings")
+    else:
+        seen_kids: set[str] = set()
+        for idx, kid in enumerate(revoked_keys):
+            if not isinstance(kid, str) or not KEY_ID_RE.match(kid):
+                errors.append(f"index.revokedKeyIds[{idx}]: invalid key ID '{kid}'")
+            elif kid in seen_kids:
+                errors.append(f"index.revokedKeyIds[{idx}]: duplicate key ID '{kid}'")
+            else:
+                seen_kids.add(kid)
+
+    yanked = doc.get("yankedPackages")
+    if not isinstance(yanked, dict):
+        errors.append("index.yankedPackages: must be an object mapping 64-hex sha256 to reason string")
+    else:
+        for sha, reason in yanked.items():
+            if not isinstance(sha, str) or not SHA256_RE.match(sha):
+                errors.append(f"index.yankedPackages: key '{sha}' must be a lowercase 64-hex sha256")
+            if not isinstance(reason, str) or not reason.strip():
+                errors.append(f"index.yankedPackages[{sha}]: reason must be a non-empty string")
+
+    snap_url = doc.get("snapshotUrl")
+    content_sha = doc.get("contentSha256")
+    if snap_url is not None:
+        _check_https_url(snap_url, "index.snapshotUrl", errors, strict_origins=False)
+        if isinstance(snap_url, str) and isinstance(content_sha, str):
+            expected_suffix = f"/snapshots/{content_sha}/index.json"
+            if not snap_url.endswith(expected_suffix):
+                errors.append(f"index.snapshotUrl: must end with '{expected_suffix}'")
+
+    return errors
+
+
+def build_pointer_document(doc: dict[str, Any], signature_b64: str) -> dict[str, Any]:
+    """Build atomic TUF-Lite pointer manifest referencing the immutable snapshot + inline Ed25519 signature."""
+    snapshot_url = str(doc.get("snapshotUrl") or "").strip()
+    if not snapshot_url:
+        raise ValidationError(["pointer: index document is missing snapshotUrl"])
+    if not isinstance(signature_b64, str) or not signature_b64.strip():
+        raise ValidationError(["pointer: signature_b64 must be a non-empty base64 Ed25519 signature"])
+    return {
+        "schemaVersion": POINTER_SCHEMA_VERSION,
+        "seq": doc["seq"],
+        "generatedAt": doc["generatedAt"],
+        "expiresAt": doc["expiresAt"],
+        "contentSha256": doc["contentSha256"],
+        "snapshotUrl": snapshot_url,
+        "snapshotSignatureUrl": f"{snapshot_url}.sig",
+        "signature": signature_b64.strip(),
+        "revokedKeyIds": doc["revokedKeyIds"],
+        "yankedPackages": doc["yankedPackages"],
+    }
+
+
+def build_index_document(
+    repo_root: Path,
+    *,
+    strict_origins: bool = True,
+    seq: int | None = None,
+    prev_index_path: Path | None = None,
+    bump_seq: bool = False,
+    expires_days: int = DEFAULT_EXPIRES_DAYS,
+    expires_at: str | None = None,
+    revoked_key_ids: list[str] | None = None,
+    yanked_packages: dict[str, str] | None = None,
+) -> dict[str, Any]:
     entries_root = repo_root / "entries"
     grouped = load_and_validate_entries(entries_root, strict_origins=strict_origins)
     presets = load_and_validate_presets(
@@ -1096,6 +1338,17 @@ def build_index_document(repo_root: Path, *, strict_origins: bool = True) -> dic
         known_template_slugs={e["slug"] for e in grouped["templates"]},
         known_theme_slugs={e["slug"] for e in grouped["themes"]},
     )
+    all_entries = grouped["plugins"] + grouped["templates"] + grouped["themes"]
+
+    normalized_revoked = _normalize_revoked_key_ids(revoked_key_ids)
+    merged_yanked = _normalize_yanked_packages(yanked_packages)
+    for entry in all_entries:
+        if entry.get("yanked") is True:
+            reason = str(entry.get("revokedReason") or "yanked").strip() or "yanked"
+            for digest in _extract_entry_sha256s(entry):
+                merged_yanked.setdefault(digest, reason)
+    merged_yanked = dict(sorted(merged_yanked.items()))
+
     canonical_payload: dict[str, Any] = {
         "plugins": grouped["plugins"],
         "templates": grouped["templates"],
@@ -1103,21 +1356,44 @@ def build_index_document(repo_root: Path, *, strict_origins: bool = True) -> dic
     }
     if presets:
         canonical_payload["presets"] = presets
+    if normalized_revoked:
+        canonical_payload["revokedKeyIds"] = normalized_revoked
+    if merged_yanked:
+        canonical_payload["yankedPackages"] = merged_yanked
     canonical_entries = json.dumps(
         canonical_payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
     ).encode("utf-8")
     content_sha256 = hashlib.sha256(canonical_entries).hexdigest()
 
-    all_entries = grouped["plugins"] + grouped["templates"] + grouped["themes"]
     published_count = sum(1 for e in all_entries if e.get("status") == "published")
+    generated_at = _detect_deterministic_timestamp(repo_root)
+    computed_expires_at = _compute_expires_at(
+        generated_at,
+        expires_days=expires_days,
+        explicit_expires_at=expires_at,
+    )
+    resolved_seq = _resolve_seq(
+        repo_root,
+        content_sha256,
+        explicit_seq=seq,
+        prev_index_path=prev_index_path,
+        bump_seq=bump_seq,
+    )
+    registry_url = "https://fdbase.com/registry/index.json"
+    snapshot_url = f"{registry_url.rsplit('/', 1)[0]}/snapshots/{content_sha256}/index.json"
 
-    return {
+    doc = {
         "schemaVersion": INDEX_SCHEMA_VERSION,
-        "registry": "https://fdbase.com/registry/index.json",
+        "registry": registry_url,
         "repository": "https://github.com/fdbase/registry",
         "sourceRevision": _detect_git_revision(repo_root),
-        "generatedAt": _detect_deterministic_timestamp(repo_root),
+        "seq": resolved_seq,
+        "generatedAt": generated_at,
+        "expiresAt": computed_expires_at,
         "contentSha256": content_sha256,
+        "snapshotUrl": snapshot_url,
+        "revokedKeyIds": normalized_revoked,
+        "yankedPackages": merged_yanked,
         "counts": {
             "plugins": len(grouped["plugins"]),
             "templates": len(grouped["templates"]),
@@ -1131,6 +1407,10 @@ def build_index_document(repo_root: Path, *, strict_origins: bool = True) -> dic
         "themes": grouped["themes"],
         "presets": presets,
     }
+    index_errors = validate_index_document(doc)
+    if index_errors:
+        raise ValidationError(index_errors)
+    return doc
 
 
 def serialize_index(doc: dict[str, Any]) -> bytes:
@@ -1291,11 +1571,47 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Allow non-official HTTPS/OCI origins (intended only for self-hosted enterprise mirror forks)",
     )
+    parser.add_argument("--seq", type=int, default=None, help="Explicit monotonically increasing TUF-Lite index seq (>= 1)")
+    parser.add_argument(
+        "--prev-index",
+        type=Path,
+        default=None,
+        help="Optional previous index.json path used to compute monotonic seq (defaults to dist/index.json if present)",
+    )
+    parser.add_argument(
+        "--bump-seq",
+        action="store_true",
+        help="Force incrementing seq from previous index even when contentSha256 is unchanged (e.g. expiresAt renewal)",
+    )
+    parser.add_argument(
+        "--expires-days",
+        type=int,
+        default=DEFAULT_EXPIRES_DAYS,
+        help=f"Days after generatedAt until expiresAt (default: {DEFAULT_EXPIRES_DAYS})",
+    )
+    parser.add_argument("--expires-at", type=str, default=None, help="Explicit UTC ISO-8601 expiresAt timestamp")
+    parser.add_argument(
+        "--revoked-key-ids",
+        type=str,
+        default="",
+        help="Optional comma-separated list of revoked signing key IDs",
+    )
+    parser.add_argument(
+        "--yanked-packages",
+        type=Path,
+        default=None,
+        help="Optional JSON file mapping yanked 64-hex package sha256 to revocation reason",
+    )
     parser.add_argument("--out", type=Path, help="Write deterministic index.json to this path")
     parser.add_argument(
         "--sign-out",
         type=Path,
         help="Write base64 Ed25519 signature to this path (uses --private-key or REGISTRY_SIGNING_PRIVATE_KEY)",
+    )
+    parser.add_argument(
+        "--pointer-out",
+        type=Path,
+        help="Write atomic TUF-Lite pointer JSON (with snapshotUrl + inline Ed25519 signature) to this path",
     )
     parser.add_argument(
         "--public-key-out",
@@ -1327,9 +1643,29 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     strict_origins = not args.allow_custom_origins
+    revoked_list = [k.strip() for k in args.revoked_key_ids.split(",") if k.strip()] if args.revoked_key_ids else []
+    yanked_map: dict[str, str] | None = None
+    if args.yanked_packages is not None:
+        try:
+            loaded_yanked = json.loads(args.yanked_packages.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"ERROR: failed to read --yanked-packages file {args.yanked_packages}: {exc}", file=sys.stderr)
+            return 2
+        yanked_map = loaded_yanked
+
+    build_kwargs: dict[str, Any] = {
+        "strict_origins": strict_origins,
+        "seq": args.seq,
+        "prev_index_path": args.prev_index,
+        "bump_seq": args.bump_seq,
+        "expires_days": args.expires_days,
+        "expires_at": args.expires_at,
+        "revoked_key_ids": revoked_list,
+        "yanked_packages": yanked_map,
+    }
 
     try:
-        doc = build_index_document(args.repo_root, strict_origins=strict_origins)
+        doc = build_index_document(args.repo_root, **build_kwargs)
     except ValidationError as exc:
         print("REGISTRY_VALIDATION_FAILED:", file=sys.stderr)
         for err in exc.errors:
@@ -1339,7 +1675,7 @@ def main(argv: list[str] | None = None) -> int:
     payload = serialize_index(doc)
 
     if args.check:
-        payload2 = serialize_index(build_index_document(args.repo_root, strict_origins=strict_origins))
+        payload2 = serialize_index(build_index_document(args.repo_root, **build_kwargs))
         if payload != payload2:
             print("ERROR: non-deterministic index serialization detected", file=sys.stderr)
             return 1
@@ -1349,6 +1685,7 @@ def main(argv: list[str] | None = None) -> int:
             f"({c['plugins']} plugins, {c['templates']} templates, {c['themes']} themes, "
             f"{c.get('presets', 0)} presets; "
             f"{c['published']}/{c['total']} published), "
+            f"seq={doc['seq']}, expiresAt={doc['expiresAt']}, "
             f"sha256={doc['contentSha256'][:16]}"
         )
 
@@ -1382,24 +1719,33 @@ def main(argv: list[str] | None = None) -> int:
         print(f"WROTE_INDEX: {args.out} ({len(payload)} bytes)")
 
     private_key_material = ""
-    if args.sign_out or args.public_key_out:
+    if args.sign_out or args.pointer_out or args.public_key_out:
         if args.private_key:
             private_key_material = args.private_key.read_text(encoding="utf-8")
         else:
             private_key_material = os.environ.get("REGISTRY_SIGNING_PRIVATE_KEY", "")
 
     sig_b64: str | None = None
-    if args.sign_out:
+    if args.sign_out or args.pointer_out:
         if not private_key_material.strip():
             print(
-                "ERROR: --sign-out requested but neither --private-key nor REGISTRY_SIGNING_PRIVATE_KEY is set",
+                "ERROR: --sign-out/--pointer-out requested but neither --private-key nor REGISTRY_SIGNING_PRIVATE_KEY is set",
                 file=sys.stderr,
             )
             return 2
         sig_b64 = sign_bytes_ed25519(payload, private_key_material)
+
+    if args.sign_out and sig_b64 is not None:
         args.sign_out.parent.mkdir(parents=True, exist_ok=True)
         args.sign_out.write_text(sig_b64 + "\n", encoding="utf-8")
         print(f"WROTE_SIGNATURE: {args.sign_out}")
+
+    if args.pointer_out and sig_b64 is not None:
+        pointer_doc = build_pointer_document(doc, sig_b64)
+        pointer_payload = serialize_index(pointer_doc)
+        args.pointer_out.parent.mkdir(parents=True, exist_ok=True)
+        args.pointer_out.write_bytes(pointer_payload)
+        print(f"WROTE_POINTER: {args.pointer_out} ({len(pointer_payload)} bytes)")
 
     if args.public_key_out:
         expected_pub_material = ""

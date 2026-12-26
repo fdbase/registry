@@ -32,9 +32,20 @@ jobs:
           set -euo pipefail
           python3 scripts/check-registry-hygiene.py
           python3 -m unittest discover -s scripts -p "test_*.py" -v
-          python3 scripts/build_index.py --check --out dist/index.json
+          mkdir -p dist
+          PREV_ARGS=()
+          if curl -fsSL --max-time 15 "https://fdbase.com/registry/index.json" -o dist/prev-index.json; then
+            if python3 -c "import json; json.load(open('dist/prev-index.json', encoding='utf-8'))" 2>/dev/null; then
+              PREV_ARGS=(--prev-index dist/prev-index.json)
+            else
+              rm -f dist/prev-index.json
+            fi
+          else
+            rm -f dist/prev-index.json
+          fi
+          python3 scripts/build_index.py --check --out dist/index.json "${PREV_ARGS[@]}"
 
-      - name: Sign dist/index.json & export dist/public.key with Ed25519 (fail-closed unless explicit dry_run)
+      - name: Sign dist/index.json, build atomic pointer & stage immutable snapshot (fail-closed unless explicit dry_run)
         env:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
@@ -55,9 +66,17 @@ jobs:
             echo "ERROR: REGISTRY_SIGNING_PRIVATE_KEY secret is required (fail-closed; pass workflow_dispatch dry_run=true for unsigned validation)." >&2
             exit 1
           fi
+
+          PREV_ARGS=()
+          if [[ -f dist/prev-index.json ]]; then
+            PREV_ARGS=(--prev-index dist/prev-index.json)
+          fi
+
           python3 scripts/build_index.py \
+            "${PREV_ARGS[@]}" \
             --out dist/index.json \
             --sign-out dist/index.json.sig \
+            --pointer-out dist/latest.json \
             --public-key-out dist/public.key
           python3 scripts/build_index.py \
             --verify dist/index.json \
@@ -70,7 +89,37 @@ jobs:
             }
           fi
 
-      - name: Sync to Cloudflare R2 (https://fdbase.com/registry/) (fail-closed unless explicit dry_run)
+          CONTENT_SHA256="$(python3 -c "import json; d=json.load(open('dist/index.json', encoding='utf-8')); print(d['contentSha256'])")"
+          if [[ ! "${CONTENT_SHA256}" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "ERROR: invalid contentSha256 '${CONTENT_SHA256}' in dist/index.json" >&2
+            exit 1
+          fi
+          mkdir -p "dist/snapshots/${CONTENT_SHA256}"
+          cp dist/index.json "dist/snapshots/${CONTENT_SHA256}/index.json"
+          cp dist/index.json.sig "dist/snapshots/${CONTENT_SHA256}/index.json.sig"
+
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+
+          sys.path.insert(0, "scripts")
+          import build_index
+
+          index_bytes = Path("dist/index.json").read_bytes()
+          index_doc = json.loads(index_bytes.decode("utf-8"))
+          pointer_doc = json.loads(Path("dist/latest.json").read_text(encoding="utf-8"))
+          pub_pem = Path("dist/public.key").read_text(encoding="utf-8")
+
+          assert pointer_doc["contentSha256"] == index_doc["contentSha256"], "pointer contentSha256 mismatch"
+          assert pointer_doc["snapshotUrl"] == index_doc["snapshotUrl"], "pointer snapshotUrl mismatch"
+          assert build_index.verify_bytes_ed25519(index_bytes, pointer_doc["signature"], pub_pem), (
+              "inline pointer signature failed Ed25519 verification"
+          )
+          print(f"POINTER_SIG_OK: seq={pointer_doc['seq']} snapshot={pointer_doc['snapshotUrl']}")
+          PY
+
+      - name: Sync immutable snapshot, atomic pointer & legacy feed to Cloudflare R2 (fail-closed unless explicit dry_run)
         env:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
@@ -102,10 +151,19 @@ jobs:
             echo "ERROR: Cloudflare R2 credentials are required for non-dry-run publish (fail-closed)." >&2
             exit 1
           fi
-          if [[ ! -f dist/index.json.sig || ! -f dist/public.key ]]; then
-            echo "ERROR: refusing to publish unsigned registry feed to R2 (missing dist/index.json.sig or dist/public.key)" >&2
+
+          CONTENT_SHA256="$(python3 -c "import json; d=json.load(open('dist/index.json', encoding='utf-8')); print(d['contentSha256'])")"
+          SNAP_INDEX="dist/snapshots/${CONTENT_SHA256}/index.json"
+          SNAP_SIG="dist/snapshots/${CONTENT_SHA256}/index.json.sig"
+          if [[ ! -f dist/index.json.sig || ! -f dist/latest.json || ! -f dist/public.key || ! -f "${SNAP_INDEX}" || ! -f "${SNAP_SIG}" ]]; then
+            echo "ERROR: refusing to publish incomplete or unsigned registry feed to R2" >&2
             exit 1
           fi
+
+          # Publish order eliminates the index.json / index.json.sig cache-skew race:
+          # 1. Immutable content-addressed snapshot + signature (Cache-Control: immutable)
+          # 2. Atomic pointer registry/latest.json (snapshotUrl + inline Ed25519 signature)
+          # 3. Backward-compatible legacy registry/index.json + registry/index.json.sig
           if [[ "${HAS_S3}" == "true" ]]; then
             export AWS_ACCESS_KEY_ID="${R2_ACCESS_KEY_ID}"
             export AWS_SECRET_ACCESS_KEY="${R2_SECRET_ACCESS_KEY}"
@@ -115,32 +173,59 @@ jobs:
               --endpoint-url "${ENDPOINT}" \
               --content-type "text/plain; charset=utf-8" \
               --cache-control "public, max-age=300, stale-while-revalidate=86400"
-            aws s3 cp dist/index.json.sig "s3://${R2_BUCKET}/registry/index.json.sig" \
+            aws s3 cp "${SNAP_INDEX}" "s3://${R2_BUCKET}/registry/snapshots/${CONTENT_SHA256}/index.json" \
+              --endpoint-url "${ENDPOINT}" \
+              --content-type "application/json; charset=utf-8" \
+              --cache-control "public, max-age=31536000, immutable"
+            aws s3 cp "${SNAP_SIG}" "s3://${R2_BUCKET}/registry/snapshots/${CONTENT_SHA256}/index.json.sig" \
               --endpoint-url "${ENDPOINT}" \
               --content-type "text/plain; charset=utf-8" \
-              --cache-control "public, max-age=300, stale-while-revalidate=86400"
+              --cache-control "public, max-age=31536000, immutable"
+            aws s3 cp dist/latest.json "s3://${R2_BUCKET}/registry/latest.json" \
+              --endpoint-url "${ENDPOINT}" \
+              --content-type "application/json; charset=utf-8" \
+              --cache-control "public, max-age=60, must-revalidate"
             aws s3 cp dist/index.json "s3://${R2_BUCKET}/registry/index.json" \
               --endpoint-url "${ENDPOINT}" \
               --content-type "application/json; charset=utf-8" \
-              --cache-control "public, max-age=300, stale-while-revalidate=86400"
-            echo "PUBLISHED (S3 API): https://fdbase.com/registry/index.json (+ .sig + public.key)"
+              --cache-control "public, max-age=60, stale-while-revalidate=300"
+            aws s3 cp dist/index.json.sig "s3://${R2_BUCKET}/registry/index.json.sig" \
+              --endpoint-url "${ENDPOINT}" \
+              --content-type "text/plain; charset=utf-8" \
+              --cache-control "public, max-age=60, stale-while-revalidate=300"
+            echo "PUBLISHED (S3 API): snapshot=${CONTENT_SHA256} + latest.json + legacy index.json/.sig + public.key"
           else
             npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/public.key" \
               --file dist/public.key \
               --content-type "text/plain; charset=utf-8" \
               --cache-control "public, max-age=300, stale-while-revalidate=86400" \
               --remote
-            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/index.json.sig" \
-              --file dist/index.json.sig \
+            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/snapshots/${CONTENT_SHA256}/index.json" \
+              --file "${SNAP_INDEX}" \
+              --content-type "application/json; charset=utf-8" \
+              --cache-control "public, max-age=31536000, immutable" \
+              --remote
+            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/snapshots/${CONTENT_SHA256}/index.json.sig" \
+              --file "${SNAP_SIG}" \
               --content-type "text/plain; charset=utf-8" \
-              --cache-control "public, max-age=300, stale-while-revalidate=86400" \
+              --cache-control "public, max-age=31536000, immutable" \
+              --remote
+            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/latest.json" \
+              --file dist/latest.json \
+              --content-type "application/json; charset=utf-8" \
+              --cache-control "public, max-age=60, must-revalidate" \
               --remote
             npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/index.json" \
               --file dist/index.json \
               --content-type "application/json; charset=utf-8" \
-              --cache-control "public, max-age=300, stale-while-revalidate=86400" \
+              --cache-control "public, max-age=60, stale-while-revalidate=300" \
               --remote
-            echo "PUBLISHED (Wrangler R2): https://fdbase.com/registry/index.json (+ .sig + public.key)"
+            npx --yes wrangler@4.120.0 r2 object put "${R2_BUCKET}/registry/index.json.sig" \
+              --file dist/index.json.sig \
+              --content-type "text/plain; charset=utf-8" \
+              --cache-control "public, max-age=60, stale-while-revalidate=300" \
+              --remote
+            echo "PUBLISHED (Wrangler R2): snapshot=${CONTENT_SHA256} + latest.json + legacy index.json/.sig + public.key"
           fi
 
       - name: Upload built registry artifacts
